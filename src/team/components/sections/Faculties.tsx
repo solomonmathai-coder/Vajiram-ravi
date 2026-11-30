@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/main 9374635): components/sections/Faculties.tsx. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py.
+// Copied from abhishekps-web/vajiram-ravi (team/main 354a2ba): components/sections/Faculties.tsx. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py.
 // @ts-nocheck
 "use client";
 
@@ -496,7 +496,7 @@ export default function Faculties() {
         </h2>
         <p className="intro rv" style={{ "--d": ".2s" } as CSSProperties}>{lead}</p>
       </div>
-      <div className="cu:mt-(--hd-in) cu:-mx-[calc(var(--px)-12px)]">
+      <div className="cu:mt-(--hd-gap) cu:-mx-[calc(var(--px)-12px)]">
         <div data-rise>
           <EducatorFlow educators={educators} />
         </div>

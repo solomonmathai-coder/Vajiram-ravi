@@ -125,6 +125,15 @@ images, and moves `/_next/` to `/team-home/`). Our sheets would go after `base.b
 `passes.css`, `notices.css`, `chalkboard.css`) and our scripts before `</body>` (`passes.js`, then `notices.js` and
 `chalkboard.js`, which read the list `passes.js` shares).
 
+### The courses page (/courses): the team's, as it is (30 Nov 2026)
+
+"/courses" is the team's own courses page (his course finder, components/sections/CourseFinder.jsx), copied the same way as the
+homepage from the deployed site by `python scripts/pull-team-page.py /courses public/courses/index.html` (run it again for a newer
+version; in Git Bash prefix `MSYS_NO_PATHCONV=1`): the page in `public/courses/index.html`, its scripts with the homepage's in
+`public/team-home/static/`, its stylesheet `public/css/course-finder.css`, its pictures under `public/assets/img/courses/`. In
+development "/courses" goes to /courses/index.html (next.config). Its course cards link to vajiramandravi.com. Kevin's course finder,
+which /courses used to be, is at `/courses/kevin` (app/courses/kevin; still responsive, lib/canvas FLUID_PAGES).
+
 Programmes as boarding passes (25 Nov 2026; `public/css/passes.css` and `public/js/passes.js`, linked in `index.html`;
 768px and wider, one to a row below 1100px): under his book shelf (#courses), for the client to compare, the same eight programmes drawn as passes
 for the journey from aspirant to civil servant, so the section reads as something to join rather than to read. Each is

@@ -19,5 +19,5 @@ export function setCategoryHandler(fn: (k: string) => void) {
  */
 export function goToCategory(k: string) {
   if (handler) handler(k);
-  else window.location.href = `/courses#cat=${k}`;
+  else window.location.href = `/courses/kevin#cat=${k}`; // (Kevin's course finder, at /courses/kevin since 30 Nov 2026; /courses is the team's)
 }

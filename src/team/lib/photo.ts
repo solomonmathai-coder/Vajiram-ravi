@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/main 9374635): lib/photo.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py.
+// Copied from abhishekps-web/vajiram-ravi (team/main 354a2ba): lib/photo.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py.
 // @ts-nocheck
 // Responsive photos (performance audit 2026-11-16): the large photos in public/assets/img/photos also exist as an 800px-wide copy
 // (<name>-800.webp; the tall campus-entrance as -480). photoSrcSet(src, width) gives the srcset for both, so phones and small

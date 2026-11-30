@@ -146,9 +146,45 @@
 @media (max-width: 1100px) { :where(.team-scope) .talk { margin-left: 10px; } }
 /* the band behind its nav: as on its course page, the nav on its own cream band, ruled off from the beige head under it */
 :where(.team-scope) .nav-band { overflow: hidden; isolation: isolate; background: #FFFAF3; border-bottom: 1px solid rgba(122, 42, 10, .12); }
-:where(.team-scope) {
-  --hdr-pt: 10px; --hdr-gap: 14px; --strip-h: 0px; --hdr-h: calc(var(--hdr-pt) + 44px);
+/* its header's spacing, by screen size and under a phone's notch (main 354a2ba, v49.css, fb1bfb7 "keep scrolled content out of the
+   notch area"; 30 Nov 2026, was 10px at every width while our pages were the zoomed canvas) */
+:where(.team-scope) { --sat: env(safe-area-inset-top, 0px); --hdr-pt: calc(22px + var(--sat)); --hdr-gap: 20px; --strip-h: 0px; --hdr-h: calc(var(--hdr-pt) + 54px); }
+@media (max-width: 900px) { :where(.team-scope) { --hdr-pt: calc(16px + var(--sat)); } }
+@media (max-width: 760px) { :where(.team-scope) { --hdr-pt: calc(10px + var(--sat)); --hdr-gap: 14px; --hdr-h: calc(var(--hdr-pt) + 44px); } }
+/* the cream strip over the notch: covers everything above the floating header on phones and tablets, so scrolled content never
+   shows there; at the top of the page the header band is already behind it */
+:where(.team-scope) .notch-shield { display: none; }
+@media (max-width: 900px) {
+  :where(.team-scope) .notch-shield { display: block; position: fixed; z-index: 55; top: 0; left: 0; right: 0; height: var(--hdr-pt, 10px); background: #FFFAF3; pointer-events: none; transition: opacity .25s ease; }
+  html:has(#nav[data-top]) :where(.team-scope) .notch-shield { opacity: 0; }
 }
+/* its floating WhatsApp button (components/layout/WhatsAppButton, the Button's "fab": buttons.css; placed and coloured by .wa,
+   v49.css; main 354a2ba, 30 Nov 2026): a 56px green circle (52px on phones) bottom right, its label sliding out on hover or
+   keyboard focus, a pulse ring now and then; shown (.in) once the page is up (TeamWhatsApp) */
+:where(.team-scope) .btn--fab {
+  --btn-h: 56px; --btn-ic: 28px; --btn-text-shadow: none;
+  --btn-shadow: 0 10px 24px -8px rgba(168, 56, 10, .55), 0 2px 6px rgba(0, 0, 0, .1);
+  --btn-shadow-hover: 0 16px 30px -10px rgba(168, 56, 10, .6), 0 2px 6px rgba(0, 0, 0, .12);
+  gap: 0; padding: 0; min-width: var(--btn-h); justify-content: flex-start;
+}
+:where(.team-scope) .btn--fab > .btn__icon--start, :where(.team-scope) .btn--fab > .btn__icon--only { width: var(--btn-h); height: var(--btn-h); }
+:where(.team-scope) .btn--fab > .btn__icon--start > svg, :where(.team-scope) .btn--fab > .btn__icon--only > svg { width: var(--btn-ic); height: var(--btn-ic); }
+:where(.team-scope) .btn--fab > .btn__label { max-width: 0; padding-top: 0; opacity: 0; transition: max-width .45s var(--ease), padding .45s var(--ease), opacity .3s; }
+@media (max-width: 600px) { :where(.team-scope) .btn--fab { --btn-h: 52px; --btn-ic: 26px; } }
+@media (hover: hover) and (pointer: fine) {
+  :where(.team-scope) .btn--fab:hover > .btn__label { max-width: 220px; padding-right: 22px; opacity: 1; }
+  :where(.team-scope) .btn--fab:hover > .btn__icon svg { transform: rotate(-10deg) scale(1.08); }
+}
+:where(.team-scope) .btn--fab:focus-visible > .btn__label { max-width: 220px; padding-right: 22px; opacity: 1; }
+:where(.team-scope) .wa { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 60; overflow: visible;
+  --btn-bg: #25D366; --btn-bg-hover: #1EBE5A; --btn-fg: #fff; --btn-fs: 16px; --btn-ring: 0 0 0 3px #fff, 0 0 0 6px #128C7E;
+  --btn-shadow: 0 10px 24px -8px rgba(18, 140, 80, .55); --btn-shadow-hover: 0 16px 30px -10px rgba(18, 140, 80, .6), 0 2px 6px rgba(0, 0, 0, .12);
+  opacity: 0; transform: translateY(24px) scale(.9); transition: opacity .6s var(--ease), transform .6s var(--spring, cubic-bezier(.34, 1.4, .5, 1)), box-shadow .3s, scale .15s; }
+:where(.team-scope) .wa.in { opacity: 1; transform: none; }
+:where(.team-scope) .wa::after { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); animation: waPulse 2.6s ease-out infinite 1.2s; pointer-events: none; }
+@keyframes waPulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); } 70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+@media (max-width: 600px) { :where(.team-scope) .wa { right: 16px; bottom: 16px; } }
+@media (prefers-reduced-motion: reduce) { :where(.team-scope) .wa { opacity: 1; transform: none; transition: none; } :where(.team-scope) .wa::after { animation: none; } }
 /* on our site its fonts come through next/font (app/layout: Mukta as --font-heading-face, Newsreader as --font-news), not
    its Google Fonts link, so its type variables point at those first */
 :where(.team-scope) {

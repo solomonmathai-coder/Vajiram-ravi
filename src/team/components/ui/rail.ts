@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/main 9374635): components/ui/rail.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py.
+// Copied from abhishekps-web/vajiram-ravi (team/main 354a2ba): components/ui/rail.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py.
 // @ts-nocheck
 // Scroll rails: chevrons scroll one card; each is hidden (not disabled) at its end of the rail, the other stays where it is.
 // bindDots(track, dots): the dot indicator under a swipeable row (phones): the dot of the card nearest the row's start is current,

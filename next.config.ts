@@ -12,7 +12,13 @@ const nextConfig: NextConfig = {
   // serves public files only by their own name, so in development "/" goes to /index.html. (Exported sites ignore
   // redirects, so this is added in development only.)
   ...(process.env.NODE_ENV === "development"
-    ? { redirects: async () => [{ source: "/", destination: "/index.html", permanent: false }] }
+    ? {
+        redirects: async () => [
+          { source: "/", destination: "/index.html", permanent: false },
+          // the team's courses page, kept as it is in public/courses/index.html (scripts/pull-team-page.py), the same way
+          { source: "/courses", destination: "/courses/index.html", permanent: false },
+        ],
+      }
     : {}),
 };
 

@@ -20,6 +20,7 @@ ROOTS = [
     "components/layout/Footer.jsx",
     "components/sections/ContactUs.jsx",
     "components/sections/Faculties.tsx",
+    "components/layout/WhatsAppButton/WhatsAppButton.jsx",  # his floating WhatsApp button, on our pages too (30 Nov 2026)
 ]
 # The About page's words and pictures go into these copies (their data, and HeroIntro's heading and paragraph, which it
 # writes inline); a new copy would put the homepage's back, so they are left alone once they exist. Delete one to take it

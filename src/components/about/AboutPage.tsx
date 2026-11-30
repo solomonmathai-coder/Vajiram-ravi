@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { aboutLeaders, aboutNotice } from "@/data/about-page";
+import { aboutNotice } from "@/data/about-page";
 import NavigationBar from "@/team/components/layout/NavigationBar";
 import HeroIntro, { Stats } from "@/team/components/sections/Hero/HeroIntro";
 import WhyChoose from "@/team/components/sections/WhyChoose";
@@ -10,8 +10,7 @@ import ContactUs from "@/team/components/sections/ContactUs";
 import SectionLabel from "@/team/components/ui/SectionLabel";
 import AboutBehaviour from "./AboutBehaviour";
 import AboutReveal from "./AboutReveal";
-import AboutTilt from "./AboutTilt";
-import { LeadersFounderFirst, LeadersPortraits } from "./LeadersOptions";
+import Leaders from "./Leaders";
 import ValuesPanels from "./ValuesPanels";
 import "./about.css";
 
@@ -25,7 +24,7 @@ import "./about.css";
  *     homepage intro (HeroIntro: label, heading, paragraph and the four figures under them, as the homepage has them under
  *     its banner), how it started as its "Why Vajiram & Ravi" block (WhyChoose; its photograph a slideshow of the institute, with the homepage banner's dots), our values as a centred head (its section,
  *     label and heading) over the values as photograph panels that open under the pointer (ValuesPanels)
- *   - the people who lead Vajiram & Ravi: three layouts to compare (A, B, C), each headed by its SectionLabel and heading
+ *   - the people who lead Vajiram & Ravi, as three tall portraits (Leaders; the one kept of the three layouts compared)
  *   - the educators (Faculties) and where we teach (ContactUs), then the note that there are no other branches
  * Its footer (also its own) and the WhatsApp button follow (app/about).
  */
@@ -81,35 +80,8 @@ export default function AboutPage() {
           <ValuesPanels />
         </SectionWrapper>
 
-        {/* the people who lead Vajiram & Ravi: A, three cards (their cards tilt toward the pointer, AboutTilt) */}
-        <section className="ab-sec" aria-labelledby="abLeaders">
-          <div className="ab-head--c">
-            <p className="ab-opt-tag">Option A · three cards</p>
-            <SectionLabel>{aboutLeaders.label}</SectionLabel>
-            <h2 id="abLeaders" className="h2 h2--sec rv" style={{ "--d": ".12s" } as CSSProperties}>
-              {aboutLeaders.heading}
-            </h2>
-          </div>
-          <ul className="ab-leaders">
-            {aboutLeaders.leaders.map((l, i) => (
-              <li key={l.name} className="ab-leader ab-rv" style={{ "--d": `${0.08 + i * 0.08}s` } as CSSProperties}>
-                <div className="ab-leader__card ab-tilt">
-                  <div className="ab-leader__ph">
-                    <img src={l.photo.src} alt={l.photo.alt} width={l.photo.width} height={l.photo.height} loading="lazy" />
-                  </div>
-                  <div className="ab-leader__b">
-                    <span className="ab-leader__role">{l.role}</span>
-                    <h3 className="ab-leader__n">{l.name}</h3>
-                    <p className="ab-leader__d">{l.bio}</p>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-        {/* B and C, to compare with A */}
-        <LeadersFounderFirst />
-        <LeadersPortraits />
+        {/* the people who lead Vajiram & Ravi, as portraits */}
+        <Leaders />
 
         {/* the educators and where we teach: its own sections */}
         <Faculties />
@@ -123,7 +95,6 @@ export default function AboutPage() {
       </main>
       <AboutBehaviour />
       <AboutReveal />
-      <AboutTilt />
     </>
   );
 }

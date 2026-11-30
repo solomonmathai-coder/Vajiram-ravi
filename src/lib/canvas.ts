@@ -14,10 +14,11 @@ export const PHONE_MAX = 767;
 
 /**
  * Pages that lay themselves out at every width (27 Nov 2026, user: "make Courses page responsive"): never zoomed, at any
- * window size, with their own phone and tablet rules (course-finder.css, Kevin's media queries). Matched exactly, so
+ * window size, with their own phone and tablet rules (course-finder.css, Kevin's media queries; /about since 30 Nov 2026,
+ * the user: "now let's make this about page responsive", about.css and the team components' own). Matched exactly, so
  * /courses/books keeps its canvas and phone layout.
  */
-export const FLUID_PAGES = ["/courses"];
+export const FLUID_PAGES = ["/courses/kevin", "/about"]; // (Kevin's course finder moved from /courses on 30 Nov 2026)
 
 const isFluid = (path: string) => FLUID_PAGES.includes(path.replace(/\/+$/, "") || "/");
 

@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/main 9374635): lib/site.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py.
+// Copied from abhishekps-web/vajiram-ravi (team/main 354a2ba): lib/site.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py.
 // @ts-nocheck
 // Shared helpers and site-wide constants for the behaviour modules (they run in the browser only, from lib/behaviour.js).
 

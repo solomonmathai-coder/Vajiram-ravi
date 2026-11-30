@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/main 9374635): lib/data/navigation.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py.
+// Copied from abhishekps-web/vajiram-ravi (team/main 354a2ba): lib/data/navigation.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py.
 // @ts-nocheck
 // The header's links, the Study materials menu and the current-affairs headlines (NavigationBar.jsx).
 

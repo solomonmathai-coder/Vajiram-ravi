@@ -1613,3 +1613,7 @@
 .cf-page .cf-fm__dot { flex: none; width: 10px; height: 14px; border-radius: 2px; box-shadow: inset -2px 0 0 rgb(0 0 0 / .18); }
 .cf-page .cf-cm__o:disabled { opacity: .4; cursor: not-allowed; background: transparent; }
 @media (prefers-reduced-motion: reduce) { .cf-page .cf-sel--btn > svg { transition: none; } }
+
+/* the team site's footer under /courses (TeamFooter, 30 Nov 2026): while its curtain runs (html.foot-curtain, wider than phones) the
+   page, on its own cream, is drawn over the footer parked beneath it */
+html.foot-curtain .cf-page:not(.ab-page, .cb-page) { position: relative; z-index: 1; }

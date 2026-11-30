@@ -248,39 +248,6 @@ html.js .ab-page .ab-rv.in { opacity: 1; translate: none; }
 .ab-page .ab-vp__t { margin: 0; font: 400 22px/1.2 var(--f-title); letter-spacing: -.01em; color: #2A2016; }
 .ab-page .ab-vp__d { margin: 8px 0 0; font: 400 15px/1.55 var(--f); color: #5a4632; text-wrap: pretty; }
 
-/* ---------- 4. the people who lead Vajiram & Ravi ---------- */
-.ab-page .ab-leaders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 56px; list-style: none; padding: 0; }
-.ab-page .ab-leader { display: flex; }
-/*
- * The card: Kevin's homepage batch tickets' hover (his v49.css .inv--ticket, js/content.js; AboutTilt sets the variables):
- * it tilts toward the pointer in 3D and rises 8px, a soft glare follows the pointer across it, and its shadow swings
- * opposite the tilt. (It sits inside the list item, whose own translate is the reveal's.)
- */
-.ab-page .ab-leader__card {
-  position: relative; display: flex; flex-direction: column; width: 100%; padding: 12px; border-radius: 24px; background: #fff;
-  box-shadow: 0 0 0 1px var(--line), 0 26px 50px -42px rgb(43 18 6 / .6);
-  transform-style: preserve-3d; will-change: translate;
-  transition: translate .45s var(--ease), transform .5s var(--ease), box-shadow .4s;
-}
-.ab-page .ab-leader__card::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgb(255 255 255 / .6), rgb(255 255 255 / .14) 34%, transparent 62%); mix-blend-mode: soft-light; }
-@media (hover: hover) and (pointer: fine) {
-  .ab-page .ab-leader__card:hover {
-    transform: perspective(1000px) rotateX(calc(var(--ty, 0) * -7deg)) rotateY(calc(var(--tx, 0) * 9deg)); translate: 0 -8px;
-    box-shadow: 0 0 0 1px var(--rule), calc(var(--tx, 0) * -14px) calc(34px - var(--ty, 0) * 10px) 46px -22px rgb(102 38 13 / .42);
-    transition: translate .45s var(--ease), transform .14s linear, box-shadow .2s;
-  }
-  .ab-page .ab-leader__card:hover::after { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .ab-page .ab-leader__card { transition: none; } .ab-page .ab-leader__card:hover { transform: none; } }
-.ab-page .ab-leader__ph { height: 360px; overflow: hidden; border-radius: 16px; background: var(--sand); }
-.ab-page .ab-leader__ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: scale .8s var(--ease); }
-.ab-page .ab-leader__card:hover .ab-leader__ph img { scale: 1.04; }
-.ab-page .ab-leader__b { padding: 24px 12px 14px; }
-.ab-page .ab-leader__role { font: 600 12.5px/1 var(--f); letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
-.ab-page .ab-leader__n { margin: 10px 0 0; font: 400 32px/1.1 var(--f-title); letter-spacing: -.015em; color: var(--ink); }
-.ab-page .ab-leader__d { margin: 14px 0 0; padding-top: 14px; border-top: 1px dashed var(--rule); font: 400 16px/1.6 var(--f); color: var(--body); }
-
 /* ---------- 5. the educators: the homepage's carousel under his head ---------- */
 .ab-page .ab-edu { padding-bottom: 8px; }
 .ab-page .ab-edu__flow { margin-top: 44px; }
@@ -341,30 +308,8 @@ html.js .ab-page .ab-rv.in { opacity: 1; translate: none; }
    branches follows the card closely */
 .ab-page .ab-sec--note { padding-top: 0; }
 
-/* ---------- 4b, 4c. the leaders, two more layouts to compare (26 Nov 2026, LeadersOptions) ---------- */
-.ab-page .ab-opt-tag { margin: 0 0 18px; padding: 7px 12px; border-radius: 999px; background: #1E1A17; color: #fff; font: 700 11.5px/1 var(--f); letter-spacing: .08em; text-transform: uppercase; }
-/* B: the founder first */
-.ab-page .ab-lf__main { display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 56px; align-items: center; margin-top: 56px; padding: 14px; border-radius: 24px; background: #fff;
-  box-shadow: 0 0 0 1px var(--line), 0 30px 60px -46px rgb(43 18 6 / .55); }
-.ab-page .ab-lf__ph { overflow: hidden; border-radius: 16px; background: var(--sand); aspect-ratio: 5 / 4; }
-.ab-page .ab-lf__ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
-.ab-page .ab-lf__b { min-width: 0; padding-right: 32px; }
-.ab-page .ab-lf__n { margin: 12px 0 0; font: 400 48px/1.05 var(--f-title); letter-spacing: -.02em; color: var(--ink); }
-.ab-page .ab-lf__d { margin: 18px 0 0; max-width: 560px; font: 400 18px/1.65 var(--f); color: var(--body); text-wrap: pretty; }
-.ab-page .ab-lf__rest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 24px 0 0; padding: 0; list-style: none; }
-.ab-page .ab-lf__card { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: center; padding: 12px; border-radius: 20px; background: #fff;
-  box-shadow: 0 0 0 1px var(--line), 0 26px 50px -42px rgb(43 18 6 / .55); }
-.ab-page .ab-lf__ph--s { aspect-ratio: 1; border-radius: 12px; }
-/* the frame of the homepage's "Not sure which programme is right for you?" banner (Programmes, .prog__help; 26 Nov 2026, the
-   user: "the banner's inside outline line, orange, we can use it in Option B"): a white card with a sand edge and square-ish
-   corners, a thin orange line drawn 6px inside its edge, the photograph set inside the line */
-.ab-page .ab-lf__main, .ab-page .ab-lf__card { position: relative; border-radius: 8px; background: rgb(255 255 255 / .85); backdrop-filter: blur(4px);
-  box-shadow: 0 0 0 1px #eadbc4, 0 8px 20px -14px rgb(77 31 8 / .18); }
-.ab-page .ab-lf__main::before, .ab-page .ab-lf__card::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgb(225 120 60 / .55); border-radius: 4px; pointer-events: none; }
-.ab-page .ab-lf__main .ab-lf__ph, .ab-page .ab-lf__card .ab-lf__ph { border-radius: 2px; }
-.ab-page .ab-lf__n--s { margin-top: 10px; font-size: 30px; }
-.ab-page .ab-lf__d--s { margin-top: 12px; font-size: 15.5px; line-height: 1.6; }
-/* C: portraits, the story rising over the photograph under the pointer */
+/* ---------- 4. the people who lead Vajiram & Ravi, as portraits (Leaders; kept 30 Nov 2026 of the three layouts compared): the
+   story rising over the photograph under the pointer ---------- */
 .ab-page .ab-lp__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 56px 0 0; padding: 0; list-style: none; }
 .ab-page .ab-lp__card { position: relative; display: block; height: 540px; overflow: hidden; border-radius: 16px; background: var(--sand); outline: none;
   box-shadow: 0 30px 60px -44px rgb(43 18 6 / .6); transition: translate .45s cubic-bezier(.22, 1, .36, 1); }
@@ -503,3 +448,66 @@ main.ab.ab-page {
    (ValuesPanels, .ab-val above; Abhishek: "keep the hover expand option you did first"), 44px under the introduction as
    the homepage's heads */
 .ab-page #values .ab-vals__row { margin-top: 44px; }
+
+/* ---------- phones and tablets (30 Nov 2026, the user: "now let's make this about page responsive"; /about is no longer zoomed,
+   lib/canvas FLUID_PAGES). The team's own sections (the nav, who we are, how it started, the educators, Contact us, the footer)
+   bring their own phone layouts; these are ours. ---------- */
+@media (max-width: 760px) {
+  /* the page's sections at the homepage's phone rhythm */
+  .ab-page .ab-sec { padding-top: 64px; }
+}
+
+/* our values on tablets: the panels side by side as on desktop, the open one wider and its words narrower, so they fit it */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .ab-page .ab-vals__row { height: 440px; gap: 10px; }
+  .ab-page .ab-val[data-on] { flex-grow: 5; }
+  .ab-page .ab-val__body { left: 24px; bottom: 26px; width: min(320px, calc(100% - 48px)); }
+  .ab-page .ab-val__big { font-size: 58px; }
+  .ab-page .ab-val__t { margin-top: 14px; padding-bottom: 12px; font-size: 28px; }
+  .ab-page .ab-val__d { margin-top: 12px; font-size: 15px; }
+  .ab-page .ab-val__no { left: 50%; translate: -50% 0; font-size: 24px; }
+  .ab-page .ab-val__side { left: 50%; translate: -50% 0; font-size: 21px; }
+}
+/* our values on phones: the panels stacked as an accordion; a closed one a slim bar with its number and its title, the open one
+   tall, its photograph with its number, title and sentence; a tap opens another (ValuesPanels) */
+@media (max-width: 760px) {
+  .ab-page .ab-vals__row { flex-direction: column; height: auto; gap: 10px; }
+  .ab-page #values .ab-vals__row { margin-top: 32px; }
+  .ab-page .ab-val { flex: none; height: 76px; border-radius: 14px; transition: height .6s var(--ease); }
+  .ab-page .ab-val[data-on] { flex-grow: 0; height: 400px; }
+  .ab-page .ab-val:not([data-on]) > img { object-position: 50% 30%; }
+  .ab-page .ab-val:not([data-on])::after { background: linear-gradient(90deg, rgb(30 10 4 / .78), rgb(30 10 4 / .45)); }
+  .ab-page .ab-val__btn:focus-visible { border-radius: 14px; }
+  .ab-page .ab-val__no { top: 50%; left: 20px; translate: 0 -50%; font-size: 24px; }
+  .ab-page .ab-val__side { top: 50%; bottom: auto; left: 62px; right: 20px; max-height: none; translate: 0 -50%; writing-mode: horizontal-tb; rotate: none;
+    font-size: 20px; line-height: 1.15; white-space: normal; text-wrap: balance; }   /* (two lines at most, as "A stimulating learning environment") */
+  .ab-page .ab-val__body { left: 20px; right: 20px; bottom: 22px; width: auto; }
+  .ab-page .ab-val__big { font-size: 52px; }
+  .ab-page .ab-val__t { margin-top: 12px; padding-bottom: 12px; font-size: 26px; }
+  .ab-page .ab-val__d { margin-top: 12px; max-width: none; font-size: 15px; line-height: 1.55; }
+}
+
+/* the leaders on tablets and phones: the portraits as a sideways row that swipes, the next one peeking in (two to a screen on
+   tablets, one on phones), as the course rows; a tap shows the person's story, as the pointer does */
+@media (max-width: 1100px) {
+  .ab-page .ab-lp__row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 2.2); gap: 16px;
+    margin: 40px calc(var(--px) * -1) 0; padding: 12px var(--px) 20px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--px); scrollbar-width: none; }
+  .ab-page .ab-lp__row::-webkit-scrollbar { display: none; }
+  .ab-page .ab-lp__item { scroll-snap-align: start; }
+  .ab-page .ab-lp__card { height: 500px; }
+  .ab-page .ab-lp__card:focus { translate: 0 -10px; }
+  .ab-page .ab-lp__card:focus::before { opacity: 1; }
+  .ab-page .ab-lp__card:focus .ab-lp__plate { opacity: 0; }
+  .ab-page .ab-lp__card:focus .ab-lp__info { opacity: 1; pointer-events: auto; }
+  .ab-page .ab-lp__card:focus .ab-lp__body { translate: 0 0; }
+}
+@media (max-width: 760px) {
+  .ab-page .ab-lp__row { grid-auto-columns: 82%; margin-top: 32px; }
+  .ab-page .ab-lp__card { height: 440px; }
+  .ab-page .ab-lp__plate { padding: 0 20px 20px; }
+  .ab-page .ab-lp__n { font-size: 27px; }
+  .ab-page .ab-lp__body { padding: 22px; }
+  .ab-page .ab-lp__in { font-size: 24px; }
+  .ab-page .ab-lp__d { font-size: 14.5px; }
+}

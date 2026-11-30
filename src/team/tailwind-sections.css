@@ -1,4 +1,4 @@
-/* Copied from abhishekps-web/vajiram-ravi (team/main 9374635): app/tailwind-sections.css, @source kept for the copies here. */
+/* Copied from abhishekps-web/vajiram-ravi (team/main 354a2ba): app/tailwind-sections.css, @source kept for the copies here. */
 /* Shared Tailwind v4 entry for the sections whose folders hold only their .jsx (user 2026-11-17: "add that to the jsx file", no
    stylesheet in the section's folder). Every style is a utility in the component; this file only sets Tailwind up for them:
    - utilities generated from the listed components only (source(none) + @source), prefixed `cu:` so they never collide with the

@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/main 9374635): lib/data/courses.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py.
+// Copied from abhishekps-web/vajiram-ravi (team/main 354a2ba): lib/data/courses.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py.
 // @ts-nocheck
 // The course catalogue: categories, their courses and one-line descriptions, grouped by exam stage.
 // Shared by the nav's "All courses" menu, the course catalogue dialog (Programmes) and the contact form's programme list.

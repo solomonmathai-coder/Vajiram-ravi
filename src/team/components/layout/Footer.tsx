@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/main 9374635): components/layout/Footer.jsx. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py.
+// Copied from abhishekps-web/vajiram-ravi (team/main 354a2ba): components/layout/Footer.jsx. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py.
 // @ts-nocheck
 import '@/team/tailwind-sections.css';
 import { SITE, site, COLUMNS, SOCIALS, STORES, LEGAL } from '@/team/lib/data/footer';

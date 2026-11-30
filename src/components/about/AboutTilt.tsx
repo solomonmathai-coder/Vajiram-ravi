@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
 
 /**
- * The leadership cards' hover, as Kevin's homepage batch tickets (his js/content.js, and his course cards after
+ * A card hover (first the About page's leadership cards, gone since 30 Nov 2026; now the Free resources page's cards), as Kevin's homepage batch tickets (his js/content.js, and his course cards after
  * them): where the pointer is over a `.ab-tilt` card sets --tx and --ty (how far from the middle, -0.5 to 0.5)
  * and --gx and --gy (the glare's place); the CSS tilts the card toward the pointer, lifts it, moves the glare and
  * swings the shadow. Leaving the card eases it back. Only with a mouse, and not with reduced motion.
