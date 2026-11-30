@@ -688,9 +688,8 @@ html.foot-curtain main.cd, main.cd {
 
 /* ---------- Talk to us: the homepage's component (components/sections/TalkToUs.jsx), its values ("this too") ---------- */
 .cd-talk::before { inset: -44px; opacity: .14; background: url(../assets/img/patterns/jaali.svg) 0 0 / 44px 44px repeat;
-  -webkit-mask: radial-gradient(78% 70% at 50% 55%, transparent 40%, #000 100%); mask: radial-gradient(78% 70% at 50% 55%, transparent 40%, #000 100%);
-  transition: transform 1.2s var(--cd-ease); }
-@media (hover: hover) and (pointer: fine) { .cd-talk:hover::before { transform: translate(22px, -22px); } }
+  -webkit-mask: radial-gradient(78% 70% at 50% 55%, transparent 40%, #000 100%); mask: radial-gradient(78% 70% at 50% 55%, transparent 40%, #000 100%); }
+/* (the homepage's pattern slid 22px on hover; still here, user 2026-11-27 "the pattern move when hovered remove that effect") */
 @media (max-width: 640px) { .cd-talk::before { background-size: 32px 32px; } }
 .cd-talk { overflow: hidden; }
 .cd-talk__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 600px); gap: 48px 56px; align-items: center; }
@@ -827,13 +826,38 @@ a.cd-seg__b::after { content: "↗"; margin-left: 5px; font-size: 12px; opacity:
 .cd-tl__when { font: 600 12px/1.3 var(--cd-label); letter-spacing: .08em; text-transform: uppercase; color: var(--cd-brand); }
 .cd-tl h3 { margin-top: 6px; font: 400 25px/1.15 var(--cd-serif); letter-spacing: -.01em; color: var(--cd-ink); }
 .cd-tl h3 + p { margin-top: 6px; max-width: 60ch; color: var(--cd-body); }
+/* the stepper fills as you read (user 2026-11-27, "can we animate the stepper, like each dot fills and moves to the next"): a solid brand
+   line grows down over the dashed track from the first dot, as far as a reading line 60% down the window (js/course-detail.js sets
+   --tl-fill); each dot the line reaches fills with a small pop, the latest one ringed. Without the script the timeline stays as it was */
+.cd-tl.is-live::before { content: ""; position: absolute; z-index: 1; left: 12px; top: 12px; width: 2px; height: var(--tl-fill, 0px); border-radius: 2px;
+  background: linear-gradient(180deg, var(--cd-brand), #E0662F); transition: height .2s linear; pointer-events: none; }
+.cd-tl.is-live li::before { z-index: 2; transition: background-color .35s ease, box-shadow .35s ease, transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.cd-tl.is-live li.is-now:not(.is-on)::before { background: #fff; box-shadow: 0 0 0 2px var(--cd-brand); }   /* (the first dot waits its turn too) */
+.cd-tl.is-live li.is-on::before { background: var(--cd-brand); box-shadow: 0 0 0 2px var(--cd-brand); }
+.cd-tl.is-live li.is-cur::before { box-shadow: 0 0 0 2px var(--cd-brand), 0 0 0 7px rgb(194 65 12 / .16); transform: scale(1.18); }
+@media (prefers-reduced-motion: reduce) { .cd-tl.is-live::before, .cd-tl.is-live li::before { transition: none; } .cd-tl.is-live li.is-cur::before { transform: none; } }
 .cd-day { position: sticky; top: calc(var(--cd-nav-b) + 20px); padding: 26px 26px 24px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--cd-line), 0 24px 50px -36px rgb(60 15 0 / .55); }
 .cd-day h3 { font: 400 26px/1.1 var(--cd-serif); }
+/* (a photo across the top of the card, user 2026-11-30 "lets add a image to this card": Abhishek's classroom photo, the class with the
+   lecture streamed to online students, from his Life gallery; edge to edge, the card's own top corners) */
+.cd-day__pic { margin: -26px -26px 22px; overflow: hidden; border-radius: 18px 18px 0 0; aspect-ratio: 16 / 9; background: #EFE3D4; }
+.cd-day__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .cd-day__sub { margin-top: 4px; font-size: 15px; color: var(--cd-mute); }
 .cd-day__list { display: grid; margin-top: 14px; }
+/* (the day as one short paragraph instead of a list, user 2026-11-30 "instead of a structure like this can we make this into a sentence";
+   the same four facts, the times in the brand colour) */
+.cd-day__p { margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--cd-line); font-size: 16px; line-height: 1.7; color: var(--cd-body); text-wrap: pretty; }
+/* (one plain paragraph, no highlighted times: user 2026-11-30 "make all the text the same") */
 .cd-day__list > div { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--cd-line); }
 .cd-day__list dt { font: 600 12px/1.3 var(--cd-label); letter-spacing: .06em; text-transform: uppercase; color: var(--cd-brand); }
 .cd-day__list dd { font-size: 16px; color: var(--cd-ink); }
+/* (the day as an agenda, user 2026-11-30 "need to improve the ui of this design", "make it read as a day", from Mobbin references:
+   Eventbrite and Sana set each slot's time in its own column on the left and what happens on the right, so the timed class reads as the
+   day's fixed slot and the others as when they happen) */
+.cd-day__list > div { grid-template-columns: 116px minmax(0, 1fr); column-gap: 18px; align-items: baseline; padding: 14px 0; }
+/* (no icons and no "Can't be in Delhi?" note any more, user 2026-11-30 "we can remove the banner and we could remove the icons too") */
+.cd-day__list dt { line-height: 1.45; }
+.cd-day__list dt span { white-space: nowrap; }   /* (the class time breaks after 2:30 PM, not inside 5:00 PM) */
 .cd-day__alt { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--cd-peach); font-size: 15px; line-height: 1.5; color: var(--cd-body); }
 .cd-day__alt b { display: block; color: var(--cd-ink); }
 .cd-day__alt a { color: var(--cd-brand); text-underline-offset: 3px; }
@@ -884,6 +908,7 @@ a.cd-seg__b::after { content: "↗"; margin-left: 5px; font-size: 12px; opacity:
 .cd-fam__t tbody th { width: 140px; font: 600 12px/1.3 var(--cd-label); letter-spacing: .06em; text-transform: uppercase; color: var(--cd-mute); }
 .cd-fam__t td { color: var(--cd-ink); }
 .cd-fam__t td b { font: 500 22px/1 var(--cd-serif); }
+.cd-fam__t td b.cd-fam__fig { font: inherit; font-weight: 600; color: var(--cd-ink); }   /* (the Teaching row's figures, the cell's own size; user 2026-11-30 "add this too Teaching") */
 .cd-fam__t .is-here { background: #FFF6EC; }
 .cd-fam__here { display: block; width: max-content; margin-bottom: 8px; padding: 3px 10px; border-radius: 999px; background: var(--cd-brand); color: #fff; font: 500 11px/1.4 var(--cd-label); letter-spacing: .08em; text-transform: uppercase; }
 .cd-fam__this { font-size: 14px; color: var(--cd-mute); }
@@ -957,6 +982,42 @@ a.cd-seg__b::after { content: "↗"; margin-left: 5px; font-size: 12px; opacity:
 .cd-crumb--hero { margin: 0 0 16px; }
 /* (a tab with four cards lays them out two by two, not three and one) */
 @media (min-width: 1001px) { .cd-getp ul:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* What's included: tabs and a centred grid (user 2026-11-30, "lets bring back the tab idea back too and also lets relayout the design
+   like in the reference image": each item an icon in a round disc, a bold title and a short line, centred, in a centred grid). The tab
+   bar is his Tabs; the disc is his card icon's (white, round, the brand icon). Built by tools/cd_included.py. (Before: four columns at
+   once, .cd-incl, then rows, both 2026-11-30.) Tablet and phone: one item a row on phones (desktop first: not reviewed yet) */
+/* (a tab's items stay in one row, narrowing together on smaller windows, user 2026-11-30 "Yes, one row"; two a row from 900px, one on phones) */
+.cd-get2 .cd-wi { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 48px clamp(24px, 3vw, 40px);
+  width: 100%; max-width: calc(var(--n, 4) * 290px + (var(--n, 4) - 1) * 40px); margin: 12px auto 0; padding: 0; list-style: none; }
+  /* (--n: the tab's item count, set in the markup; equal columns, 290px at most) */
+.cd-wi > li { min-width: 0; text-align: center; }
+/* Why this programme in the same layout (user 2026-11-30, "use a layout like this for Why this programme section"): the seven reasons in
+   a centred wrapping grid, four to a row at 1440, the last row centred */
+.cd-wi--grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 48px clamp(24px, 3vw, 40px); width: 100%; max-width: 1240px;
+  margin: var(--hd-gap, 40px) auto 0; padding: 0; list-style: none; }
+.cd-wi--grid > li { flex: 0 1 270px; }
+@media (max-width: 640px) { .cd-wi--grid > li { flex-basis: 100%; } }
+/* (one fixed height for the tab panels, user 2026-11-30 "when switching between the classroom teaching and the test and mains support the
+   size of the container is changing can you make it in to a fixed size": the four panels share one grid cell, so the box is as tall as
+   the tallest tab and switching tabs no longer moves what comes after; a hidden panel keeps its place but is neither shown nor read) */
+#features .cd-get2 { display: grid; }
+#features .cd-get2 > .cd-getp { grid-area: 2 / 1; }
+#features .cd-get2 > .cd-getp[hidden] { display: block; visibility: hidden; }
+.cd-wi__ic { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 16px; border-radius: 50%;
+  background: var(--brand, #C2410C); color: #fff; }   /* (inverted, user 2026-11-30 "lets invert the colour of the icon": a white icon on the brand circle) */   /* (smaller, user 2026-11-30 "lets reduce the size of the icons": 56px circle, 26px icon before) */
+.cd-wi__ic svg { width: 20px; height: 20px; }
+.cd-wi__t { margin: 0; font: 600 22px/1.2 var(--f-title, Georgia), serif; letter-spacing: -.015em; color: #2A2016; text-wrap: balance; }
+.cd-wi p, .cd-wi__sub { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; color: #5a4632; text-wrap: pretty; }
+.cd-wi__sub { display: inline-block; padding-left: 18px; text-align: left; list-style: disc; }   /* (a list stays left-aligned, its block centred) */
+.cd-wi__sub li { display: list-item; }
+.cd-wi__sub li + li { margin-top: 3px; }
+.cd-wi__sub li::marker { color: var(--brand, #C2410C); }
+@media (max-width: 900px) {
+  .cd-get2 .cd-wi { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; }
+}
+@media (max-width: 640px) {
+  .cd-get2 .cd-wi { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+}
 
 /* ---------- one spacing rhythm through the page, the homepage's (review 2026-11-27, "fix the spacing") ----------
    every section 65% of the section spacing above and below (his calc(var(--sec-y) * .65): Talk to us, Contact us and the closing card
@@ -965,8 +1026,628 @@ main.cd > section.cd-sec { padding-top: calc(var(--sec-y, clamp(64px, 6.25vw, 90
 main.cd > section.cd-close { padding-top: 0; }
 .cd .cd-head { margin-bottom: var(--hd-gap, clamp(36px, 3.4vw, 48px)); }
 .cd-talk__grid { row-gap: var(--hd-gap, clamp(36px, 3.4vw, 48px)); }
-/* Related courses on beige now (the ground alternates cream and beige again), and the payment panel white on Admission's beige */
-#related.cd-band-beige { background: linear-gradient(90deg, rgb(243 232 214 / 0) 0%, rgb(243 232 214 / .94) 30%, rgb(243 232 214 / .94) 70%, rgb(243 232 214 / 0) 100%),
+/* Related courses on beige now (the ground alternates cream and beige again), and the payment panel white on Admission's beige; Success
+   stories, Why this programme and the FAQs too (the older sheets give #stories, #why and #faq their own ground by id) */
+#related.cd-band-beige, main.cd #stories.cd-band-beige, main.cd #why.cd-band-beige, main.cd #faq.cd-band-beige { background: linear-gradient(90deg, rgb(243 232 214 / 0) 0%, rgb(243 232 214 / .94) 30%, rgb(243 232 214 / .94) 70%, rgb(243 232 214 / 0) 100%),
     url(../assets/img/patterns/bg-jaali.svg) 0 0 / 36px 36px repeat, #F3E8D6; }
 .cd-fees .cd-fees__pay { background: #fff; box-shadow: 0 0 0 1px var(--cd-line); }
 .cd .cd-contact__head { margin-bottom: 0; }   /* (his Contact us: the card sits 20px under its line, as on the homepage) */
+
+/* ---- review 2026-11-27 ---- */
+/* What you get: the Toppers section's tab bar (his <Tabs className="tp-yrs cu:self-center">: the same sand bar, the chosen tab in dark brown) */
+.cd .tp-yrs .tabs__ind,
+.cd .tp-yrs .tab[aria-selected="true"]:not(.has-ind *) { background: #2B1206; }
+
+/* The numbers row with five figures ("there should be 5 stats"). His row is built for four: on desktop a line, the figures, a line;
+   below 901px a 2 x 2 with a cross and a diamond. With five: one row on desktop; below 901px three over two on a six-column grid,
+   his line between the rows and his diamond kept, his upright line only between the two lower figures (brightest at the diamond),
+   and two short dividers between the upper three, brightest where they meet the line. --cy is where his line and diamond sit. */
+@media (min-width: 1181px) {
+  /* (his lines get min 0, not 28px: just above 1180px the five figures fill the row, and the lines shorten instead of spilling out) */
+  .cd .hx__stats.cd-stats5 { grid-template-columns: minmax(0, 1fr) repeat(5, auto) minmax(0, 1fr); }
+}
+/* (901px to 1180px: five figures don't fit beside his two lines and 40px gaps, so the lines go and the gaps are 24px; --sg keeps his
+   diamonds in the middle of each gap) */
+@media (min-width: 901px) and (max-width: 1180.98px) {
+  .cd .hx__stats.cd-stats5 { grid-template-columns: repeat(5, auto); column-gap: 24px; --sg: 24px; }
+  .cd .hx__stats.cd-stats5::before, .cd .hx__stats.cd-stats5::after { display: none; }
+}
+@media (max-width: 900.98px) {
+  .cd .hx__stats.cd-stats5 { --cy: calc(50% - 4px); --sp: 8px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cd .hx__stats.cd-stats5 > li { grid-column: span 2; }
+  .cd .hx__stats.cd-stats5 > li:nth-child(n+4) { grid-column: span 3; }
+  .cd .hx__stats.cd-stats5::before { top: var(--cy); bottom: 24px; background: linear-gradient(180deg, rgba(194, 65, 12, .45), rgba(194, 65, 12, 0)); }
+  .cd .hx__stats.cd-stats5 > li:nth-child(2)::before,
+  .cd .hx__stats.cd-stats5 > li:nth-child(3)::before { content: ""; position: absolute; top: 24px; bottom: calc(100% - var(--cy)); width: 1px; margin-left: -.5px;
+    pointer-events: none; background: linear-gradient(0deg, rgba(194, 65, 12, .45), rgba(194, 65, 12, 0)); }
+  /* (the gaps between columns two and three, and four and five: 16px gaps, the grid inside --sp of padding) */
+  .cd .hx__stats.cd-stats5 > li:nth-child(2)::before { left: calc(var(--sp) + (100% - 2 * var(--sp) - 80px) / 3 + 24px); }
+  .cd .hx__stats.cd-stats5 > li:nth-child(3)::before { left: calc(var(--sp) + (100% - 2 * var(--sp) - 80px) * 2 / 3 + 56px); }
+  /* (they come in after the figures have settled, as his diamond does: while a figure still slides, it, not the row, places them) */
+  html.js .cd .hx__stats.cd-stats5.is-pre > li::before { opacity: 0; }
+  .cd .hx__stats.cd-stats5.is-in > li::before { opacity: 1; transition: opacity .9s ease-out .7s; }
+}
+@media (max-width: 760.98px) {
+  .cd .hx__stats.cd-stats5 { --cy: 50%; --sp: 0px; }
+}
+@media (max-width: 900.98px) and (prefers-reduced-motion: reduce) {
+  html.js .cd .hx__stats.cd-stats5.is-pre > li::before { opacity: 1; }
+  .cd .hx__stats.cd-stats5.is-in > li::before { transition: none; }
+}
+
+/* Related courses: the rail's arrows where his homepage has them (centred on the cards, in the side margins, always shown, full size).
+   The old site stylesheet (v25.css, reached through v49.css's @import chain) also styles .cbtn: it pushed them down by half the rail,
+   16px inwards, scaled them to 92% and hid them until the rail was hovered, so the next arrow sat on the cards' lower corner */
+main.cd .rail .cbtn { top: auto; right: auto; bottom: auto; left: auto; transform: none; opacity: 1; z-index: auto; }
+/* (phones: three figures share the top row, so the numbers scale with the screen, 38px as his on a wide phone down to 28px at 320px,
+   and the labels a touch smaller below 400px) */
+@media (max-width: 480px) {
+  .cd .hx__stats.cd-stats5 .hx__fig { font-size: clamp(28px, 9vw, 38px); }
+}
+@media (max-width: 400px) {
+  .cd .hx__stats.cd-stats5 > li > span + span { font-size: 15px; }
+}
+
+/* ---------- Curriculum (the shared artifact's content, user 2026-11-27): each subject is his FAQ item, with his #faq items' finish
+   (css/abhi-components.css, #faq .qa ...), the modules in two columns under his dashed rule; a dark card beside the list on desktop,
+   under it on smaller screens ---------- */
+.cd-cur { margin-top: var(--hd-gap, clamp(36px, 3.4vw, 48px)); }
+.cd-cur__bar { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+.cd-cur__list { display: grid; gap: 8px; }
+.cd-cur .qa { border-left: 0; border-radius: var(--r-card); overflow: hidden; transition: background-color .3s, box-shadow .3s; box-shadow: inset 0 0 0 1px rgba(45, 18, 4, .08); }
+.cd-cur .qa[open] { background: #FFF4E8; box-shadow: inset 0 0 0 1px rgba(45, 18, 4, .08), 0 18px 34px -22px rgba(120, 50, 10, .45); }
+.cd-cur .qa[open] summary { color: var(--brand); }
+.cd-cur .qa summary .qa__ic { flex: none; box-sizing: content-box; width: 16px; height: 16px; padding: 5px; border-radius: 50%; border: 1px solid var(--brand);
+  color: var(--brand); background: transparent; transition: transform .3s var(--ease), background-color .3s, border-color .3s, color .3s; }
+.cd-cur .qa:not([open]) summary:hover .qa__ic { transform: translateY(2px); background: rgba(194, 65, 12, .08); }
+.cd-cur .qa[open] summary .qa__ic { transform: rotate(180deg); background: var(--brand); border-color: var(--brand); color: #fff; }
+/* the subject's line: its number, name, module count and his chevron */
+.cd-syl summary { justify-content: flex-start; gap: 14px; }
+.cd-syl__ix { flex: none; min-width: 22px; font: 500 13px/1 var(--f); letter-spacing: .04em; color: var(--brand); font-variant-numeric: tabular-nums; }
+.cd-syl__t { flex: 1 1 auto; min-width: 0; }
+.cd-syl__n { flex: none; font: 500 13px/1 var(--f); letter-spacing: .02em; color: var(--muted, #6B6B6B); white-space: nowrap; }
+.cd-syl__mods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 32px; margin: 2px 0 0; padding: 14px 0 22px 36px;
+  list-style: none; border-top: 1px dashed rgba(194, 65, 12, .3); }
+.cd-syl__mods li { position: relative; padding-left: 18px; font-size: 15.5px; line-height: 1.45; color: var(--ink); }
+.cd-syl__mods li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 6px; height: 6px; border-radius: 1px; background: var(--marigold, #F2A93B); }
+/* Curriculum: the heading beside the list (user 2026-11-30, "Apply B", from Mobbin references: Dropbox, Workable and Discord set a
+   course's heading and line in a left column and its modules as rows beside it, a hairline between rows, no boxes). The eyebrow,
+   heading, line and Expand all sit on the left; the subjects on the right as rows on the ground; the teaching-plan banner stays full
+   width under both. The accordion, Expand all and every word are unchanged. Desktop only for now: below 1001px the section keeps its
+   earlier stacked, boxed layout (desktop first) */
+@media (min-width: 1001px) {
+  main.cd #curriculum { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); column-gap: clamp(48px, 6vw, 96px);
+    align-content: start; text-align: left; }
+  main.cd #curriculum > .lbl, main.cd #curriculum > .h2, main.cd #curriculum > .intro { grid-column: 1; justify-content: flex-start;
+    text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; }
+  main.cd #curriculum > .lbl { display: flex; grid-row: 1; }
+  main.cd #curriculum > .h2 { grid-row: 2; }
+  main.cd #curriculum > .intro { grid-row: 3; }
+  main.cd #curriculum .cd-cur { display: contents; }
+  main.cd #curriculum .cd-cur__bar { grid-column: 1; grid-row: 4; align-self: start; justify-content: flex-start; margin: 28px 0 0; }
+  main.cd #curriculum .cd-cur__list { grid-column: 2; grid-row: 1 / span 5; align-self: start; gap: 0; }   /* (no line under the last subject, user 2026-11-30 "remove the line at the bottom as well") */
+  main.cd #curriculum .cd-cur .qa { border-radius: 0; box-shadow: none; background: none; border-top: 1px solid rgb(122 42 10 / .16); }
+  main.cd #curriculum .cd-cur .qa:first-child { border-top: 0; }   /* (no line above the first subject, user 2026-11-30 "remove the line at the top") */
+  main.cd #curriculum .cd-cur .qa[open] { background: rgb(255 244 232 / .7); box-shadow: none; }
+  main.cd #curriculum .cd-cur__cta { grid-column: 1 / -1; grid-row: 6; margin-top: 40px; }   /* (the banner, full width under both) */
+}
+/* the banner after the subjects ("fix it": one message, one action), in the course finder's counsellor banner's dress (.cf-help): a white
+   card with a thin peach frame inside it, an orange disc with an icon, the heading and a line, the button */
+.cd-cur__cta { position: relative; display: flex; align-items: center; gap: 28px; margin-top: 32px; padding: 28px 32px 28px 28px;
+  border: 1px solid #EADBC4; border-radius: 8px; background: rgb(255 255 255 / .85); box-shadow: 0 10px 22px rgb(77 31 8 / .12); }
+.cd-cur__cta::before { content: ""; position: absolute; inset: 6px; border: 1px solid #E9B48A; border-radius: 4px; pointer-events: none; }
+.cd-cur__ic { flex: none; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: #CC5500; color: #fff; }
+.cd-cur__tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cd-cur__h { margin: 0; font: 500 26px/1.2 var(--f-title, "Newsreader"), Georgia, serif; letter-spacing: -.01em; color: var(--ink, #1E1A17); }
+.cd-cur__p { margin: 0; font-size: 16.5px; line-height: 1.55; letter-spacing: -.01em; color: var(--body, #4A4A4A); }
+.cd-cur__cta > .btn { flex: none; position: relative; }
+/* (no rule between the words and the button: user 2026-11-27, "remove the line in the banner") */
+@media (min-width: 901px) { .cd-cur__tx { align-self: stretch; justify-content: center; } }
+@media (max-width: 900px) {
+  .cd-cur__cta { flex-wrap: wrap; gap: 18px 20px; padding: 30px; }
+  .cd-cur__tx { flex-basis: calc(100% - 84px); }
+  .cd-cur__cta > .btn { margin-left: 84px; }   /* (under the words, not under the disc) */
+}
+@media (max-width: 760px) { .cd-cur__h { font-size: 23px; } }
+@media (max-width: 560px) {
+  .cd-cur__cta { flex-direction: column; align-items: flex-start; padding: 30px 28px 28px; }
+  .cd-cur__tx { flex-basis: auto; }
+  .cd-cur__cta > .btn { width: 100%; margin-left: 0; }
+}
+@media (min-width: 1101px) { .cd-syl__mods { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* each subject's Yellow Book between its number and its name (user 2026-11-27): a small cover with a book's shadow, two fanned for History */
+.cd-syl__bk { flex: none; position: relative; display: block; width: 46px; height: 48px; margin: -6px 2px; }   /* (one slot for one or two covers, so the names line up) */
+/* (his FAQ styles every image in a .qa summary as its round plus icon, .qa summary img, and turn it when open: undone here) */
+.cd-cur .cd-syl summary .cd-syl__bk img { position: absolute; left: 0; top: 0; display: block; box-sizing: border-box; width: 34px; height: 48px; padding: 0;
+  object-fit: cover; border-radius: 2px 3px 3px 2px; background: none; transform: none; transition: none;
+  box-shadow: 0 1px 0 rgb(45 18 4 / .08), 0 6px 12px -6px rgb(70 30 5 / .55); }
+.cd-cur .cd-syl summary .cd-syl__bk[data-n="1"] img { left: 6px; }   /* (a single cover centred in the slot) */
+.cd-cur .cd-syl summary .cd-syl__bk img + img { left: 12px; transform: rotate(6deg); transform-origin: 50% 100%; }
+.cd-cur .cd-syl summary .cd-syl__bk img:first-child { z-index: 1; }
+@media (max-width: 640px) {
+  .cd-syl summary { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; }
+  .cd-syl__ix { grid-row: 1 / span 2; align-self: center; }
+  .cd-syl__bk { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
+  .cd-syl__t { grid-column: 3; grid-row: 1; }
+  .cd-syl__n { grid-column: 3; grid-row: 2; }
+  .cd-syl summary .qa__ic { grid-column: 4; grid-row: 1 / span 2; align-self: center; }
+  .cd-syl__mods { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+}
+
+/* ---- breadcrumb room (review 2026-11-27, "fix the bread crumb, the top padding looks off"): it sat 20px under the nav's white edge and
+   16px over the hero card, squeezed under the nav; now 32px under it and 20px over the card (phones: 20px and 14px) ---- */
+.cd-crumb--hero { margin: 12px 0 20px; }
+@media (max-width: 760px) { .cd-crumb--hero { margin: 14px 0 14px; } }
+
+/* ---------- hero, plain (user 2026-11-27, "for the hero of the course detail page we will be using a hero like this, with no bg image"):
+   the course finder hero's beige, the words on the left (no rings: "remove this pattern"); the figures in a white card over its foot ---------- */
+main.cd > .cd-hx { position: relative; overflow: hidden;
+  /* (user 2026-11-27, "use a design like this for the hero, see how the nav is placed outside the hero container, and match the colour of the
+     bg": as Abhishek's Courses page hero, .cf-hero: the nav floats in the cream band above, the hero starts under it, flat #F3E8D6, his
+     section padding top and bottom; no picture) */
+  padding: calc(var(--sec-y, clamp(64px, 6.25vw, 90px)) * .65) var(--px); background: #F3E8D6; }
+.cd-hx__in { position: relative; z-index: 1; max-width: 760px; }
+.cd-hx__crumb { margin: 0 0 22px; padding-top: 0; }
+.cd-hx__h { margin: 14px 0 0; max-width: 15em; font: 500 clamp(40px, 4.4vw, 62px)/1.06 var(--f-title, "Newsreader"), Georgia, serif;
+  letter-spacing: -.01em; color: var(--ink, #1E1A17); text-wrap: balance; }
+.cd-hx__lead { margin: 18px 0 0; max-width: 640px; font-size: 17px; line-height: 1.6; color: var(--body, #4A4A4A); }
+.cd-hx__lead strong { font-weight: 600; color: var(--ink, #1E1A17); }
+.cd-hx__meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--ink, #1E1A17); }
+.cd-hx__meta li { display: inline-flex; align-items: center; gap: 8px; }
+.cd-hx__meta svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--brand, #C2410C); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cd-hx__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.cd-hx__fee { margin: 18px 0 0; font-size: 16px; color: var(--ink, #1E1A17); }
+.cd-hx__fee strong { font-weight: 700; }
+.cd-hx__fee span { color: var(--body, #4A4A4A); }
+.cd-hx__alt { margin: 6px 0 0; font-size: 14.5px; color: var(--body, #4A4A4A); }
+.cd-hx__alt a { color: var(--ink, #1E1A17); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(42 26 12 / .35); }
+.cd-hx__alt a:hover { color: var(--brand, #C2410C); }
+/* the figures: Abhishek's numbers row under the hero, as before ("show stat just like the previous design"); the card is gone, so the
+   hero keeps an ordinary foot, and his row starts at the top of its band (it had a heading above it) */
+main.cd #about-vr .hx__stats { margin-top: 0 !important; }
+
+@media (max-width: 760px) {
+  .cd-hx__crumb { padding-top: 14px; margin-bottom: 18px; }
+  .cd-hx__lead { font-size: 16px; }
+  .cd-hx__btns { flex-direction: column; }
+  .cd-hx__btns .btn { width: 100%; }
+}
+
+/* ---------- the hero's two columns: the words on the left, the enrol card on the right (under them from 1000px down) ---------- */
+.cd-hx__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 410px); align-items: center;
+  gap: 40px clamp(40px, 5vw, 80px); max-width: 1244px; }
+.cd-hx__crumb { position: relative; z-index: 1; }
+@media (max-width: 1000px) { .cd-hx__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- What you get, back (review 2026-11-27): the reference's figure tag over each card's title, and the lines of a list inside a card
+   (the Mains Support Programme, what unlocks) ---------- */
+.cd .cd-tag { display: block; margin-bottom: 6px; font: 600 12px/1.2 var(--f, "Mukta"), sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--brand, #C2410C); }
+.cd .cd-li { position: relative; display: block; padding-left: 16px; }
+.cd .cd-li + .cd-li { margin-top: 6px; }
+.cd .cd-li::before { content: ""; position: absolute; left: 1px; top: .62em; width: 6px; height: 6px; border-radius: 1px; background: var(--marigold, #F2A93B); }
+
+/* ---------- the difference (user 2026-11-27, the reference's "How this compares with a typical foundation course."): the Compare section's
+   table (.cd-fam__scroll, .cd-fam__t: "the table ui should be the same for all tables"); only its width and the note under it are its own ---------- */
+.cd-vs { margin-top: var(--hd-gap, clamp(36px, 3.4vw, 48px)); }
+.cd-vs__t { min-width: 760px; }
+.cd-vs__t thead th.is-here, .cd-vs__t td.is-here { width: 38%; }
+.cd-vs__note { margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: var(--body, #4A4A4A); }
+#vs .intro { max-width: 640px; }   /* (the line on one line, as in the reference) */
+
+/* ---------- the Yellow Books (the reference's #books, user 2026-11-27): five to a row, each subject a little fan of its covers (one, two or
+   three), its name and its volumes under it; the fan opens a touch on hover ---------- */
+.cd-yb { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 44px 28px; margin: var(--hd-gap, 44px) 0 0; padding: 0; list-style: none; }
+.cd-yb__it { display: flex; flex-direction: column; }
+.cd-yb__fan { position: relative; display: block; height: 196px; margin-bottom: 18px; }
+.cd-yb__fan img { position: absolute; bottom: 0; left: 50%; width: auto; height: 172px; aspect-ratio: 340 / 477; border-radius: 3px 6px 6px 3px;
+  box-shadow: 0 1px 0 rgb(0 0 0 / .05), 0 14px 22px -12px rgb(60 30 0 / .45), inset 3px 0 0 rgb(0 0 0 / .08);
+  transform-origin: 50% 100%; transition: transform .45s var(--cd-ease, cubic-bezier(.22, 1, .36, 1)); }
+.cd-yb__fan[data-n="1"] img { transform: translateX(-50%); }
+.cd-yb__fan[data-n="2"] img:nth-child(1) { transform: translateX(-86%) rotate(-4deg); }
+.cd-yb__fan[data-n="2"] img:nth-child(2) { transform: translateX(-18%) translateY(-6px) rotate(3deg); }
+.cd-yb__fan[data-n="3"] img:nth-child(1) { transform: translateX(-90%) rotate(-6deg); }   /* (three fit the column: no reaching into the next) */
+.cd-yb__fan[data-n="3"] img:nth-child(2) { z-index: 1; transform: translateX(-50%) translateY(-8px); }
+.cd-yb__fan[data-n="3"] img:nth-child(3) { transform: translateX(-10%) rotate(5deg); }
+@media (hover: hover) and (pointer: fine) {
+  .cd-yb__it:hover .cd-yb__fan[data-n="1"] img { transform: translateX(-50%) translateY(-6px); }
+  .cd-yb__it:hover .cd-yb__fan[data-n="2"] img:nth-child(1) { transform: translateX(-96%) rotate(-8deg); }
+  .cd-yb__it:hover .cd-yb__fan[data-n="2"] img:nth-child(2) { transform: translateX(-10%) translateY(-10px) rotate(5deg); }
+  .cd-yb__it:hover .cd-yb__fan[data-n="3"] img:nth-child(1) { transform: translateX(-98%) rotate(-8deg); }
+  .cd-yb__it:hover .cd-yb__fan[data-n="3"] img:nth-child(3) { transform: translateX(-2%) rotate(7deg); }
+}
+@media (prefers-reduced-motion: reduce) { .cd-yb__fan img { transition: none; } }
+.cd-yb__t { font: 600 17px/1.3 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); }
+.cd-yb__s { margin-top: 4px; font-size: 14.5px; color: var(--body, #4A4A4A); }
+@media (max-width: 1100px) { .cd-yb { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- the reader (the reference's #reader): a white card, the title and Full screen on top, two pages side by side on sand, his
+   outline arrows and the count under them; in full screen the pages take the height of the screen ---------- */
+.cd-rd { margin: var(--hd-gap, 44px) 0 0; border: 1px solid #EADBC4; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 24px 50px -36px rgb(60 15 0 / .5); }
+.cd-rd__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #EFE3D2; }
+.cd-rd__t { font: 600 16px/1.3 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); }
+.cd-rd__full { width: auto !important; }
+.cd-rd__stage { display: flex; justify-content: center; padding: 28px 24px; background: #E9DFD0; }
+.cd-rd__spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 980px); box-shadow: 0 20px 40px -24px rgb(40 20 0 / .55); }
+.cd-rd__pg { display: block; width: 100%; height: auto; background: #fff; }
+.cd-rd__pg[hidden] { display: block; visibility: hidden; }
+.cd-rd__nav { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 16px; border-top: 1px solid #EFE3D2; }
+.cd-rd__count { min-width: 96px; text-align: center; font-size: 14.5px; color: var(--body, #4A4A4A); }
+.cd-rd__count b { font-weight: 600; color: var(--ink, #1E1A17); }
+.cd-rd__arr[disabled] { opacity: .4; pointer-events: none; }
+/* the arrows either side of the pages, centred on them (user 2026-11-27, "shifted to both sides"); white so they read on the sand ground;
+   the count stays under the pages on its own */
+.cd-rd__stage { align-items: center; gap: clamp(14px, 2vw, 28px); }
+.cd-rd__stage .cd-rd__spread { flex: 0 1 980px; width: auto; min-width: 0; }
+/* the heading, its line and the whole reader fit the window under the nav together (user 2026-11-27, "make sure this section fills the
+   viewport", then "the heading, the book and everything should fit in a single viewport, the height of the viewport is 900px"): the spread's
+   height is capped at the window less the nav (76px), the heading and its line (about 80px), the gap to the reader (36 to 48px), the reader's
+   own bars and padding (about 185px) and a little room (about 30px): 100vh less 420px, 480px tall on a 900px window. Its width follows from
+   the two pages' shape (2000 by 1415) */
+.cd-rd__stage .cd-rd__spread { flex-basis: min(980px, max(380px, calc((100vh - 420px) * 2000 / 1415))); }
+@supports (height: 100svh) { .cd-rd__stage .cd-rd__spread { flex-basis: min(980px, max(380px, calc((100svh - 420px) * 2000 / 1415))); } }
+.cd-rd__stage .cd-rd__arr { flex: none; --btn-h: 44px; background: #fff; }
+.cd-rd__nav { padding: 12px 16px; }
+.cd-rd:fullscreen { display: flex; flex-direction: column; border-radius: 0; }
+.cd-rd:fullscreen .cd-rd__stage { flex: 1 1 auto; align-items: center; min-height: 0; }
+.cd-rd:fullscreen .cd-rd__spread { width: auto; height: 100%; max-height: calc(100vh - 160px); aspect-ratio: 2000 / 1415; }
+.cd-rd:fullscreen .cd-rd__pg { height: 100%; width: auto; }
+
+/* ---------- diamonds for bullets (user 2026-11-27, "use the diamond shape"): the numbers row's diamond, smaller, for the lists in
+   What you get and the modules in Curriculum ---------- */
+.cd .cd-li::before, .cd-syl__mods li::before { width: 6px; height: 6px; border-radius: 0; background: var(--brand, #C2410C);
+  transform: rotate(45deg); box-shadow: 0 0 0 2px rgba(194, 65, 12, .14); }
+
+/* ---------- section headings smaller (user 2026-11-27, "use a smaller font size for all the headings other than hero"): his 64px section
+   heading and our 58px ones (Talk to us, Contact us) all become 44px on desktop, scaling down to 32px; the hero's title keeps its size ---------- */
+main.cd .h2.h2--sec, main.cd .cd-h2 { font-size: clamp(32px, 3.2vw, 44px); line-height: 1.12; }
+
+/* ---------- no eyebrow over the sections the user named (user 2026-11-27, "remove these eyebrows"): where the heading now opens its block,
+   the 16px it kept under a label goes too; headings still under an eyebrow (Course overview, Curriculum, Talk to us) keep theirs ---------- */
+main.cd section:not(.cd-hx) .h2.h2--sec:first-child { margin-top: 0; }
+
+/* ---------- the enrol card (user 2026-11-27, "the card looks like shit man, use a better ui"): one card, one orange thing on it.
+   The cover runs edge to edge across the top; under it a quiet plan switch (white pill on sand, ink text), the price in ink, Enrol now in
+   brand; the facts in a soft sand panel with his card icons, no rules between them; the online course as a small link at the foot ---------- */
+.cd-hx__tk { overflow: hidden; padding: 10px; border-radius: 20px; background: #fff; box-shadow: 0 1px 0 rgb(45 18 4 / .05), 0 30px 60px -34px rgb(90 40 10 / .5); }
+.cd-hx__tk .cd-hx__pic { aspect-ratio: auto; height: 124px; margin: 0; border-radius: 12px; }   /* (inside the padding, rounded, as on the course cards: "the image can also be included in the padding") */
+.cd-hx__body { padding: 4px 6px 6px; }   /* ("the overall padding can be reduced": 16px from the card edge, with the 10px around the cover) */
+.cd-hx__amt { display: flex; align-items: baseline; gap: 8px; margin: 12px 0 0; }
+.cd-hx__amt b { font: 700 32px/1 var(--f, "Mukta"), sans-serif; letter-spacing: -.015em; color: var(--ink, #1E1A17); font-variant-numeric: lining-nums; }
+.cd-hx__amt span { font-size: 14px; color: var(--body, #4A4A4A); }
+.cd-hx__acts { margin-top: 12px; }
+.cd-hx__acts .btn { width: 100%; justify-content: center; --btn-h: 48px; }
+.cd-hx__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: #FBF6EF; }
+.cd-hx__facts > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cd-hx__facts dt { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #7A6650; }
+.cd-hx__facts dt svg { flex: none; width: 14px; height: 14px; color: var(--brand, #C2410C); }
+.cd-hx__facts dd { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink, #1E1A17); white-space: nowrap; }
+.cd-hx__alt { margin: 10px 0 0; font-size: 13.5px; text-align: center; color: var(--body, #4A4A4A); }
+.cd-hx__alt a { display: inline-flex; align-items: center; gap: 3px; font-weight: 600; color: var(--brand, #C2410C); text-decoration: none; }
+.cd-hx__alt a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1000px) { .cd-hx__tk { max-width: 460px; } }
+
+/* ---------- Mode and Plan as dropdowns in the hero card (user 2026-11-27, "lets make these dropdowns"): two boxed fields side by side, a small
+   name over each; the site's dropdown (js/custom-select.js, .cs) with its list as everywhere, its field boxed here instead of the Talk to us
+   form's handwritten blank; Plan dimmed on LIVE-Online (GS only there) ---------- */
+.cd-hx__sel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 0; }
+/* the card's new order (user 2026-11-27, "rearrange the hierarchy"): facts first, 10px under the cover as the cover sits in the card; the
+   choices a step below them; then the price and Enrol now, the last thing on the card */
+.cd-hx__body > .cd-hx__facts { margin-top: 6px; }
+.cd-hx__facts + .cd-hx__sel { margin-top: 16px; }
+.cd-hx__acts { margin-top: 14px; }
+.cd-hx__body { padding-bottom: 6px; }
+.cd-hx__amt { justify-content: center; }   /* (the price centred over Enrol now: user 2026-11-27, "centre align") */
+/* three facts in one row (Commences, Duration and Class time: user 2026-11-30 "add class time to this too"), each as wide as its words,
+   spread across the panel */
+.cd-hx__facts { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px 14px; }
+.cd-hx__f { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.cd-hx__fl { font-size: 12.5px; line-height: 1; color: #7A6650; }
+.cd-hx__f select { height: 42px; padding: 0 12px; border: 1px solid #E6D9C6; border-radius: 10px; background: #fff; font: 600 14.5px var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); }
+.cd-hx__f .cs { display: flex; width: 100%; }
+.cd-hx__f .cs__btn { height: 42px; padding: 0 12px 0 14px; border: 1px solid #E6D9C6; border-radius: 10px; background: #fff;
+  font: 600 14.5px/1 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); transition: border-color .2s, box-shadow .2s; }
+.cd-hx__f .cs__btn:hover { background: #fff; border-color: #D9C6AC; }
+.cd-hx__f .cs__btn:focus-visible, .cd-hx__f .cs.is-open .cs__btn { border: 1px solid var(--brand, #C2410C); background: #fff; box-shadow: 0 0 0 3px rgb(194 65 12 / .12); }
+.cd-hx__sel.is-online .cd-hx__f--plan { opacity: .5; pointer-events: none; }
+.cd-hx__panel[hidden] { display: none; }
+
+/* ---------- the topper videos (Abhishek's VideoStories, 2026-11-27): his rail under the heading this page gives it (on his homepage it has
+   none, so his rail starts flush) */
+main.cd #videos .cd-vidrail { margin-top: var(--hd-gap, clamp(36px, 3.4vw, 48px)); }
+/* (since 2026-11-27 the rail sits inside Success stories, under the postcards: "combine topper talks and success stories") */
+main.cd #stories .cd-vidrail { margin-top: 52px; }   /* (about 70px under the postcards, as on his homepage) */
+
+/* ---------- heading to subheading (user 2026-11-27, "the spacing between the heading and the subheading looks off, fix it in all the
+   sections except the hero"): 8px instead of 16px, so the line reads as part of its heading (about 15px to the eye with the two lines'
+   leading, was about 23px). His sections take it through his --hd-in; ours (Talk to us, Contact us) through .cd-intro */
+/* (then, same day: "the spacing between the heading and the subheading looks off, and the space between the cards and the text too, in
+   almost all the sections except the hero": the two gaps were nearly the same, 8px and his 12px, so the line floated between heading
+   and content. Now one rhythm: heading and line tight together, 10px; then a clear 36 to 48px before the content, his --hd-gap as it was
+   before he brought it down to 12px) */
+main.cd > section:not(#top-hero):not(#about-vr) { --hd-in: 10px; --hd-gap: clamp(36px, 3.4vw, 48px); }
+main.cd > section:not(#top-hero):not(#about-vr) .cd-intro { margin-top: 10px; }
+main.cd > #related .intro { margin-top: 10px; }   /* (his Batches head sets its own 16px on the line) */
+main.cd > #toppers .dr { margin-top: calc(var(--hd-gap) + 35px); }   /* (his Toppers keeps 24px of its own under the heading; his portraits rise 35px above the reel's box, so the gap is counted from their tops) */
+main.cd > #contact-us .cd-loc { margin-top: var(--hd-gap); }   /* (was 20px) */
+
+/* ---------- Admission and fees, laid out again (user 2026-11-27, "use a better layout"): the enrol card; beside it How to join as a
+   numbered timeline and Book a counselling call (the fee help card, the payment modes box and Know more about the GS batch are gone) */
+.cd-fees .cd-fees__grid { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+/* the steps on the left, the card on the right (user 2026-11-27, "move the card to the right and the text to the left"); one column
+   under 900px stays card first, as before */
+@media (min-width: 901px) {
+  .cd-fees .cd-fees__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
+  .cd-fees .cd-fees__card { order: 2; }
+}
+/* How to join: five steps as a numbered timeline, as the reference has them (user 2026-11-27, "there are five steps, and let's remove the
+   payment modes container": the modes are in step 4 now); numbers 01 to 05 in a ring, a thin line joining them */
+.cd-fees__how .cd-steps--five { margin-top: 18px; }
+.cd-steps--five li { padding-bottom: 20px; }
+.cd-steps--five li::before { content: counter(st, decimal-leading-zero); font: 500 14.5px/1 var(--cd-label); letter-spacing: .02em; }
+.cd-steps--five li:not(:last-child)::after { border-left: 1px solid rgb(194 65 12 / .22); }
+.cd-steps--five b { font-size: 20px; }
+.cd-steps--five span { line-height: 1.5; }
+.cd-fees__how .cd-btns { margin-top: 8px; }
+/* the same timeline, finished (user 2026-11-27, "the way this is presented is good, but can we improve the ui"; then "we don't want to put
+   it in a card": the steps sit on the section's ground, no card): the numbers in soft peach discs on a continuous line, the last disc filled
+   in the brand colour, the step where classes begin; titles in ink, the lines under them in body colour, one even step between rows */
+.cd-fees__how .cd-steps--five { margin-top: 20px; }
+.cd-steps--five li { padding: 0 0 22px 58px; }
+.cd-steps--five li::before { top: -3px; width: 38px; height: 38px; background: #FBEBDD; color: var(--cd-brand); font: 600 13px/1 var(--cd-label); letter-spacing: .03em;
+  box-shadow: inset 0 0 0 1px rgb(194 65 12 / .22); }
+.cd-steps--five li:last-child::before { background: var(--cd-brand); color: #fff; box-shadow: 0 6px 14px -6px rgb(194 65 12 / .7); }
+.cd-steps--five li:not(:last-child)::after { left: 18px; top: 35px; bottom: -3px; border-left: 2px solid #F2DFCC; }
+.cd-steps--five b { font-size: 19.5px; line-height: 1.3; color: var(--cd-ink); }
+.cd-steps--five span { margin-top: 2px; font-size: 15px; line-height: 1.55; color: var(--cd-body); }
+/* the whole of it in one orange box (user 2026-11-27, "let's make all the content inside a card, with how to join as the eyebrow and a
+   suitable heading", his course finder's "Our featured courses" box as the colour): his .cf-feat ground (css/abhi-cards.css: the orange
+   gradient, its two glows, the lattice fading in from the edges), our padding and corners for this layout; inside, his dark eyebrow, the
+   heading in white as his box's title, the steps in white on the orange (the discs as frosted rings, the last one white), the white enrol
+   card on the right */
+.cd-fees .cf-feat.cd-fees__box { margin: 0; padding: clamp(28px, 3.4vw, 44px); border-radius: 20px; }
+.cd-fees__box .cd-fees__grid { align-items: center; }
+.cd-fees__box .cd-fees__h { margin-top: 12px; padding: 0; border: 0; font: 500 clamp(26px, 2.6vw, 34px)/1.15 var(--cd-serif); color: #fff; text-wrap: balance; }
+.cd-fees__box .cd-steps--five { margin-top: 26px; }
+.cd-fees__box .cd-steps--five li:last-child { padding-bottom: 0; }
+.cd-fees__box .cd-steps--five li::before { background: rgb(255 255 255 / .14); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5); }
+.cd-fees__box .cd-steps--five li:last-child::before { background: #fff; color: var(--cd-brand); box-shadow: 0 8px 18px -8px rgb(80 20 0 / .55); }
+.cd-fees__box .cd-steps--five li:not(:last-child)::after { border-left-color: rgb(255 255 255 / .38); }
+.cd-fees__box .cd-steps--five b { color: #fff; }
+.cd-fees__box .cd-steps--five span { color: rgb(255 255 255 / .86); }
+/* How to join, playing on its own (js/course-detail.js, user 2026-11-30 "can we auto animate this"): the lit step is the white disc
+   (05's look before), the steps passed keep a solid ring, and the line to a passed step fills in white from top to bottom */
+.cd-fees__box .cd-steps--five.is-auto li::before { transition: background-color .45s ease, color .45s ease, box-shadow .45s ease, transform .45s cubic-bezier(.3, 1.5, .5, 1); }
+.cd-fees__box .cd-steps--five.is-auto li:not(.is-on)::before { background: rgb(255 255 255 / .14); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5); transform: none; }
+.cd-fees__box .cd-steps--five.is-auto li.is-done:not(.is-on)::before { background: rgb(255 255 255 / .24); box-shadow: inset 0 0 0 1.5px #fff; }
+.cd-fees__box .cd-steps--five.is-auto li.is-on::before { background: #fff; color: var(--cd-brand); box-shadow: 0 8px 18px -8px rgb(80 20 0 / .55); transform: scale(1.08); }
+.cd-fees__box .cd-steps--five.is-auto li:not(:last-child)::after { width: 2px; border-left: 0; background: linear-gradient(#fff, #fff) 0 0 / 2px 0% no-repeat, rgb(255 255 255 / .38);
+  transition: background-size .65s cubic-bezier(.45, 0, .25, 1); }
+.cd-fees__box .cd-steps--five.is-auto li.is-done:not(:last-child)::after { background-size: 2px 100%, auto; }
+/* (second pass, user 2026-11-30 "see how the lines come inside the circle": each line starts 6px under its circle and stops 6px above the
+   next, so no line runs into or shows through a disc; "the loop back to the step 1 is off": after 05 every disc and line eases back
+   together, the lines drawing up quickly, before 01 lights again) */
+.cd-fees__box .cd-steps--five li:not(:last-child)::after { top: 41px; bottom: 9px; }
+.cd-fees__box .cd-steps--five.is-rewind li::before { transition-duration: .4s, .4s, .4s, .4s; }
+.cd-fees__box .cd-steps--five.is-rewind li:not(:last-child)::after { transition: background-size .45s cubic-bezier(.55, 0, .7, .2); }
+
+/* ---------- How we compare: the emblem under "This programme", the name beside it in the header's own type (user 2026-11-27) */
+.cd-vs__head { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 8px 14px; }   /* (emblem, name and pill on one line, from the left like "Typical elsewhere" and the rows under it) */
+.cd-vs__head .cd-fam__here { margin-bottom: 0; }
+.cd-vs__t thead th { vertical-align: middle; }   /* ("Typical elsewhere" level with the name) */
+.cd-vs__brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.cd-vs__mark { flex: none; display: block; width: auto; height: 40px; }
+
+/* ---------- Related courses: See all courses under the cards, centred (user 2026-11-27, "see all courses cta should be at the bottom") */
+.cd-rel__all { display: flex; justify-content: center; margin: 28px 0 0; }
+
+/* ---------- the Yellow Books on a shelf (user 2026-11-27, "the yellow book can be in a shelf layout"): Abhishek's programme shelf's plank,
+   book stance and foot shadow (his classes, tools/cd_books.py); laid out here: two shelves of five subjects, each subject's volumes
+   standing one behind the other on the plank (the first in front), its name and volumes under the plank. The plank's brackets sit
+   between the first two and the last two subjects, clear of the names ---------- */
+.cd-shelf { display: grid; gap: 34px; margin-top: var(--hd-gap, clamp(36px, 3.4vw, 48px)); }
+.cd-shelf__row { --bk-h: 176px; --sp: clamp(20px, 4vw, 64px); position: relative; padding: 0 var(--sp); }
+.cd-shelf__list { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.cd-shelf__it { display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
+.cd-shelf__bks { position: relative; display: block; height: var(--bk-h); width: calc(var(--bk-h) * 340 / 477 + (var(--n) - 1) * 32px); margin-bottom: 46px; }
+.cd-shelf__it { position: relative; z-index: 1; }
+.cd-shelf__it:hover { z-index: 3; }   /* (a fanned subject over its neighbours) */
+.cd-shelf__bk { position: absolute; bottom: 0; left: calc(var(--i) * 32px); z-index: calc(10 - var(--i)); display: block; height: var(--bk-h); aspect-ratio: 340 / 477;
+  rotate: calc(var(--i) * 1.2deg);   /* (the volumes behind lean a little, as books on a shelf do) */
+  transition: translate .55s cubic-bezier(.22, 1, .36, 1), rotate .55s cubic-bezier(.22, 1, .36, 1), scale .55s cubic-bezier(.22, 1, .36, 1); }
+/* a paperback, not a flat picture (user 2026-11-27, "make the shelf and the book look a bit more realistic"): the page block showing along
+   its right and bottom edges, a soft shadow cast on the wall behind, the spine's crease and shading at the left, and a faint sheen across
+   the cover */
+.cd-shelf__bk img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 1px 3px 3px 1px;
+  box-shadow: 1px 0 0 #F6F0E2, 2px 0 0 #DCD2BE, 3px 1px 0 #F3ECDD, 4px 1px 0 #D3C8B2, 5px 2px 0 #EEE6D4,
+    12px -6px 20px -10px rgb(60 30 8 / .38); }
+.cd-shelf__bk::before { content: ""; position: absolute; z-index: 2; inset: 0 auto 0 0; width: 9px; border-radius: 1px 0 0 1px; pointer-events: none;
+  background: linear-gradient(90deg, rgb(0 0 0 / .26), rgb(255 255 255 / .22) 38%, rgb(0 0 0 / .14) 55%, rgb(0 0 0 / 0)); }
+.cd-shelf__bk::after { content: ""; position: absolute; z-index: 2; inset: 0; border-radius: 1px 3px 3px 1px; pointer-events: none;
+  background: linear-gradient(112deg, rgb(255 255 255 / .26) 0%, rgb(255 255 255 / .06) 30%, rgb(255 255 255 / 0) 52%, rgb(0 0 0 / .07) 100%); }
+.cd-shelf__bk + .cd-shelf__bk img { filter: brightness(.93) saturate(.95); }   /* (the volumes behind a touch in shadow) */
+/* on hover a subject's volumes fan right out from the middle (user 2026-11-27, "when hovered it should show the book with an even more
+   spread"): each moves out by 52px a step from the centre and turns 8deg a step about its foot, all lifted a little off the plank; a single
+   volume lifts and comes forward */
+@media (hover: hover) {
+  .cd-shelf__it:hover .cd-shelf__bk { translate: calc((var(--i) * 2 - var(--n) + 1) * 26px) -14px; rotate: calc((var(--i) * 2 - var(--n) + 1) * 4deg); scale: 1.04; }
+}
+/* the wall darkens a touch just above each plank, where the books and the shelf meet it */
+.cd-shelf__row::before { content: ""; position: absolute; z-index: 0; left: 0; right: 0; top: calc(var(--bk-h) - 90px); height: 82px; pointer-events: none;
+  background: linear-gradient(180deg, rgb(70 35 10 / 0), rgb(70 35 10 / .07));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }   /* (soft at both ends, no box) */
+.cd-yb .cd-shelf__plank, .cd-shelf .cd-shelf__plank { left: 0; right: 0; top: calc(var(--bk-h) - 8px); }   /* (his book stands 8px into the plank's top) */
+.cd-shelf .cd-shelf__plank::before { left: calc(var(--sp) + (100% - 2 * var(--sp)) / 5 - 8px); }
+.cd-shelf .cd-shelf__plank::after { right: calc(var(--sp) + (100% - 2 * var(--sp)) / 5 - 8px); }
+.cd-shelf .cd-yb__t { margin-top: 0; }
+@media (max-width: 1100px) { .cd-shelf__row { --bk-h: 140px; } .cd-shelf__bks { margin-bottom: 42px; } }
+@media (prefers-reduced-motion: reduce) { .cd-shelf__bk { transition: none; } }
+
+/* ---------- the figures as a card over the hero's foot (user 2026-11-30, "for the course detail page let's use a stat like this": the
+   reference's white card of facts, each a bold line and a quieter line, hairlines between; agreed: all five, overlapping the hero's
+   bottom edge, the page's sans in bold). The card rises 56px into the hero, which keeps that much more room at its foot; it spans the
+   content width like the sections under it */
+main.cd > .cd-hx { padding-bottom: calc(var(--sec-y, clamp(64px, 6.25vw, 90px)) * .65 + 56px); }
+main.cd > .cd-figs { position: relative; z-index: 2; margin-top: -56px; padding: 0 var(--px) clamp(36px, 3.4vw, 48px); background: none; }
+.cd-figs__card { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 24px 6px; list-style: none;
+  border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgb(122 42 10 / .07), 0 18px 36px -20px rgb(77 31 8 / .32); }
+.cd-figs__card li { display: grid; align-content: center; gap: 4px; min-width: 0; padding: 4px clamp(16px, 2vw, 28px); text-align: left; }
+.cd-figs__card li + li { border-left: 1px solid #EFE3D4; }
+.cd-figs__card b { font: 700 18px/1.25 var(--f, "Mukta"), sans-serif; letter-spacing: -.01em; color: var(--ink, #1E1A17); }
+.cd-figs__card span { font-size: 14.5px; line-height: 1.45; color: var(--body, #4A4A4A); text-wrap: pretty; }
+
+/* ---------- course overview: video and three points (user 2026-11-30, "a layout that can fit a space to show the video ... icon and text",
+   the reference's layout; tools/cd_overview.py). The heading left above both columns; the video left, the lead, the points and the
+   button right. The video slot and play button are Abhishek's Life gallery's (no file yet) ---------- */
+/* (user 2026-11-30, "let the heading and the sub be in the same line, so that we could optimize the space": one grid of two rows, the
+   heading beside the lead (their last lines level), the video beside the points. The left column is as wide as the heading's longer
+   line, so its line break stays where it is; the video takes that width. The page's heading gap between the rows) */
+.cd-ov3__grid { display: grid; grid-template-columns: minmax(0, max-content) minmax(380px, 1fr); column-gap: clamp(40px, 4.4vw, 64px);
+  row-gap: var(--hd-gap); align-items: start; width: 100%; }
+.cd-ov3__head { align-self: end; min-width: 0; }
+main.cd .cd-ov3__head .h2 { margin-bottom: 0; text-align: left; margin-left: 0; }
+.cd-ov3__video { width: 0; min-width: 100%; }   /* (adds nothing to the column's width; fills what the heading sets) */
+.cd-ov3__video { position: relative; margin: 0; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 20px; background: #2A140C;
+  box-shadow: 0 26px 50px -26px rgb(74 30 10 / .5); }
+.cd-ov3__video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cd-ov3__shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgb(24 10 4 / 0) 50%, rgb(24 10 4 / .62));
+  pointer-events: none; transition: opacity .3s ease; }
+.cd-ov3__cap { position: absolute; left: 24px; bottom: 20px; z-index: 1; margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; color: #fff;
+  transition: opacity .3s ease; }
+.cd-ov3__video.is-playing .cd-ov3__shade, .cd-ov3__video.is-playing .cd-ov3__cap { opacity: 0; }
+.cd-ov3__lead { align-self: end; margin: 0; font-size: 17px; line-height: 1.65; color: var(--body, #4A4A4A); text-wrap: pretty; }
+.cd-ov3__list { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.cd-ov3__list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; }
+/* (user 2026-11-30, "accessibility issues": the peach box was 1.02:1 on the beige ground, so it read as a smudge; now white, as Abhishek's
+   icon cards' discs, with a thin brand edge so the box shows on beige; the brand icon on white is 5.2:1, its stroke 2) */
+.cd-ov3__ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(194 65 12 / .28); color: var(--brand, #C2410C); }
+.cd-ov3__t { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.35; letter-spacing: 0; color: var(--ink, #1E1A17); }
+.cd-ov3__d { margin: 4px 0 0; font-size: 15px; line-height: 1.55; color: var(--body, #4A4A4A); text-wrap: pretty; }
+.cd-ov3__act { margin-top: 32px; }
+
+/* ---------- the review banner under Success stories (user 2026-11-30): Abhishek's programmes help banner as on his homepage
+   (tools/cd_proof.py, review_banner); only the space above it is set here ---------- */
+.cd-rev { margin-top: clamp(40px, 4vw, 56px); }
+
+/* (Admission and fees has no visible heading any more, user 2026-11-30 "remove this": the hidden heading's header takes no space, so the
+   orange box sits the section's own spacing from its top, as from its foot) */
+main.cd #admission .cd-head { margin-bottom: 0; }
+
+/* ---------- Proof (user 2026-11-30, "we need to add a proof section too"; tools/cd_proof.py, proof): his tab bar, a line under it, then
+   the tab's frames; the four panels share one cell so the box keeps one height and the video rail stays measured while hidden. The
+   frames are placeholders until the files come (photos, admission-form scans, handwritten notes) ---------- */
+#proof .cd-pf { display: grid; }
+#proof .cd-pf > .cd-pf__p { grid-area: 2 / 1; min-width: 0; }
+#proof .cd-pf > .cd-pf__p[hidden] { display: block; visibility: hidden; }
+#proof .cd-pf .tabs { margin: 0 auto 18px; }
+.cd-pf__n { margin-left: 6px; font-size: .78em; opacity: .6; }
+.cd-pf__note { margin: 0 0 22px; text-align: center; font-size: 15px; color: var(--body, #4A4A4A); }
+.cd-pf__grid { display: grid; gap: clamp(16px, 2vw, 24px); width: 100%; max-width: 1320px; margin: 0 auto; }
+.cd-pf__grid--photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cd-pf__grid--forms { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cd-pf__grid--notes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cd-pf__item { margin: 0; min-width: 0; }
+.cd-pf__ph { display: grid; place-content: center; justify-items: center; gap: 10px; border-radius: 14px; background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(122 42 10 / .14); color: rgb(122 42 10 / .45); font-size: 13.5px; }
+.cd-pf__item--photo .cd-pf__ph { aspect-ratio: 4 / 3; }
+.cd-pf__item--form .cd-pf__ph { aspect-ratio: 1 / 1.41; }
+.cd-pf__item--note .cd-pf__ph { aspect-ratio: 3 / 4; }
+.cd-pf__item figcaption { display: grid; gap: 2px; margin-top: 12px; }
+.cd-pf__item figcaption b { font: 500 19px/1.25 var(--f-title, Georgia), serif; color: var(--ink, #1E1A17); }
+.cd-pf__item figcaption small { font-size: 13.5px; line-height: 1.4; color: var(--body, #4A4A4A); }
+@media (max-width: 1000px) {
+  .cd-pf__grid--forms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cd-pf__grid--notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) { .cd-pf__grid--photos, .cd-pf__grid--forms, .cd-pf__grid--notes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- the section nav (user 2026-11-30, "a secondary nav pop when scrolling down ... only the important sections", after Coursera's
+   course page): once the hero has scrolled away, a white band slides down behind the floating nav with the page's main sections in a row
+   under it, the one you are reading underlined in the brand colour; a click goes to the section (js/course-detail.js) ---------- */
+.cd-sn { position: fixed; top: 0; left: 0; right: 0; z-index: 45; padding-top: calc(var(--cd-nav-b) + 4px);
+  background: #FFFAF3;   /* (the course finder's filter bar: its cream, its hairline and its shadow; user 2026-11-30 "use this colour for the secondary nav") */
+  box-shadow: 0 1px 0 rgb(122 42 10 / .1), 0 10px 24px -18px rgb(60 25 5 / .35); transform: translateY(-100%);
+  transition: transform .35s cubic-bezier(.22, .8, .24, 1); }
+.cd-sn[hidden] { display: block; visibility: hidden; }
+.cd-sn.is-on { transform: none; visibility: visible; }
+.cd-sn__in { display: flex; gap: 4px; max-width: calc(1320px + 2 * var(--px, 60px)); margin: 0 auto; padding: 0 var(--px, 60px); overflow-x: auto; scrollbar-width: none; }
+.cd-sn__a:first-child { margin-left: -16px; }   /* (the first name lines up with the page's content edge) */
+.cd-sn__in::-webkit-scrollbar { display: none; }
+.cd-sn__a { position: relative; flex: none; display: inline-flex; align-items: center; height: 48px; padding: 0 16px; font: 600 15px/1 var(--f, Mukta), sans-serif;
+  color: var(--ink, #1E1A17); text-decoration: none; white-space: nowrap; transition: color .2s ease; }
+.cd-sn__a::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--brand, #C2410C);
+  transform: scaleX(0); transition: transform .3s cubic-bezier(.22, .8, .24, 1); }
+.cd-sn__a:hover { color: var(--brand, #C2410C); }
+.cd-sn__a[aria-current="true"] { color: var(--brand, #C2410C); }
+.cd-sn__a[aria-current="true"]::after { transform: none; }
+.cd-sn__a:focus-visible { outline: 2px solid var(--brand, #C2410C); outline-offset: -4px; border-radius: 6px; }
+/* (a section reached from it lands under the band, not behind it) */
+main.cd > section[id] { scroll-margin-top: calc(var(--cd-nav-b) + 52px - 96px); }   /* (with the page's scroll-padding-top of 96px: the section's top meets the band's foot) */
+@media (prefers-reduced-motion: reduce) { .cd-sn, .cd-sn__a::after { transition: none; } }
+/* (Topper photos as the homepage's image gallery, user 2026-11-30: his row runs edge to edge, out through the section's side padding,
+   clipped there; until the photos come, each frame holds the placeholder) */
+#proof .cd-pf__gal { margin-inline: calc(-1 * var(--px, 60px)); overflow-x: clip; }
+#proof .cd-pf__gal .lg__track { margin-top: calc(var(--cpad) * -1 + 8px); overflow-y: hidden; overscroll-behavior-y: auto; }
+/* (the row scrolls sideways only, user 2026-11-30 "when i place the mouse on top of the images and scrolls it behaves like this": the curved
+   cards made it taller than its box, so a wheel over it scrolled the cards up over the line above instead of scrolling the page) */
+.cd-pf__ph--fill { position: absolute; inset: 0; border-radius: inherit; background: #fff; }
+/* (his rule that shows the middle card's caption, .is-mid set by the script: kept here, as the style tool keeps only rules whose classes
+   are in the markup) */
+#lifeGal .lg__slide.is-mid > p { opacity: 1; }
+
+/* ---------- admission forms as paper stacks (user 2026-11-30, "the admission forms can be shown in a layout like this", a photo of a cream
+   sheet on a grey and a white sheet, a paperclip at its top left and a yellow sticky note at its top right): the scan goes on the front
+   sheet; the sticky note carries the rank in the handwriting face (Caveat, as the postcards) ---------- */
+.cd-stk { position: relative; aspect-ratio: 1 / 1.4; border-radius: 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .14 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(160deg, #FCFAF6 0%, #F2EDE4 100%);
+  box-shadow: 0 0 0 1px rgb(70 45 20 / .06), 0 1px 2px rgb(60 30 10 / .1), 0 10px 14px -10px rgb(60 30 10 / .3), 0 30px 40px -28px rgb(60 30 10 / .45); }
+.cd-pf__item--stack:nth-child(odd) .cd-stk { rotate: -.7deg; }   /* (each stack set down a little askew) */
+.cd-pf__item--stack:nth-child(even) .cd-stk { rotate: .55deg; }
+.cd-stk::before { content: ""; position: absolute; left: 9%; top: 9%; right: 7%; bottom: 8%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .14 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(170deg, #EAE9E5 0%, #DAD8D2 100%);
+  box-shadow: 0 1px 1px rgb(0 0 0 / .1), 1px 3px 6px -3px rgb(40 30 20 / .3); rotate: .8deg; }   /* (the grey sheet) */
+.cd-stk__page { position: absolute; left: 7%; top: 7%; right: 11%; bottom: 11%; display: grid; place-content: center; justify-items: center; gap: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .14 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(165deg, #F8F1E3 0%, #EEE3CF 100%);
+  box-shadow: 0 1px 1px rgb(60 30 10 / .14), 2px 5px 9px -4px rgb(60 30 10 / .32), inset 0 0 0 1px rgb(255 255 255 / .35);
+  color: rgb(122 42 10 / .4); font-size: 12.5px; }
+.cd-stk__clip { position: absolute; z-index: 2; left: 15%; top: 4.5%; width: 6.5%; min-width: 11px; height: auto; overflow: visible;
+  filter: drop-shadow(.6px 1px .6px rgb(40 30 20 / .35)); }   /* (upright, its top loop just over the front sheet's top edge) */
+.cd-stk__note { position: absolute; z-index: 1; right: 13%; top: 8%; display: grid; place-content: center; justify-items: center; width: 38%; aspect-ratio: 1 / 1.05;
+  background: linear-gradient(180deg, rgb(150 110 0 / .1) 0 13%, transparent 13.5%), linear-gradient(170deg, #FAEBAA 0%, #F4E08F 100%);
+  box-shadow: 0 1px 1px rgb(90 70 0 / .18), 4px 7px 9px -5px rgb(70 50 0 / .4); rotate: 2.5deg; color: #4A3A22; text-align: center; }   /* (the second shadow: its lifted bottom edge) */
+.cd-pf__item--stack:nth-child(3n+2) .cd-stk__note { rotate: -1.8deg; }
+.cd-pf__item--stack:nth-child(3n) .cd-stk__note { rotate: 1deg; }
+.cd-stk__note b { font: 600 clamp(18px, 1.7vw, 26px)/1 Caveat, cursive; }
+.cd-stk__note small { margin-top: 2px; font: 500 clamp(13px, 1.1vw, 16px)/1 Caveat, cursive; }
+
+/* ---------- written testimonials as spiral notepads (user 2026-11-30, "written testimonials as such", a photo of a white spiral-bound
+   notepad): a white page with round corners and a soft shadow under it, black wire coils along its top; the scan goes on the page ---------- */
+.cd-pad { position: relative; padding-top: 14px; }
+.cd-pad__page { display: grid; place-content: center; justify-items: center; gap: 8px; aspect-ratio: 1 / 1.42; border-radius: 10px; background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .05), 0 22px 26px -20px rgb(40 30 20 / .55); color: rgb(122 42 10 / .4); font-size: 12.5px; }
+.cd-pad__rings { position: absolute; z-index: 1; top: 0; left: 6%; right: 6%; height: 30px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='30' viewBox='0 0 26 30'%3E%3Crect x='8' y='20' width='10' height='8' rx='1.5' fill='%23202020'/%3E%3Cpath d='M10 24V6.5a3 3 0 0 1 6 0V24' fill='none' stroke='%23262626' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M12.2 4.6a2.2 2.2 0 0 1 2.6 0' fill='none' stroke='%23707070' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 26px 30px; background-repeat: space no-repeat; }   /* (whole coils only, spaced evenly) */
+/* (the gallery's arrows show while the pointer is over the row or an arrow has focus, user 2026-11-30 "on hover the buttons should
+   appear"; his group-hover rule did not carry over; set level with the middle of the cards) */
+#lifeGal .lg__arw { top: calc(var(--cpad) + var(--ch) / 2 - 22px); }   /* (level with the cards' middle: the track's negative margin collapses into the rail) */
+/* (and at the row's own edges at every width, user 2026-11-30 "the button alignment compared to the carousel is off": his arrows sit at the
+   content column's edge, which on a wide screen lands in the middle of the second card; the row runs edge to edge, so they go to its ends) */
+#lifeGal .lg__arw.lg__prev { left: clamp(16px, 1.8vw, 32px); }
+#lifeGal .lg__arw.lg__next { right: clamp(16px, 1.8vw, 32px); }
+@media (hover: hover) { #lifeGal .lg__rail:hover .lg__arw { opacity: 1; pointer-events: auto; translate: 0 0; } }
+#lifeGal .lg__arw:focus-within { opacity: 1; pointer-events: auto; translate: 0 0; }
+
+/* ---------- grounds (user 2026-11-30, "use this colour for the highlighted sections and use white for the bg", across the page): the page is
+   white; every section that was beige (the alternating bands, Toppers, Contact us, the hero) is cream. No pattern anywhere on the page
+   (user 2026-11-30, "lets remove the pattern from the course detail page"). The section nav keeps its beige ---------- */
+html.foot-curtain main.cd, main.cd { background: linear-gradient(#FFFAF3, #FFFAF3) 0 0 / 100% var(--cd-band) no-repeat, #fff; }   /* (cream under the nav at the top, as on the course finder) */
+main.cd > section.cd-band-beige, main.cd > section.cd-sec--beige, main.cd > #toppers { background: #FFFAF3 !important; }
+main.cd > .cd-hx { background: #FFFAF3; }
+/* (the figures card's strip is cream too and ends at the card, so no white band runs between the hero and Course overview: user 2026-11-30
+   "remove the white space in between") */
+main.cd > .cd-figs { background: #FFFAF3; padding-bottom: 0; }
+
+/* ---------- the nav as on the course finder (localhost:3011/courses; user 2026-11-30, "look at this page and see how the nav behaves and
+   the bg of the nav"): no white floating pill; the nav sits on the cream band (#FFFAF3, 24px corners, no shadow of its own) at every
+   scroll position, and once the hero is past, the section nav docks under it in the same cream, so the two read as one header with
+   one shadow at its foot (the course finder's filter bar does the same) ---------- */
+body.cdp .rn::after, body.cdp .rn.is-scrolled::after { background: #FFFAF3; box-shadow: none; border-radius: 24px; }
+
