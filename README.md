@@ -125,6 +125,21 @@ images, and moves `/_next/` to `/team-home/`). Our sheets would go after `base.b
 `passes.css`, `notices.css`, `chalkboard.css`) and our scripts before `</body>` (`passes.js`, then `notices.js` and
 `chalkboard.js`, which read the list `passes.js` shares).
 
+### A course detail page (/courses/upsc-gs-course): built from the team's staging components (30 Nov 2026)
+
+The UPSC GS Course 2027 page uses the team site's own staging components as they are (user: "use the same components as it is"):
+`python scripts/copy-team-parts.py --staging` copies them from `team/staging` into `src/team-staging` (imported as
+`@/team-staging/...`; the About and courses pages keep their `src/team` copies), and his stylesheets are in
+`public/team-staging/css` (copied from staging, `../assets` URLs made root-relative), linked by the page in his cascade order with
+his Google Fonts. His header, PageHero, "Why Vajiram & Ravi" (overview and six reasons), tabs, FAQ rows, FAQ, Talk to us,
+Contact us, the courses page's featured panel and course cards, closing call to action, footer and WhatsApp button are his; his
+behaviours run in his order (CourseBehaviour). The course's words go into the copied data files `lib/data/why-choose.ts` and
+`lib/data/faq.ts` (kept on re-copy). Drawn here in his tokens (`course-detail.css`): the figures row, in-page index, plan toggle,
+the shelf, the toppers' shields (his staging reel still shows placeholder portraits), the proof, the reviews' postcards, who should
+join, the comparison and the steps. The batch ticket is only for upcoming batches; this batch has started, so it is a course card.
+The copy is the client's reference (claude.ai artifact SqALrcEb4oUzYnd17zuFqw); words and figures in `src/data/course-detail.ts`.
+The book covers, notes and admission forms came from the reference (`public/images/course-detail/`).
+
 ### The courses page (/courses): the team's, as it is (30 Nov 2026)
 
 "/courses" is the team's own courses page (his course finder, components/sections/CourseFinder.jsx), copied the same way as the

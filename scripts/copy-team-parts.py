@@ -12,7 +12,9 @@ copy again instead.
 """
 import os, re, subprocess, sys
 
-REF = sys.argv[1] if len(sys.argv) > 1 else "team/main"
+STAGING = "--staging" in sys.argv
+args = [a for a in sys.argv[1:] if a != "--staging"]
+REF = args[0] if args else ("team/staging" if STAGING else "team/main")
 ROOTS = [
     "components/layout/NavigationBar.jsx",
     "components/sections/Hero/HeroIntro.jsx",
@@ -27,6 +29,41 @@ ROOTS = [
 # again.
 KEEP_IF_PRESENT = {"lib/data/hero.ts", "lib/data/why-choose.ts", "components/sections/Hero/HeroIntro.tsx", "components/sections/WhyChoose.tsx", "lib/data/faculty.ts", "components/sections/ContactUs.tsx"}
 OUT = "src/team"
+ALIAS = "@/team/"
+
+# --staging (30 Nov 2026): the course detail page is built from his staging branch's components as they are (the kebab-case
+# files: his header, page head, buttons, tabs, the homepage's Talk to us, Contact us, FAQ, closing call to action, stories ...),
+# copied into their own folder (src/team-staging, imported as @/team-staging/...) so the About and courses pages keep theirs.
+# The course's words go into the copied data files listed in STAGING_KEEP (left alone once they exist).
+if STAGING:
+    OUT, ALIAS = "src/team-staging", "@/team-staging/"
+    ROOTS = [
+        "components/layout/navigation-bar.jsx",
+        "components/layout/footer.jsx",
+        "components/layout/whatsapp-button.jsx",
+        "components/ui/page-hero.jsx",
+        "components/ui/batch-card.jsx",
+        "components/ui/tabs.jsx",
+        "components/ui/accordion.jsx",
+        "components/ui/rail.jsx",
+        "components/sections/home/hero-intro.jsx",
+        "components/sections/home/why-choose.jsx",
+        "components/sections/home/toppers-reel.jsx",
+        "components/sections/home/stories.jsx",
+        "components/sections/home/faq.jsx",
+        "components/sections/home/talk-to-us.jsx",
+        "components/sections/home/contact-us.jsx",
+        "components/sections/home/closing.jsx",
+        "components/sections/CourseFinder/Cover.jsx",
+        "components/sections/home/toppers-record.jsx",  # the record, year by year
+        "components/sections/home/video-stories.jsx",   # the toppers' videos (YouTube, in a dialog)
+        "components/ui/dialog.jsx",                     # the page's pop-ups
+        "components/ui/custom-select.jsx",   # the Talk to us form's dropdowns (window.enhanceSelect)
+        "lib/motion/scroll.js",              # his reveals (.rv -> .in); it starts Lenis only if window.Lenis exists, which ours does not set
+        "lib/motion/rise.js",                # card groups rising in turn (.rise)
+        "lib/motion/word-fill.js",
+    ]
+    KEEP_IF_PRESENT = {"lib/data/why-choose.ts", "lib/data/faq.ts"}   # the course page's overview, reasons and questions
 
 
 def show(path):
@@ -66,9 +103,9 @@ while queue:
     def point(m):
         spec = m.group(3)
         if spec == "@/app/tailwind-sections.css":
-            new = "@/team/tailwind-sections.css"
+            new = ALIAS + "tailwind-sections.css"
         elif spec.startswith("@/components/") or spec.startswith("@/lib/"):
-            new = "@/team/" + spec[2:]
+            new = ALIAS + spec[2:]
         else:
             new = spec
         return m.group(1) + m.group(2) + new + m.group(2)
@@ -79,7 +116,7 @@ while queue:
         out = out[:-4] + ".tsx"
     elif out.endswith(".js"):
         out = out[:-3] + ".ts"
-    head = f"// Copied from abhishekps-web/vajiram-ravi ({REF} {sha}): {path}. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py.\n// @ts-nocheck\n"
+    head = f"// Copied from abhishekps-web/vajiram-ravi ({REF} {sha}): {path}. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py{' --staging' if STAGING else ''}.\n// @ts-nocheck\n"
     dest = os.path.join(OUT, out)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     if out in KEEP_IF_PRESENT and os.path.exists(dest):

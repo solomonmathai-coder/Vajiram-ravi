@@ -18,7 +18,7 @@ export const PHONE_MAX = 767;
  * the user: "now let's make this about page responsive", about.css and the team components' own). Matched exactly, so
  * /courses/books keeps its canvas and phone layout.
  */
-export const FLUID_PAGES = ["/courses/kevin", "/about"]; // (Kevin's course finder moved from /courses on 30 Nov 2026)
+export const FLUID_PAGES = ["/courses/kevin", "/about", "/courses/upsc-gs-course"]; // (Kevin's course finder moved from /courses on 30 Nov 2026)
 
 const isFluid = (path: string) => FLUID_PAGES.includes(path.replace(/\/+$/, "") || "/");
 

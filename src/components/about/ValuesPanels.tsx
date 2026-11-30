@@ -13,8 +13,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * the section's head is the team site's (AboutPage). Same words and photographs (data/about-page aboutValues). Styles:
  * about.css (.ab-val).
  */
-export default function ValuesPanels() {
-  const { items } = aboutValues;
+type Panel = { title: string; text: string; photo: { src: string; width: number; height: number } };
+
+// `items` (30 Nov 2026): another page's panels in the same form (the course page's four words); the About values by default
+export default function ValuesPanels({ items = aboutValues.items as Panel[] }: { items?: Panel[] } = {}) {
   const [on, setOn] = useState(0);
   const wait = useRef(0);
 
