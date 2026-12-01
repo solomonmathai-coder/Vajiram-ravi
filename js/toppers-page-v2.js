@@ -39,7 +39,8 @@
   const fadedName = (p) => p.cut && FADED.has((p.cut.split('/').pop() || '').replace(/\.(png|webp)$/, '')) ? p.cut.split('/').pop().replace(/\.(png|webp)$/, '') : null;
   // (V2, user 2026-12-01 "from rank 11 lets use a dummy image for rest of all the toppers": AIR 11 and below show the dummy portrait,
   // a cut-out, until their real photos come)
-  const DUMMY = 'assets/img/toppers/portrait/placeholder-man.webp', dummy = (p) => p.rank >= 11;
+  // (and every topper from 2024 back, CSE and IFoS, user the same day "from 2024 use dummy image for all")
+  const DUMMY = 'assets/img/toppers/portrait/placeholder-man.webp', dummy = (p) => p.rank >= 11 || p.y <= 2024;
   const imgCls = (p) => dummy(p) ? '' : !p.cut ? ' class="is-boxed"' : fadedName(p) ? ' class="is-boxed is-faded"' : '';
   // (each of them cropped to the person, head to where the fade ends, so the face fills the panel: portrait/2025-diamond-fit)
   const imgSrc = (p) => dummy(p) ? DUMMY : fadedName(p) ? `assets/img/toppers/portrait/2025-diamond-fit/${fadedName(p)}.png` : (p.cut || p.photo);
