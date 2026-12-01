@@ -48,6 +48,11 @@ const Dialog = TeamDialog as unknown as (p: { id: string; titleId: string; title
 
 const d = (s: string) => ({ "--d": s }) as CSSProperties;
 
+// the four reviews on the page: a fair sample of the 23 (two 5-star, one 4-star, one 3-star, as the breakdown runs), only from
+// batches that have begun (the 2027 batch starts 24 Sep 2026), not the four best
+const BEGUN = REVIEWS.items.filter((r) => r.batch !== "2027");
+const SHOWN_REVIEWS = [...BEGUN.filter((r) => r.stars === 5).slice(0, 2), BEGUN.find((r) => r.stars === 4)!, BEGUN.find((r) => r.stars === 3)!];
+
 // a topper's programmes from his record (lib/data/toppers: "c", comma separated), named as his record names them
 const programmesOf = (c?: string) => (c || "").split(/,\s*|\s+&\s+/).map((x) => x.trim()).filter(Boolean)
   .map((x) => x.replace(/^IGP$/i, "Interview Guidance Programme").replace(/\bIGP\b/g, "Interview Guidance Programme").replace(/Prelims Cum Mains/g, "Prelims-cum-Mains"));
@@ -57,13 +62,15 @@ const NAV_ID: Record<string, string> = { toppers: "results", faq: "questions" };
 
 const started = false;   // the client's reference page presents its batches as upcoming (user, 1 Dec 2026)
 
-function Head({ label, title, intro, id, center = true, action }: { label: string; title: string; intro?: string; id: string; center?: boolean; action?: ReactNode }) {
+function Head({ label, title, intro, id, center = true, action, em }: { label: string; title: string; intro?: string; id: string; center?: boolean; action?: ReactNode; em?: string }) {
+  const at = em ? title.indexOf(em) : -1;
+  const t = at < 0 ? title : <>{title.slice(0, at)}<em>{em}</em>{title.slice(at + em!.length)}</>;
   // in the column: his listing pages' group heading (courses, upcoming batches), quiet, no cartouche label; a section's own action
   // (his text link, as "View all batches") sits at the heading's right, not left as a line under the content
   if (!center) return (
     <header className={`cf-group__head cd-gh rv${action ? " cd-gh--act" : ""}`}>
       <div>
-        <h2 id={id} className="cf-group__t">{title}</h2>
+        <h2 id={id} className="cf-group__t">{t}</h2>
         {intro && <p className="cf-group__sub">{intro}</p>}
       </div>
       {action && <div className="cd-gh__act">{action}</div>}
@@ -189,11 +196,10 @@ export default function CourseDetailPage() {
                 <div className="cd-buy__go">
                   <Button href={COURSE.batches[0].href} target="_blank" rel="noopener" iconEnd="arrow" fullWidth data-enrol>Enrol now</Button>
                 </div>
-                <p className="cd-buy__more">
-                  <button type="button" data-open="dlgCall">Book a counselling call</button>
-                  <span aria-hidden="true" />
-                  <a href={COURSE.phone.href}>Call {COURSE.phone.label}</a>
-                </p>
+                <div className="cd-buy__more">
+                  <Button variant="link" size="xs" iconEnd="arrow" data-open="dlgCall">Book a counselling call</Button>
+                  <a className="cd-buy__tel" href={COURSE.phone.href}>or call {COURSE.phone.label}</a>
+                </div>
               </div>
             </div>
             </div>
@@ -226,7 +232,7 @@ export default function CourseDetailPage() {
 
             {/* about the course: the overview, the figures, the three things it does */}
             <section id="overview" aria-labelledby="overviewH" className="cd-blk">
-              <Head id="overviewH" label={OVERVIEW.label} title={OVERVIEW.title} center={false} />
+              <Head id="overviewH" label={OVERVIEW.label} title={OVERVIEW.title} em="Mains and the interview" center={false} />
               <div className="cd-ov">
                 <div>
                   <p className="cd-ov__p">{OVERVIEW.body}</p>
@@ -298,16 +304,30 @@ export default function CourseDetailPage() {
                   <li key={p.title} className="rv" style={{ "--d": `${0.04 * i}s`, "--c": SCHEDULE.fams[p.fam] } as CSSProperties}>
                     <span className="cd-tl__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                     <div className="cd-tl__b">
-                      <p className="cd-tl__k">{p.when}{p.unlock && <span className="cd-ph__tag cd-ph__tag--free">Unlocks free</span>}</p>
+                      {p.unlock
+                        ? <p className="cd-tl__free"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 7.7-1.5" /></svg><span><b>Free</b> {p.when.replace(/^On /, "on ")}</span></p>
+                        : <p className="cd-tl__k">{p.when}</p>}
                       <h3>{p.title}</h3>
                       <p>{p.text}</p>
                     </div>
                   </li>
                 ))}
               </ol>
-              <div className="cd-day cd-paper rv" style={d(".1s")}>
-                <div className="cd-day__hd"><h3>{SCHEDULE.day.title}</h3><p>{SCHEDULE.day.note}</p></div>
-                <ul>{SCHEDULE.day.rows.map(([k, v], i) => <li key={i}><b>{k}</b><span>{v}</span></li>)}</ul>
+              {/* a normal day, read as a day: the class at its time, the daily work after it, then what comes along the way
+                  (the same rows, grouped by how often they happen, not six boxes under caps labels) */}
+              <div className="cd-day2 rv" style={d(".1s")}>
+                <div className="cd-day2__hd"><h3>{SCHEDULE.day.title}</h3><p>{SCHEDULE.day.note}</p></div>
+                <div className="cd-day2__cols">
+                  <div>
+                    <p className="cd-day2__t">Every day</p>
+                    <p className="cd-day2__time"><b>{SCHEDULE.day.rows[0][0]}</b><span>{SCHEDULE.day.rows[0][1]}</span></p>
+                    <ul>{SCHEDULE.day.rows.slice(1).filter(([k]) => k === "Daily").map(([, v]) => <li key={v}>{v}</li>)}</ul>
+                  </div>
+                  <div>
+                    <p className="cd-day2__t">Along the way</p>
+                    <ul>{SCHEDULE.day.rows.slice(1).filter(([k]) => k !== "Daily").map(([k, v]) => <li key={v}>{v}<small>{k}</small></li>)}</ul>
+                  </div>
+                </div>
               </div>
             </section>
 
@@ -322,11 +342,12 @@ export default function CourseDetailPage() {
                   const t = educators.find((e) => e.name === f.name);
                   return (
                     <li key={f.name} className="rv" style={d(`${0.04 * i}s`)}>
-                      {t && <img src={t.photo} alt="" width={64} height={64} loading="lazy" />}
-                      <div>
-                        <p className="cd-teach__s">{f.subjects.join(" · ")}</p>
+                      {/* his faculty card: the portrait first, the name in the serif, the subject, his gold hairline, the facts as a sentence */}
+                      {t && <span className="cd-teach__pic"><img src={t.photo} alt="" width={300} height={300} loading="lazy" /></span>}
+                      <div className="cd-teach__b">
                         <h3>{f.name}</h3>
-                        {t && <p className="cd-teach__m">{[t.experience, t.qualifications].filter(Boolean).join(" · ")}</p>}
+                        <p className="cd-teach__s">{f.subjects.join(", ")}</p>
+                        {t && <p className="cd-teach__m">{[t.experience, t.qualifications?.replace(/^([^,]+),\s*(.+)$/, "$1 in $2")].filter(Boolean).join(". ")}.</p>}
                       </div>
                     </li>
                   );
@@ -383,8 +404,9 @@ export default function CourseDetailPage() {
             </section>
 
             {/* results: the institute's figures for CSE 2025 (his words), the top ten, the full record on the toppers page */}
+            <div className="cd-chap rv" aria-hidden="true"><SectionLabel align="center" reveal={false}>The results</SectionLabel></div>
             <section id="results" aria-labelledby="ranksBH" className="cd-blk">
-              <Head id="ranksBH" label="Results" title="Results from Vajiram & Ravi classrooms" intro="In UPSC CSE 2025, all ten of the top ten ranks and 36 of the top 50 were prepared with Vajiram & Ravi, and a Vajiram & Ravi student has been AIR 1 in every UPSC result since 2016." center={false} action={<Button href="https://vajiramandravi.com/ias-selections-from-vajiram/" target="_blank" rel="noopener" variant="link" size="sm" iconEnd="arrow">View all toppers</Button>} />
+              <Head id="ranksBH" label="Results" title="Results from Vajiram & Ravi classrooms" em="Vajiram & Ravi classrooms" intro="In UPSC CSE 2025, all ten of the top ten ranks and 36 of the top 50 were prepared with Vajiram & Ravi, and a Vajiram & Ravi student has been AIR 1 in every UPSC result since 2016." center={false} action={<Button href="https://vajiramandravi.com/ias-selections-from-vajiram/" target="_blank" rel="noopener" variant="link" size="sm" iconEnd="arrow">View all toppers</Button>} />
               <ul className="cd-figs cd-figs--sm" aria-label="Results at a glance">
                 <li className="rv"><b>10/10</b><span>Top ten, CSE 2025</span></li>
                 <li className="rv" style={d(".05s")}><b>36/50</b><span>Top fifty, CSE 2025</span></li>
@@ -409,8 +431,8 @@ export default function CourseDetailPage() {
                       </span>
                       <p className="cd-dr__n" aria-hidden="true"><small>AIR</small> {t.air}</p>
                       <h3 className="cd-dr__name">{t.name}<span className="cd-vh">, All India Rank {t.air}, UPSC CSE 2025</span></h3>
-                      <p className="cd-dr__prog">UPSC CSE 2025{progs.length ? ` · ${progs.slice(0, 2).join(" · ")}${progs.length > 2 ? ` +${progs.length - 2} more` : ""}` : ""}</p>
-                      {mine && <p className="cd-dr__this">This course</p>}
+                      {progs.length > 0 && <p className="cd-dr__prog">{progs[0]}{progs.length > 1 ? ` +${progs.length - 1} more` : ""}</p>}
+                      {mine && <p className="cd-dr__this cd-hand"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M37 21C27 21 13 17 6 5M6 5l-1 8M6 5l8 2" /></svg>took this very course</p>}
                     </li>
                   );
                 })}
@@ -432,10 +454,10 @@ export default function CourseDetailPage() {
               <ul id="proof-photos" role="tabpanel" className="cd-tiles cd-tiles--photo">
                 {PROOF_PHOTOS.map((g, i) => (
                   <li key={`${g.who}-${i}`}>
-                    <button type="button" className="cd-tile" data-open="dlgImage" data-img={g.photos[0]} data-img-cap={`${g.who}, ${g.rank}`} aria-label={`View a photograph of ${g.who}`}>
-                      <span className="cd-tile__f"><img src={g.photos[0]} alt="" loading="lazy" /></span>
-                      <span className="cd-tile__go" aria-hidden="true">View</span>
-                    </button>
+                    {/* a photograph is seen at this size; no pop-up (user 1 Dec 2026, "no need to click and view") */}
+                    <span className="cd-tile cd-tile--still">
+                      <span className="cd-tile__f"><img src={g.photos[0]} alt={`${g.who}, ${g.rank}`} loading="lazy" /></span>
+                    </span>
                     <p className="cd-tile__c"><b>{g.who}</b><span>{g.rank}</span></p>
                   </li>
                 ))}
@@ -477,23 +499,23 @@ export default function CourseDetailPage() {
 
             {/* reviews: the rating, its breakdown and the first reviews from the course's students; all 23 and writing one in pop-ups */}
             <section id="reviews" aria-labelledby="reviewsH" className="cd-blk">
-              <Head id="reviewsH" label="Student reviews" title="What students of this course say" intro={REVIEWS.intro} center={false} />
+              <Head id="reviewsH" label="Student reviews" title="What students of this course say" em="of this course" intro={REVIEWS.intro} center={false} />
               <div className="cd-rv">
                 <div className="cd-rv__sum">
                   <p className="cd-rv__score"><b>{COURSE.rating.score}</b><Stars n={COURSE.rating.score} /><span>{COURSE.rating.count} reviews</span></p>
                   <ul className="cd-rvsum__bars">
-                    {REVIEWS.bars.map(([n, pct]) => <li key={n}><span>{n} ★</span><i style={{ "--w": `${pct}%` } as CSSProperties} /><span>{pct}%</span></li>)}
+                    {REVIEWS.bars.map(([n, pct]) => <li key={n}><span>{n} ★</span><i style={{ "--w": `${pct}%` } as CSSProperties} /><span>{Math.round((pct * COURSE.rating.count) / 100)}</span></li>)}
                   </ul>
                   <div className="cd-rv__acts">
                     <Button variant="outline" size="sm" fullWidth data-open="dlgReviews">Read all {COURSE.rating.count} reviews</Button>
-                    <button type="button" className="cd-rv__write" data-open="dlgReview">Write a review</button>
+                    <Button variant="link" size="xs" iconEnd="arrow" data-open="dlgReview">Write a review</Button>
                   </div>
                 </div>
                 <ul className="cd-rv__list">
-                  {REVIEWS.items.slice(0, 4).map((r, i) => (
+                  {SHOWN_REVIEWS.map((r, i) => (
                     <li key={i} className="rv" style={d(`${0.05 * i}s`)}>
                       <Stars n={r.stars} />
-                      <p className="cd-rv__t">{r.text}</p>
+                      <p className="cd-rv__t"><span className="cd-rv__q" aria-hidden="true">“</span>{r.text}</p>
                       <p className="cd-rv__by"><b>{r.name}</b><span>{r.mode} · {r.batch} batch</span></p>
                     </li>
                   ))}
@@ -502,8 +524,9 @@ export default function CourseDetailPage() {
             </section>
 
             {/* why Vajiram & Ravi: the six reasons, each with its drawn icon */}
+            <div className="cd-chap rv" aria-hidden="true"><SectionLabel align="center" reveal={false}>Why Vajiram &amp; Ravi</SectionLabel></div>
             <section id="why-us" aria-labelledby="whyH" className="cd-blk">
-              <Head id="whyH" label="Why Vajiram & Ravi" title={WHY.title} intro={WHY.intro} center={false} />
+              <Head id="whyH" label="Why Vajiram & Ravi" title={WHY.title} em="works" intro={WHY.intro} center={false} />
               <ul className="cd-fit">
                 {REASONS.map((r, i) => (
                   <li key={r.t} className="rv" style={d(`${0.05 * i}s`)}>
@@ -544,19 +567,24 @@ export default function CourseDetailPage() {
             {/* who should join */}
             <section id="fit" aria-labelledby="fitH" className="cd-blk">
               <Head id="fitH" label={FIT.label} title={FIT.title} intro={FIT.intro} center={false} />
-              <ul className="cd-fit">
-                {FIT.items.map((f, i) => (
-                  <li key={f.title} className="rv" style={d(`${0.05 * i}s`)}>
-                    <Icon name={f.icon} />
-                    <div><h3>{f.title}</h3><p>{f.text}</p></div>
-                  </li>
-                ))}
-              </ul>
+              {/* the student this is built for: the six statements in one warm panel, each with its drawn icon; to read, not to tick
+                  (empty rings read as checkboxes, user 1 Dec 2026) */}
+              <div className="cd-who2 rv">
+                <ul>
+                  {FIT.items.map((f) => (
+                    <li key={f.title}>
+                      <Icon name={f.icon} />
+                      <div><h3>{f.title}</h3><p>{f.text}</p></div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </section>
 
             {/* fee and how to join: the fee options, then the five steps */}
+            <div className="cd-chap rv" aria-hidden="true"><SectionLabel align="center" reveal={false}>Joining</SectionLabel></div>
             <section id="admission" aria-labelledby="admissionH" className="cd-blk">
-              <Head id="admissionH" label={ADMISSION.label} title={ADMISSION.title} intro={ADMISSION.intro} center={false} />
+              <Head id="admissionH" label={ADMISSION.label} title={ADMISSION.title} em="how to join" intro={ADMISSION.intro} center={false} />
               <ul className="cd-plans">
                 {COURSE.plans.map((p) => (
                   <li key={p.id} className="cd-plan">
@@ -657,8 +685,14 @@ export default function CourseDetailPage() {
 
             {/* talk to a counsellor: his form, on its paper, as the column's last part */}
             <section id="contact" aria-labelledby="counH" className="cd-blk">
-              <Head id="counH" label="Talk to us" title="Talk to a counsellor" intro="Schedule a free call with a counsellor to answer your questions, with no pressure to enrol." center={false} />
-              <TalkForm className="rv cd-talk" style={undefined} />
+              {/* his /contact page: the heading beside the form (no empty half beside a narrow form); no phone line here,
+                  the fee card beside it already carries the number */}
+              <div className="cd-talkwrap">
+                <div className="cd-talkwrap__side">
+                  <Head id="counH" label="Talk to us" title="Talk to a counsellor" em="counsellor" intro="Schedule a free call with a counsellor to answer your questions, with no pressure to enrol." center={false} />
+                </div>
+                <TalkForm className="rv cd-talk" style={undefined} />
+              </div>
             </section>
           </div>
         </div>

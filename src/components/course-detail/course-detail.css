@@ -411,7 +411,7 @@ dialog.dlg:not([open]) { display: none; }
 .cd-page .cd-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 22px; font: 500 14px/1.3 var(--f); color: rgba(42, 26, 12, .55); }
 .cd-page .cd-crumbs a { color: #2A1A0C; text-decoration: underline; text-decoration-color: rgba(42, 26, 12, .25); text-underline-offset: 4px; transition: color .25s, text-decoration-color .25s; }
 .cd-page .cd-crumbs a:hover { color: var(--brand); text-decoration-color: var(--brand); }
-.cd-page .cd-head__t { margin: 0; font: 400 clamp(44px, 4.8vw, 68px)/1.02 var(--f-title); letter-spacing: -.025em; color: #2A1A0C; text-wrap: balance; }
+.cd-page .cd-head__t { margin: 0; font: 400 clamp(40px, 4.6vw, 64px)/1.02 var(--f-title); letter-spacing: -.025em; color: #2A1A0C; text-wrap: balance; }
 .cd-page .cd-head__lede { max-width: 640px; margin: 18px 0 0; font: 500 18px/1.55 var(--f); color: #3A2410; text-wrap: pretty; }
 .cd-page .cd-head__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; }
 .cd-page .cd-head__meta .cd-pill { margin: 0; }
@@ -437,10 +437,7 @@ dialog.dlg:not([open]) { display: none; }
 .cd-page .cd-buy .cd-seg { display: flex; margin: 0; }
 .cd-page .cd-buy .cd-seg__o { flex: 1; }
 .cd-page .cd-buy__go { margin-top: 14px; }
-.cd-page .cd-buy__more { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px 0 0; }
-.cd-page .cd-buy__more > span { width: 1px; height: 14px; background: var(--cd-line); }
-.cd-page .cd-buy__more :is(a, button) { padding: 0; border: 0; background: none; cursor: pointer; font: 600 13.5px/1.3 var(--f); color: var(--brand); text-decoration: underline; text-decoration-color: rgba(194, 65, 12, .3); text-underline-offset: 3px; transition: text-decoration-color .25s; }
-.cd-page .cd-buy__more :is(a, button):hover { text-decoration-color: var(--brand); }
+.cd-page .cd-buy__more { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 16px 0 0; }
 .cd-page .cd-buy__inc { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #E2C7A8; }
 .cd-page .cd-buy__inc h3 { margin: 0; font: 700 11px/1.2 var(--f); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
 .cd-page .cd-buy__inc .cd-ticks { gap: 6px; margin-top: 10px; font-size: 13.5px; color: var(--ink); }
@@ -1075,3 +1072,338 @@ html.cd-v-a .cd-vb { display: none; }
 .cd-page .cd-dr__this { margin: 8px 0 0; padding: 3px 9px; border-radius: 999px; background: rgba(194, 65, 12, .1); font: 700 10px/1.3 var(--f); letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
 @media (max-width: 860px) { .cd-page .cd-shields { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .cd-page .cd-shields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 8px; } }
+
+/* ==== Polish (1 Dec 2026, "lacks polish"): the page set on Abhishek's system, measured from his /courses, /upcoming-batches,
+   /infographics and homepage. One rhythm, one type scale, one card, his link. ====
+   rhythm    sections 56px apart with a hairline between (his groups are 56px apart); heading block -> content --hd-gap 24px (team main,
+             2026-11-27); group title 34px (cf-group__t), its line 16/24 at 8px
+   type      fig 34 / 26 serif 500 . card title serif 22/600 (cf-help__t) . sub-section 24/600 . name 17/600 (cf-card__t)
+             body 15/1.55 #4A4A4A (cf-help__p) . meta 14 . kicker 12/600 caps brand (cf-help__k) . label 11/600 caps #8A776A
+   card      white, 1px #EADBC4, 12px (cf-card); no shadow
+   links     his Button link (serif 16/600 brand, arrow) */
+.cd-page { --cd-hair: #EADBC4; --cd-label: #8A776A; --cd-sep: clamp(44px, 4.4vw, 56px); }
+
+/* rhythm: sections */
+.cd-page .cd-top .cd-blk { padding-top: var(--cd-sep); }
+.cd-page .cd-top .cd-blk + .cd-blk { margin-top: var(--cd-sep); border-top: 1px solid var(--cd-hair); }
+.cd-page .cd-top .cd-toc-slot + .cd-blk { padding-top: 48px; }
+.cd-page .cd-top .cd-blk > .cd-gh + * { margin-top: 24px; }
+.cd-page .cd-top .cd-gh .cf-group__t { text-wrap: balance; }
+.cd-page .cd-top .cd-gh .cf-group__sub { max-width: 600px; text-wrap: pretty; }
+.cd-page .cd-top .cd-subt { margin: 48px 0 0; font: 600 24px/1.2 var(--f-title); letter-spacing: -.01em; color: var(--ink); text-align: left; max-width: none; }
+.cd-page .cd-top .cd-subt + * { margin-top: 16px; }
+.cd-page .cd-top .cd-subt + .cd-subp { margin-top: 8px; }
+.cd-page .cd-top .cd-subp { font-size: 16px; line-height: 1.5; color: var(--body); max-width: 600px; }
+
+/* type: figures */
+.cd-page .cd-top :is(.cd-figs b, .cd-card__fig b, .cd-buy__fee b, .cd-rv__score b) { font: 500 34px/1 var(--f-title); letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+.cd-page .cd-top :is(.cd-plan__fee b, .cd-cmp__fee b) { font: 500 26px/1.05 var(--f-title); letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+.cd-page .cd-top :is(.cd-how__n, .cd-qa__n) { font: 500 22px/1.25 var(--f-title); }
+
+/* type: titles */
+.cd-page .cd-top :is(.cd-fit h3, .cd-how h3, .cd-tl__b h3, .cd-day__hd h3, .cd-buy__t, .cd-cmp__t) { font: 600 22px/1.25 var(--f-title); letter-spacing: -.005em; color: var(--ink); }
+.cd-page .cd-top :is(.cd-card h3, .cd-teach h3, .cd-ov__pts h3, .cd-who h3, .cd-steps li > span) { font: 600 17px/1.3 var(--f); color: var(--ink); }
+.cd-page .cd-top :is(.cd-tile__c b, .cd-rv__by b) { font: 600 15px/1.35 var(--f); color: var(--ink); }
+
+/* type: running text */
+.cd-page .cd-top :is(.cd-fit p, .cd-card p:not(.cd-card__fig), .cd-tl__b > p:not(.cd-tl__k), .cd-how p, .cd-ov__pts p, .cd-rv__t, .cd-plan__t, .cd-who p) { font-size: 15px; line-height: 1.55; color: var(--body); }
+.cd-page .cd-top :is(.cd-teach__m, .cd-day__hd p, .cd-day li > span, .cd-fine, .cd-tile__c span, .cd-rv__by span, .cd-ov__pic figcaption, .cd-plan__fee span, .cd-buy__fee span, .cd-cmp__facts span, .cd-rv__score > span) { font-size: 14px; font-weight: 400; line-height: 1.45; letter-spacing: 0; text-transform: none; }
+.cd-page .cd-top :is(.cd-batch small, .cd-books p span, .cd-rvsum__bars span) { font-size: 13px; }
+.cd-page .cd-top .cd-books p b { font-size: 14px; }
+.cd-page .cd-top .cd-buy__inc li { font-size: 14px; }
+
+/* type: kickers (brand caps) and labels (muted caps) */
+.cd-page .cd-top :is(.cd-buy__k, .cd-plan__k, .cd-tl__k, .cd-dr__this, .cd-ph__tag, .cd-day li > b, .cd-cmp .is-here .cd-cmp__k) { font: 600 12px/1.3 var(--f); letter-spacing: .14em; text-transform: uppercase; }
+.cd-page .cd-top :is(.cd-buy__lab, .cd-card__fig span, .cd-cmp__k, .cd-figs li > span) { font: 600 11px/1.3 var(--f); letter-spacing: .1em; text-transform: uppercase; color: var(--cd-label); }
+.cd-page .cd-top .cd-cmp .is-here .cd-cmp__k { color: var(--brand); }
+/* a teacher's subjects read as words, not a shouted caps line */
+.cd-page .cd-top .cd-teach__s { font: 600 13px/1.35 var(--f); letter-spacing: 0; text-transform: none; color: var(--brand); }
+
+/* the card: one look for every box in the column */
+.cd-page .cd-top :is(.cd-figs, .cd-day, .cd-inc, .cd-plan, .cd-cmp, .cd-reader) { border-radius: 12px; }
+.cd-page .cd-top :is(.cd-figs, .cd-day) { background: #fff; box-shadow: none; border: 1px solid var(--cd-hair); }
+.cd-page .cd-top .cd-cmp { box-shadow: none; }
+.cd-page .cd-top .cd-day li + li { border-left-color: var(--cd-hair); }
+.cd-page .cd-top .cd-day__hd { border-color: var(--cd-hair); }
+
+/* links: his link button; the phone number as plain words under it */
+.cd-page .cd-top .cd-buy__tel { font: 400 14px/1.3 var(--f); color: var(--body); text-decoration: none; transition: color .25s; }
+.cd-page .cd-top .cd-buy__tel:hover { color: var(--brand); }
+.cd-page .cd-top .cd-rv__acts { display: grid; justify-items: center; gap: 14px; }
+
+/* toppers: the programme a topper took, in words */
+.cd-page .cd-top .cd-dr__prog { max-width: 160px; margin-top: 6px; font: 400 13px/1.35 var(--f); letter-spacing: 0; text-transform: none; color: var(--body); }
+
+/* proof: three photographs fill the row */
+.cd-page .cd-top .cd-tiles--photo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* who should join: a checklist */
+.cd-page .cd-top .cd-who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; padding: 0; list-style: none; }
+.cd-page .cd-top .cd-who li { position: relative; padding-left: 34px; }
+.cd-page .cd-top .cd-who li::before { content: ""; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(194, 65, 12, .12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23C2410C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center / 15px no-repeat; }
+.cd-page .cd-top .cd-who h3 { margin: 0; }
+.cd-page .cd-top .cd-who p { margin: 4px 0 0; }
+
+@media (max-width: 640px) {
+  .cd-page .cd-top .cd-who { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .cd-page .cd-top .cd-tiles--photo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cd-page .cd-top :is(.cd-figs b, .cd-card__fig b, .cd-buy__fee b, .cd-rv__score b) { font-size: 30px; }
+  .cd-page .cd-top .cd-subt { margin-top: 40px; font-size: 22px; }
+  /* the figure strips: three to a row, so no figure is left alone on a line */
+  .cd-page .cd-top .cd-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 0; padding: 20px 4px; }
+  .cd-page .cd-top .cd-figs li { flex-direction: column; justify-content: flex-start; gap: 6px; padding: 0 6px; text-align: center; }
+  .cd-page .cd-top .cd-figs li::before { display: none; }
+  .cd-page .cd-top .cd-figs b { font-size: 26px; }
+  .cd-page .cd-top .cd-figs li > span { font-size: 10.5px; letter-spacing: .08em; }
+}
+
+/* card grids: every card in a grid the same size (each row as tall as the tallest card, not only its own neighbour);
+   the number sits on the title's line */
+.cd-page .cd-top :is(.cd-how, .cd-fit, .cd-teach, .cd-rv__list) { grid-auto-rows: 1fr; }
+.cd-page .cd-top .cd-how h3 { margin-top: 0; }
+@media (max-width: 640px) { .cd-page .cd-top :is(.cd-how, .cd-fit, .cd-teach, .cd-rv__list) { grid-auto-rows: auto; } }
+
+/* ==== Life (1 Dec 2026, "feels like an AI build ... give it breathing space, a life, a personality"): his homepage's voice,
+   used in a few chosen places, not everywhere.
+   - titles in his display voice (light serif, tight tracking), one phrase in the brand colour on each chapter's first title
+   - his section rhythm (--sec-y) and no rule under every section; the page's three later chapters each open with his
+     stats-line ornament (a hairline with a diamond), so the column reads as parts, not a list of seventeen boxes
+   - "How the programme helps" set open (numbers and words, no boxes); reviews set as quotations in the serif
+   - one note in the hand of his postcards and form, by the topper who took this course; the classroom photo's caption ==== */
+.cd-page .cd-top .cd-gh .cf-group__t { font: 400 clamp(32px, 3vw, 42px)/1.08 var(--f-title); letter-spacing: -.02em; color: var(--ink); }
+.cd-page .cd-top .cd-gh .cf-group__t em { font-style: normal; color: var(--brand); }
+.cd-page .cd-top .cd-gh .cf-group__sub { margin-top: 12px; max-width: 620px; font-size: 17px; line-height: 1.6; color: #4A3F35; }
+
+.cd-page .cd-top .cd-blk { padding-top: var(--sec-y); }
+.cd-page .cd-top .cd-blk + .cd-blk { margin-top: 0; border-top: 0; }
+.cd-page .cd-top .cd-toc-slot + .cd-blk { padding-top: 48px; }
+
+.cd-page .cd-top .cd-chap { display: flex; align-items: center; gap: 18px; margin: var(--sec-y) 0 0; font: 600 12px/1 var(--f); letter-spacing: .16em; text-transform: uppercase; color: var(--brand); }
+.cd-page .cd-top .cd-chap::before, .cd-page .cd-top .cd-chap::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(226, 199, 168, 0), #E2C7A8); }
+.cd-page .cd-top .cd-chap::after { background: linear-gradient(90deg, #E2C7A8, rgba(226, 199, 168, 0)); }
+.cd-page .cd-top .cd-chap span { display: inline-flex; align-items: center; gap: 12px; }
+.cd-page .cd-top .cd-chap span::before, .cd-page .cd-top .cd-chap span::after { content: ""; width: 6px; height: 6px; background: var(--flame, #E85020); transform: rotate(45deg); }
+.cd-page .cd-top .cd-chap + .cd-blk { padding-top: 44px; }
+
+/* how it helps: open, the numbers carry it */
+.cd-page .cd-top .cd-how { gap: 36px 48px; grid-auto-rows: auto; }
+.cd-page .cd-top .cd-how li { flex-direction: column; gap: 12px; padding: 20px 0 0; border: 0; border-top: 1px solid #E2C7A8; border-radius: 0; background: none; }
+.cd-page .cd-top .cd-how__n { font: 400 44px/1 var(--f-title); letter-spacing: -.02em; color: var(--brand); }
+.cd-page .cd-top .cd-how p { margin-top: 6px; }
+
+/* reviews: what students said, as quotations */
+.cd-page .cd-top .cd-rv__list li { padding: 22px 22px 18px; }
+.cd-page .cd-top .cd-rv__t { margin-top: 12px; font: 400 18px/1.5 var(--f-title); color: var(--ink); text-wrap: pretty; }
+.cd-page .cd-top .cd-rv__q { display: inline-block; height: 0; margin-right: 3px; font: 400 44px/0 var(--f-title); color: rgba(194, 65, 12, .45); vertical-align: -.32em; }
+
+/* the hand: his postcards' and form's Caveat */
+.cd-page .cd-top .cd-shields .cd-dr .cd-dr__this.cd-hand { display: flex; align-items: flex-start; gap: 2px; margin: 6px 0 0; padding: 0; border-radius: 0; background: none;
+  font: 600 20px/1 var(--font-hand), Caveat, "Segoe Script", cursive; letter-spacing: 0; text-transform: none; color: var(--brand); transform: rotate(-4deg); }
+.cd-page .cd-top .cd-hand svg { flex: none; width: 30px; height: 18px; margin-top: -8px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cd-page .cd-top .cd-ov .cd-ov__pic figcaption { margin-top: 8px; font: 600 20px/1.1 var(--font-hand), Caveat, "Segoe Script", cursive; color: #6B4A2E; transform: rotate(-1.5deg); transform-origin: left; }
+
+@media (max-width: 640px) {
+  .cd-page .cd-top .cd-how { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .cd-page .cd-top .cd-how__n { font-size: 38px; }
+  .cd-page .cd-top .cd-rv__t { font-size: 17px; }
+}
+
+/* the accented phrase stays whole on wide screens ("Vajiram & Ravi" never splits) */
+@media (min-width: 641px) { .cd-page .cd-top .cd-gh .cf-group__t em { white-space: nowrap; } }
+.cd-page .cd-top .cd-shields .cd-dr .cd-dr__this.cd-hand { justify-content: center; white-space: nowrap; }
+@media (max-width: 640px) {
+  /* three photographs on a phone: the first across the column, the other two side by side under it (none left alone) */
+  .cd-page .cd-top .cd-tiles--photo > li:first-child:nth-last-child(3) { grid-column: 1 / -1; }
+  .cd-page .cd-top .cd-tiles--photo > li:first-child:nth-last-child(3) .cd-tile__f { aspect-ratio: 16 / 11; }
+}
+@media (max-width: 640px) { .cd-page .cd-top .cd-shields .cd-dr .cd-dr__this.cd-hand { font-size: 17px; } .cd-page .cd-top .cd-hand svg { width: 22px; } }
+
+/* a normal day (replaces the six caps-labelled cells): a note of the day, in two parts */
+.cd-page .cd-top .cd-day2 { margin-top: 28px; padding: 26px 28px 28px; border: 1px solid var(--cd-hair); border-radius: 12px; background: #fff; }
+.cd-page .cd-top .cd-day2__hd { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding-bottom: 18px; border-bottom: 1px dashed #E2C7A8; }
+.cd-page .cd-top .cd-day2__hd h3 { margin: 0; font: 600 22px/1.25 var(--f-title); color: var(--ink); }
+.cd-page .cd-top .cd-day2__hd p { margin: 0; font-size: 14px; color: var(--muted); }
+.cd-page .cd-top .cd-day2__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 40px; padding-top: 22px; }
+.cd-page .cd-top .cd-day2__cols > div + div { padding-left: 40px; border-left: 1px solid var(--cd-hair); margin-left: -40px; padding-left: 40px; }
+.cd-page .cd-top .cd-day2__t { margin: 0; font: 600 12px/1.3 var(--f); letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
+.cd-page .cd-top .cd-day2__time { display: grid; gap: 2px; margin: 12px 0 0; }
+.cd-page .cd-top .cd-day2__time b { font: 400 28px/1.1 var(--f-title); letter-spacing: -.015em; color: var(--ink); }
+.cd-page .cd-top .cd-day2__time span { font-size: 15px; color: var(--body); }
+.cd-page .cd-top .cd-day2 ul { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.cd-page .cd-top .cd-day2 li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.cd-page .cd-top .cd-day2 li::before { content: ""; position: absolute; left: 1px; top: .55em; width: 6px; height: 6px; background: var(--flame, #E85020); transform: rotate(45deg); }
+.cd-page .cd-top .cd-day2 li small { display: block; margin-top: 1px; font-size: 13.5px; color: var(--muted); }
+.cd-page .cd-top .cd-day2__cols > div:last-child ul { margin-top: 14px; gap: 14px; }
+@media (max-width: 640px) {
+  .cd-page .cd-top .cd-day2 { padding: 22px 20px 24px; }
+  .cd-page .cd-top .cd-day2__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .cd-page .cd-top .cd-day2__cols > div + div { margin-left: 0; padding: 22px 0 0; border-left: 0; border-top: 1px dashed #E2C7A8; }
+  .cd-page .cd-top .cd-day2__time b { font-size: 24px; }
+}
+
+/* the free stages: one quiet line (an open lock, "Free on qualifying Prelims"), not a caps label beside a pill */
+.cd-page .cd-top .cd-tl__free { display: flex; align-items: center; gap: 8px; margin: 0; font: 400 14.5px/1.3 var(--f); color: var(--body); }
+.cd-page .cd-top .cd-tl__free svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--brand); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cd-page .cd-top .cd-tl__free b { font-weight: 700; color: var(--brand); }
+
+/* who teaches: his faculty card (portrait first) in three columns */
+.cd-page .cd-top .cd-teach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; grid-auto-rows: auto; margin-top: 24px; padding: 0; list-style: none; }
+.cd-page .cd-top .cd-teach li { display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden; border: 1px solid var(--cd-hair); border-radius: 12px; background: #fff; }
+.cd-page .cd-top .cd-teach__pic { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #EADBC4; }
+.cd-page .cd-top .cd-teach__pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 0; transition: transform .6s var(--ease, ease); }
+.cd-page .cd-top .cd-teach li:hover .cd-teach__pic img { transform: scale(1.04); }
+.cd-page .cd-top .cd-teach__b { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 20px; }
+.cd-page .cd-top .cd-teach h3 { margin: 0; font: 600 20px/1.15 var(--f-title); letter-spacing: -.01em; color: var(--ink); }
+.cd-page .cd-top .cd-teach__s { margin: 6px 0 0; font: 600 13px/1.35 var(--f); color: var(--brand); }
+.cd-page .cd-top .cd-teach__m { margin: 12px 0 0; padding-top: 12px; border-top: 0; background: linear-gradient(90deg, #D9A441, rgba(217, 164, 65, 0)) top / 100% 1px no-repeat; font-size: 13.5px; line-height: 1.5; color: var(--body); }
+@media (max-width: 900px) { .cd-page .cd-top .cd-teach { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; } }
+@media (max-width: 640px) { .cd-page .cd-top .cd-teach__b { padding: 12px 12px 16px; } .cd-page .cd-top .cd-teach h3 { font-size: 18px; } }
+.cd-page .cd-top .cd-teach li .cd-teach__b h3 { font: 600 20px/1.15 var(--f-title); letter-spacing: -.01em; }
+@media (max-width: 640px) { .cd-page .cd-top .cd-teach li .cd-teach__b h3 { font-size: 18px; } }
+
+/* comparison tables: our column a soft tint under one brand line at its head (a chosen tab), not a heavy frame;
+   in "how this compares", each answer marked (a brand tick for ours, a grey dash for elsewhere) and theirs a shade quieter */
+.cd-page .cd-top .cd-cmp .is-here { box-shadow: none; background: #FFF8F0; border-bottom-color: #F3E2CF; }
+.cd-page .cd-top .cd-cmp thead .is-here { box-shadow: inset 0 3px 0 var(--brand); }
+.cd-page .cd-top .cd-cmp .cd-cmp__go .is-here { box-shadow: none; }
+.cd-page .cd-top .cd-cmp tbody tr:not(.cd-cmp__go):hover > * { background: inherit; }
+.cd-page .cd-top .cd-cmp tbody tr:not(.cd-cmp__go):hover > .is-here { background: #FFF8F0; }
+.cd-page .cd-top .cd-cmp--vs tbody td { position: relative; padding-left: 60px; }
+.cd-page .cd-top .cd-cmp--vs tbody td::before { content: ""; position: absolute; left: 26px; top: 20px; width: 20px; height: 20px; border-radius: 50%; }
+.cd-page .cd-top .cd-cmp--vs tbody td.is-here { color: var(--ink); }
+.cd-page .cd-top .cd-cmp--vs tbody td.is-here::before {
+  background: rgba(194, 65, 12, .12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23C2410C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.cd-page .cd-top .cd-cmp--vs tbody td:not(.is-here) { color: #6B6B6B; }
+.cd-page .cd-top .cd-cmp--vs tbody td:not(.is-here)::before {
+  background: #F1ECE6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%239A8E83' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 8h6'/%3E%3C/svg%3E") center / 14px no-repeat; }
+@media (max-width: 860px) {
+  .cd-page .cd-top .cd-cmp--vs tbody td { padding-left: 44px; }
+  .cd-page .cd-top .cd-cmp--vs tbody td::before { left: 14px; top: 15px; width: 20px; height: 20px; }
+}
+/* chapter marks carry his eyebrow (SectionLabel, the brand cartouche) between the hairlines */
+.cd-page .cd-top .cd-chap > .lbl { flex: none; }
+.cd-page .cd-top .cd-chap { gap: 16px; }
+
+/* micro-interactions: his course card's hover (course-finder.css .cf-card): rise 6px, the hairline warms, a soft shadow;
+   on mouse devices only, and none when motion is reduced. The fee options also draw a brand line across their head. */
+.cd-page .cd-top :is(.cd-plan, .cd-teach > li, .cd-rv__list > li, .cd-fit > li) {
+  transition: opacity .7s var(--ease, ease), translate .45s var(--ease, ease), box-shadow .45s var(--ease, ease), border-color .3s ease; }
+.cd-page .cd-top .cd-plan { position: relative; overflow: hidden; }
+.cd-page .cd-top .cd-plan::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease, ease); }
+@media (hover: hover) and (pointer: fine) {
+  .cd-page .cd-top :is(.cd-plan, .cd-teach > li, .cd-rv__list > li, .cd-fit > li):hover { translate: 0 -6px; border-color: #DCC8AE; box-shadow: 0 24px 36px -26px rgba(122, 42, 10, .34); }
+  .cd-page .cd-top .cd-plan:hover::before { transform: scaleX(1); }
+  .cd-page .cd-top .cd-plan:hover .cd-plan__fee b { color: var(--brand); }
+}
+.cd-page .cd-top :is(.cd-plan, .cd-teach > li, .cd-rv__list > li, .cd-fit > li):focus-within { border-color: var(--brand); }
+.cd-page .cd-top .cd-plan__fee b { transition: color .3s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .cd-page .cd-top :is(.cd-plan, .cd-teach > li, .cd-rv__list > li, .cd-fit > li), .cd-page .cd-top .cd-plan::before { transition: none; }
+}
+
+/* the toggles: his FAQ ring (v49.css #faq .qa__ic) for the syllabus and the questions: an outlined brand ring, nudging down
+   on hover; open, filled brand with the chevron turned up. The questions also take his open row (warm ground, dashed rule). */
+.cd-page .cd-top .qa summary .qa__ic { flex: none; box-sizing: content-box; width: 16px; height: 16px; padding: 5px; border-radius: 50%;
+  border: 1px solid var(--brand); color: var(--brand); background: transparent; transition: transform .3s var(--ease, ease), background-color .3s, border-color .3s, color .3s; }
+.cd-page .cd-top .qa:not([open]) summary:hover .qa__ic { transform: translateY(2px); background: rgba(194, 65, 12, .08); }
+.cd-page .cd-top .qa[open] summary .qa__ic { transform: rotate(180deg); background: var(--brand); border-color: var(--brand); color: #fff; }
+.cd-page .cd-top .qa.is-closing summary .qa__ic { transform: none; }
+.cd-page .cd-top .cd-qas .qa { transition: background-color .3s, box-shadow .3s; }
+.cd-page .cd-top .cd-qas .qa[open] { background: #FFF4E8; box-shadow: inset 0 0 0 1px rgba(194, 65, 12, .32), 0 18px 34px -22px rgba(120, 50, 10, .45); }
+.cd-page .cd-top .cd-qas .qa[open] summary { color: var(--brand); }
+.cd-page .cd-top .cd-qas .qa[open] > p { margin-top: 2px; padding-top: 14px; border-top: 1px dashed rgba(194, 65, 12, .3); color: var(--ink); }
+
+/* one booking per view: the "Talk to us" card leaves the side column (where it met the form at the page's end, beside the
+   fee card's own link) and sits in the column after the fee, where the reference's counselling banner was. On wide screens
+   it lies across the column: the words, then the button at its right. */
+.cd-page .cd-top .cd-railhelp { display: none !important; }
+@media (min-width: 1101px) {
+  .cd-page #counsel { display: block; }
+  .cd-page .cd-top #counsel .cd-cfhelp { max-width: none; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; padding: 28px 32px; }
+  .cd-page .cd-top #counsel .cd-cfhelp > :not(.btn) { grid-column: 1; }
+  .cd-page .cd-top #counsel .cd-cfhelp > .btn { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: auto; margin: 0; }
+}
+
+/* talk to a counsellor: the heading and a call line beside the form (his /contact layout) */
+.cd-page .cd-top .cd-talkwrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 32px 48px; align-items: center; }
+.cd-page .cd-top .cd-talkwrap > .cd-talk { margin: 0; width: 100%; max-width: none; }
+.cd-page .cd-top .cd-talkwrap__call { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--cd-hair); }
+.cd-page .cd-top .cd-talkwrap__k { margin: 0; font: 600 20px/1.1 var(--font-hand), Caveat, "Segoe Script", cursive; color: #6B4A2E; }
+.cd-page .cd-top .cd-talkwrap__call a { display: inline-block; margin-top: 6px; font: 400 28px/1.1 var(--f-title); letter-spacing: -.01em; color: var(--ink); text-decoration: none; transition: color .25s; }
+.cd-page .cd-top .cd-talkwrap__call a:hover { color: var(--brand); }
+.cd-page .cd-top .cd-talkwrap__call p:last-child { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+@media (max-width: 1260px) { .cd-page .cd-top .cd-talkwrap { grid-template-columns: minmax(0, 1fr); } .cd-page .cd-top .cd-talkwrap__call { display: none; } }
+
+/* the rating summary: the score large with its stars and count beside it; counts at the bars; the actions on the left edge */
+.cd-page .cd-top .cd-rv__score { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 12px; row-gap: 2px; padding-bottom: 16px; border-bottom: 1px solid var(--cd-hair); }
+.cd-page .cd-top .cd-rv__score > b { grid-row: 1 / span 2; font: 400 52px/.9 var(--f-title); letter-spacing: -.03em; color: var(--ink); }
+.cd-page .cd-top .cd-rv__score .cd-stars { align-self: end; font-size: 17px; letter-spacing: 1px; }
+.cd-page .cd-top .cd-rv__score > span:last-child { align-self: start; font-size: 14px; color: var(--muted); }
+.cd-page .cd-top .cd-rv__sum .cd-rvsum__bars { margin-top: 16px; }
+.cd-page .cd-top .cd-rv__sum .cd-rvsum__bars li > span:last-child { min-width: 18px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cd-page .cd-top .cd-rv__acts { justify-items: start; gap: 12px; margin-top: 20px; }
+/* talk to a counsellor (second try): the page's own pattern, the heading above, the form across the whole column */
+.cd-page .cd-top .cd-talkwrap { display: block; }
+.cd-page .cd-top .cd-talkwrap > .cd-talk { margin-top: 24px; width: 100%; max-width: none; }
+
+/* who should join: a self-check. Each statement a tile to tick (an empty ring; ticked, the brand fill and the tile warms),
+   and the tally under it */
+.cd-page .cd-top .cd-who { gap: 12px; }
+.cd-page .cd-top .cd-who li { padding: 0; }
+.cd-page .cd-top .cd-who li::before { content: none; }
+.cd-page .cd-top .cd-who__o { display: flex; align-items: flex-start; gap: 14px; width: 100%; height: 100%; padding: 18px 20px; border: 1px solid var(--cd-hair); border-radius: 12px; background: #fff;
+  text-align: left; font: inherit; color: inherit; cursor: pointer; transition: border-color .3s ease, background-color .3s ease, box-shadow .3s ease, translate .35s var(--ease, ease); }
+.cd-page .cd-top .cd-who__o > span:last-child { display: grid; gap: 4px; }
+.cd-page .cd-top .cd-who__o b { font: 600 17px/1.3 var(--f); color: var(--ink); }
+.cd-page .cd-top .cd-who__o b + span { font-size: 14.5px; line-height: 1.5; color: var(--body); }
+.cd-page .cd-top .cd-who__c { flex: none; position: relative; width: 22px; height: 22px; margin-top: 1px; border: 1.5px solid #D9B89A; border-radius: 50%; background: #fff; transition: background-color .25s ease, border-color .25s ease, transform .3s var(--spring, ease); }
+.cd-page .cd-top .cd-who__c::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5'/%3E%3C/svg%3E") center / 14px no-repeat; opacity: 0; transition: opacity .2s ease; }
+.cd-page .cd-top .cd-who__o[aria-pressed="true"] { border-color: rgba(194, 65, 12, .45); background: #FFF8F0; }
+.cd-page .cd-top .cd-who__o[aria-pressed="true"] .cd-who__c { border-color: var(--brand); background: var(--brand); transform: scale(1.06); }
+.cd-page .cd-top .cd-who__o[aria-pressed="true"] .cd-who__c::after { opacity: 1; }
+.cd-page .cd-top .cd-who__o:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .cd-page .cd-top .cd-who__o:hover { border-color: #DCC8AE; box-shadow: 0 18px 30px -24px rgba(122, 42, 10, .34); translate: 0 -2px; }
+  .cd-page .cd-top .cd-who__o:hover .cd-who__c { border-color: var(--brand); }
+}
+.cd-page .cd-top .cd-who__out { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 20px; padding: 16px 20px; border: 1px dashed #E2C7A8; border-radius: 12px; }
+.cd-page .cd-top .cd-who__out p { margin: 0; font: 400 18px/1.4 var(--f-title); color: var(--ink); }
+.cd-page .cd-top .cd-who__out p b { font-weight: 600; color: var(--brand); }
+.cd-page .cd-top .cd-who__out [hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .cd-page .cd-top :is(.cd-who__o, .cd-who__c) { transition: none; } }
+
+/* the counsellor form across the column: its button at its own size, centred, and the consent line centred under it */
+.cd-page .cd-top .cd-talk > .btn.btn--full { display: grid; width: fit-content; min-width: 300px; margin-inline: auto; }
+.cd-page .cd-top .cd-talk > .btn.btn--full + p { max-width: 620px; margin-inline: auto; text-align: center; text-wrap: balance; }
+@media (max-width: 640px) { .cd-page .cd-top .cd-talk > .btn.btn--full { width: 100%; min-width: 0; } }
+/* a full-width disc button set at its own width: the label's track sized to the label (his grid lets it shrink to nothing,
+   which ran the words under the disc) */
+.cd-page .cd-top :is(.cd-talk > .btn.btn--full.btn--disc, #counsel .cd-cfhelp > .btn.btn--full.btn--disc) { grid-template-columns: var(--btn-disc) minmax(max-content, 1fr) var(--btn-disc); column-gap: 8px; }
+@media (max-width: 640px) { .cd-page .cd-top .cd-talk > .btn.btn--full.btn--disc { grid-template-columns: var(--btn-disc) minmax(0, 1fr) var(--btn-disc); } }
+
+/* who should join (third version): one warm panel holding the six statements, each with its drawn icon; nothing to tick */
+.cd-page .cd-top .cd-who2 { margin-top: 24px; padding: 30px 32px; border-radius: var(--r-box, 16px); background: #FDF1E4; box-shadow: 0 0 0 1px rgba(194, 65, 12, .14); }
+.cd-page .cd-top .cd-who2 ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 40px; margin: 0; padding: 0; list-style: none; }
+.cd-page .cd-top .cd-who2 li { display: flex; align-items: flex-start; gap: 16px; }
+.cd-page .cd-top .cd-who2 .cd-ic { width: 28px; height: 28px; margin-top: 1px; }
+.cd-page .cd-top .cd-who2 h3 { margin: 0; font: 600 17px/1.3 var(--f); color: var(--ink); }
+.cd-page .cd-top .cd-who2 p { margin: 4px 0 0; font-size: 15px; line-height: 1.55; color: var(--body); }
+@media (max-width: 640px) {
+  .cd-page .cd-top .cd-who2 { padding: 22px 20px; }
+  .cd-page .cd-top .cd-who2 ul { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+
+/* the docked menu's current-section marker: 3px, on the bar's bottom edge, rounded at the top; a faint one previews on hover */
+.cd-page .cd-toc a::after { bottom: 0; height: 3px; border-radius: 3px 3px 0 0; }
+@media (hover: hover) and (pointer: fine) { .cd-page .cd-toc a:not(.is-on):hover::after { transform: none; background: rgba(194, 65, 12, .25); } }
+.cd-page .cd-toc a.btn::after { content: none; }   /* the marker is for the section links, not the Enrol button */
+/* proof photographs: pictures to look at, not to open; nothing on hover suggests a click */
+.cd-page .cd-top .cd-tile--still { cursor: default; }
+.cd-page .cd-top .cd-tile--still:hover .cd-tile__f { transform: none; box-shadow: 0 18px 36px -26px rgba(45, 18, 4, .55); }
+.cd-page .cd-top .cd-tile--still:hover .cd-tile__f img { transform: none; }
+/* the free stages' line as a small chip (user 1 Dec 2026: keep the lock, a chip ground, tighter inside, more room below) */
+.cd-page .cd-top .cd-tl__free { display: inline-flex; width: fit-content; gap: 5px; padding: 4px 11px 4px 8px; border-radius: 999px;
+  background: rgba(194, 65, 12, .08); box-shadow: inset 0 0 0 1px rgba(194, 65, 12, .16); line-height: 1.25; }
+.cd-page .cd-top .cd-tl__free svg { width: 15px; height: 15px; }
+.cd-page .cd-top .cd-tl__free + h3 { margin-top: 10px; }
