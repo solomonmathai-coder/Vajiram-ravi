@@ -18,8 +18,10 @@
 
   const ones = D.rows.filter(r => r[1] === 1).sort((a, b) => b[0] - a[0])
     .map(([y, , name, prog, , file, cut]) => ({ y, name, prog, photo: PHOTO + file, cut: cut ? PHOTO + cut : '' }));
+  // (each on the light gold wreath, user 2026-12-01 "add the wreaths here too as svgs": laurel2-gold-lite.svg, without the filter
+  // effects that made the page lag)
   track.innerHTML = ones.map((p, i) => `<li class="tp-ri tp-a1">
-      <div class="tp-shield tp-shield--${TONES[i % TONES.length]}"><span class="tp-a1__laurel" aria-hidden="true"></span><span class="tp-shield__gem" aria-hidden="true"></span>
+      <div class="tp-shield tp-shield--${TONES[i % TONES.length]}"><span class="tp-a1__laurel tp-laurel--gold" aria-hidden="true"></span><span class="tp-shield__gem" aria-hidden="true"></span>
         <span class="tp-shield__pic"><img${p.cut ? '' : ' class="is-boxed"'} src="${esc(p.cut || p.photo)}" alt="" loading="lazy" decoding="async" draggable="false"></span></div>
       <span class="tp-card__air"><small>AIR</small> 1</span>
       <span class="tp-a1__yr">UPSC CSE ${p.y}</span>

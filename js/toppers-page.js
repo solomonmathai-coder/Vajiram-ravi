@@ -32,9 +32,17 @@
   const within = max => [10, 20, 30, 50, 100, 1000].find(n => max <= n);
 
   // V1's crest shield (user 2026-11-25, "use this shield design", from the Toppers lab): a cut-out portrait (CSE 2025) rises out of
+  // cut-outs that stop at the chest (user 2026-12-01, "we need to figure out a way to fix this issue"): 24 of the 2025 diamond-reel
+  // cut-outs end between 44% and 86% of the picture, fading out, and the shield's colour showed under them; they are framed like the
+  // older photos (.is-boxed), on white (.is-faded), so the fade runs into white. Measured from the pictures' own transparency, 2026-12-01
+  const FADED = new Set(['11-yashaswi-raj-vardhan', '19-nisar-dishant-amrutlal', '13-ananya-sharma', '48-aniket-ranjan', '31-aryan-yadav', '27-vikas', '25-bhavika-chopra', '12-akshit-bhardwaj', '15-simrandeep-kaur', '16-monika-srivastava', '41-sudipa-dutta', '18-sruthii-r', '35-vaibhavi-agrawal', '37-sakshi-jain', '40-diksha-rai', '38-deepanshu-jindal', '22-geetika-arora', '44-deeksha-chourasiya', '36-deepali-mahto', '21-shubham-singh', '43-rupal-jaiswal', '46-shambhavi-tiwari', '23-jeenu-sri-jaswanth-chandra', '33-mayank-purohit']);
+  const fadedName = (p) => p.cut && FADED.has((p.cut.split('/').pop() || '').replace(/\.(png|webp)$/, '')) ? p.cut.split('/').pop().replace(/\.(png|webp)$/, '') : null;
+  const imgCls = (p) => !p.cut ? ' class="is-boxed"' : fadedName(p) ? ' class="is-boxed is-faded"' : '';
+  // (each of them cropped to the person, head to where the fade ends, so the face fills the panel: portrait/2025-diamond-fit)
+  const imgSrc = (p) => fadedName(p) ? `assets/img/toppers/portrait/2025-diamond-fit/${fadedName(p)}.png` : (p.cut || p.photo);
   // the shield; a photo with its own background sits framed in the orange field instead (.is-boxed)
   const shield = p => `<div class="tp-shield"><span class="tp-shield__gem" aria-hidden="true"></span>
-      <span class="tp-shield__pic"><img${p.cut ? '' : ' class="is-boxed"'} src="${esc(p.cut || p.photo)}" alt="${esc(p.name)}" loading="lazy" decoding="async"></span></div>`;
+      <span class="tp-shield__pic"><img${imgCls(p)} src="${esc(imgSrc(p))}" alt="${esc(p.name)}" loading="lazy" decoding="async"></span></div>`;
   const card = (c, p, big) => `<li class="tp-card${big ? ' tp-card--big' : ''}">
       ${shield(p)}
       <p class="tp-card__air"><small>AIR</small> ${p.rank}</p>
@@ -54,7 +62,7 @@
   const TONES = ['gs', 'pre'];   // orange and mustard in turn, as the homepage since ca9eef1 (user 2026-11-25, "use alternating colour like these")
   // every AIR 1 stands on the gold laurel wreath, as in the AIR 1 row above (user 2026-11-25, "all the AIR 1 should have a wreath")
   const reelItem = (p, i) => `<li class="tp-ri${p.rank === 1 ? ' tp-ri--one' : ''}" data-i="${i}"><div class="tp-ri__b">
-      <div class="tp-shield tp-shield--${TONES[i % TONES.length]}">${p.rank === 1 ? '<span class="tp-a1__laurel" aria-hidden="true"></span>' : ''}<span class="tp-shield__gem" aria-hidden="true"></span><span class="tp-shield__pic"><img${p.cut ? '' : ' class="is-boxed"'} src="${esc(p.cut || p.photo)}" alt="" loading="lazy" decoding="async" draggable="false"></span></div>
+      <div class="tp-shield tp-shield--${TONES[i % TONES.length]}">${p.rank === 1 ? '<span class="tp-a1__laurel" aria-hidden="true"></span>' : ''}<span class="tp-shield__gem" aria-hidden="true"></span><span class="tp-shield__pic"><img${imgCls(p)} src="${esc(imgSrc(p))}" alt="" loading="lazy" decoding="async" draggable="false"></span></div>
       <span class="tp-card__air"><small>AIR</small> ${p.rank}</span>
       <span class="tp-ri__name">${esc(p.name)}</span>
       ${p.prog ? `<span class="tp-ri__prog">${esc(tags(p.prog).join(' · '))}</span>` : ''}
@@ -79,9 +87,24 @@
         <div class="tp-drum__pin"><div class="tp-drum__stage"><ol class="tp-drum__cyl">${rows.map((row, i) => `<li class="tp-drum__line" style="--i:${i}"><ul class="tp-drum__row">${row.map((p, j) => reelItem(p, i * k + j)).join('')}</ul></li>`).join('')}</ol></div></div>
       </section>`;
   };
+  // the podium (user 2026-12-01, a reference drawing: "2nd rank" left, "1st rank" in the middle and higher, "3rd rank" right, the rest
+  // of the year in rows of eight under it): the year's three best ranks, as the same shields; listed 1st, 2nd, 3rd for screen readers,
+  // shown 2nd, 1st, 3rd (css order); the grid below starts from the 4th
+  const podium = (list) => list.length ? `<ol class="tp-pod" aria-label="The year's top three">${list.slice(0, 3).map((p, i) =>
+      plain(reelItem(p, i).replace('<li class="tp-ri', `<li class="tp-pod__it tp-pod__it--${i + 1} tp-ri`), i)).join('')}</ol>` : '';
+  // the podium's wreaths by place (user 2026-12-01, "add the wreath back, add the wreath as svgs"): 1st gold, 2nd silver, 3rd bronze,
+  // the light SVGs (no filter effects; the full ones made the page lag); 3rd's shield in the yellow, as 2nd's ("change the bg to yellow")
+  const plain = (html, i) => {
+    html = html.replace(/<span class="tp-a1__laurel[^"]*" aria-hidden="true"><\/span>/g, '');
+    html = html.replace(/(<div class="tp-shield tp-shield--[a-z]+">)/, `$1<span class="tp-a1__laurel tp-laurel--${['gold', 'silver', 'bronze'][i]}" aria-hidden="true"></span>`);
+    return i === 2 ? html.replace(/tp-shield--[a-z]+/, 'tp-shield--pre') : html;
+  };
+  // (the heading sits over the year tabs, in #tpYearHead, user 2026-12-01 "can we bring the tab down"; in the list only if the slot is missing)
+  const headSlot = $('#tpYearHead');
+  const heading = (html) => { if (headSlot) { headSlot.innerHTML = html; return ''; } return html; };
   const record = (c, y, list) => `
-      <p class="tp-rule"><span>${list.length} Toppers, ${c.exam} ${y}</span></p>
-      ${useDrum(list) ? drum(c, y, list) : `<div class="tp-reel"><ul class="tp-reel__track">${list.map(reelItem).join('')}</ul></div>`}`;
+      ${heading(`<p class="tp-rule"><span>${list.length} Toppers, ${c.exam} <em class="tp-rule__yr">${y}</em></span></p>`)}
+      ${useDrum(list) ? drum(c, y, list) : podium(list) + (list.length > 3 ? `<div class="tp-reel"><ul class="tp-reel__track">${list.slice(3).map((p, i) => reelItem(p, i + 3)).join('')}</ul></div>` : '')}`;
   const STEP = 4500;
   let recList = [], recAt = 0, recTimer = 0;
   const recShow = (i, scroll = true) => {
@@ -258,7 +281,7 @@
     if (c.sheets) {
       clearInterval(recTimer); recList = []; reel = null;
       panel.innerHTML = `
-        <p class="tp-rule"><span>${list.length} Toppers' Answer Sheets, ${y}</span></p>
+        ${heading(`<p class="tp-rule"><span>${list.length} Toppers' Answer Sheets, <em class="tp-rule__yr">${y}</em></span></p>`)}
         <ol class="tp-sheets">${list.map(p => sheetCard(c, p)).join('')}</ol>`;
     } else {
       // (the spotlight + name list below the grid was removed 2026-11-25 at the user's request, "remove it"; its code is unused)
@@ -279,8 +302,9 @@
   // tab at the very bottom of the toppers I should be taken to the top of the list"): the ruled line lands just under the stuck year
   // bar; nothing moves when the list's top is already in view
   const toListTop = () => {
-    const bar = $('.tp-bar'), under = (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight + 16;
-    const y = scrollY + panel.getBoundingClientRect().top - under;
+    // (with the heading over the tabs, the page comes back to the heading, the tabs and the list's top together)
+    const bar = $('.tp-bar'), under = headSlot ? (parseFloat(getComputedStyle(bar).top) || 0) + 8 : (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight + 16;
+    const y = scrollY + (headSlot || panel).getBoundingClientRect().top - under;
     if (scrollY > y + 1) scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
   let navMark = () => {};   // (set by the nav's Toppers menu below)
@@ -299,11 +323,8 @@
   // Choosing a link switches the list (or goes to the AIR 1 row) and closes the panel. The phone drawer lists CSE and IFoS under Toppers
   const all = sel => [...document.querySelectorAll(sel)];
   const megaWrap = $('#toppersNav'), megaBtn = $('#toppersBtn'), megaTp = $('#megaTp');
-  const megaClose = () => {
-    if (!megaWrap) return;
-    megaWrap.classList.remove('open'); megaBtn.setAttribute('aria-expanded', 'false');
-    document.documentElement.classList.toggle('mega-open', all('.rn .explore.open').length > 0);
-  };
+  // (Abhishek's nav, user 2026-12-01: js/abhi-nav.js opens and shuts the panels; this shuts them after a choice)
+  const megaClose = () => { if (window.abhiNav) window.abhiNav.close(); };
   // the kind of toppers being viewed is marked, in the panel and in the phone drawer
   navMark = () => all('[data-tp-k]').forEach(a => {
     const on = a.dataset.tpK === cur;
@@ -315,16 +336,17 @@
   };
   const goTo = (k, y) => { pick(k, y || 0); megaClose(); const b = $('.tp-browse'); if (b) scrollUnderNav(b); };
   if (megaTp) {
+    // his panel's markup (user 2026-12-01, Abhishek's nav): a numbered column per kind of toppers, one row each with its line and a count
+    // chip, the classes read from his All courses panel so the two look the same
+    const cls = sel => { const el = document.querySelector(`#mega ${sel}`); return el ? el.className : ''; };
+    const K = cls('[data-mega-col] > p'), D = cls('[data-mega-col] > p > b'), UL = cls('[data-mega-col] > ul'), A = cls('[data-mega-col] li > a'),
+      T = cls('[data-mega-col] li > a > span:nth-child(1)'), DS = cls('[data-mega-col] li > a > span:nth-child(2)'), N = cls('[data-mega-col] li > a > span:nth-child(3)');
     const span = c => `${c.years[c.years.length - 1]}\u2060–\u2060${c.years[0]}`;   // (word joiners keep the year range on one line)
-    const item = (href, data, t, d, n) => `<li><a class="mega__a" href="${href}" ${data}><span class="mega__t">${esc(t)}</span><span class="mega__d">${esc(d)}</span>${n ? `<span class="mega__n">${esc(n)}</span>` : ''}</a></li>`;
     const C = CATS.cse, I = CATS.ifos;
-    // just the two kinds of toppers (review 2026-11-26, "no need to mention all of this, just mention CSE and IFoS toppers")
-    const cols = [
-      ['CSE Toppers', [item('toppers.html#cse', 'data-tp-k="cse"', 'CSE Toppers from Vajiram', `UPSC Civil Services, ${span(C)}`, `${C.people.length} ranks`)]],
-      ['IFoS Toppers', [item('toppers.html#ifos', 'data-tp-k="ifos"', 'IFoS Toppers from Vajiram', `Indian Forest Service, ${span(I)}`, `${I.people.length} ranks`)]],
-    ];
-    megaTp.innerHTML = `<div class="mega__stages">${cols.map(([k, items], i) => `<section class="mega__col" style="--i:${i}">
-        <p class="mega__k"><b>${String(i + 1).padStart(2, '0')}</b>${esc(k)}</p><ul>${items.join('')}</ul></section>`).join('')}</div>`;   // (no counsellor card here: review 2026-11-26, "remove this")
+    const col = (i, k, href, key, title, line, n) => `<section class="cu:relative cu:pr-3.5" data-mega-col>
+        <p class="${K}"><b class="${D}">${String(i + 1).padStart(2, '0')}</b>${esc(k)}</p>
+        <ul class="${UL}"><li><a class="${A}" href="${href}" data-tp-k="${key}" data-mega-close><span class="${T}">${esc(title)}</span><span class="${DS}">${esc(line)}</span><span class="${N}">${esc(n)}</span></a></li></ul></section>`;
+    megaTp.innerHTML = `<div class="tp-megatp__in">${col(0, 'CSE Toppers', 'toppers.html#cse', 'cse', 'CSE Toppers from Vajiram', `UPSC Civil Services, ${span(C)}`, `${C.people.length} ranks`)}${col(1, 'IFoS Toppers', 'toppers.html#ifos', 'ifos', 'IFoS Toppers from Vajiram', `Indian Forest Service, ${span(I)}`, `${I.people.length} ranks`)}</div>`;
   }
   document.addEventListener('click', e => {
     const go = e.target.closest('[data-tp-go="air1"]');
@@ -332,12 +354,7 @@
     const a = e.target.closest('[data-tp-k]'); if (!a) return;
     e.preventDefault(); goTo(a.dataset.tpK, +a.dataset.tpY || 0);
   });
-  // ---------- the nav as on Abhishek's homepage otherwise (review 2026-11-26, "match his nav"): a mouse click on All courses goes to the
-  // course finder (hovering still opens its panel; touch and keyboard still open and close it) ----------
-  const exploreBtn = $('#exploreBtn');
-  if (exploreBtn) exploreBtn.addEventListener('click', e => {
-    if (e.pointerType === 'mouse') { e.preventDefault(); e.stopImmediatePropagation(); location.href = 'course-finder.html'; }
-  }, true);
+  // (All courses: a mouse click goes to the course finder in js/abhi-nav.js, as in his nav)
   addEventListener('hashchange', () => { show(...fromHash()); navMark(); });
   show(...fromHash()); navMark();
 

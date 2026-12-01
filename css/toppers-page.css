@@ -826,3 +826,135 @@ html.foot-curtain main.tp, main.tp { padding-top: var(--tp-band);
 /* the cheering toppers a little higher in the hero (review 2026-11-26, "place the images a bit more higher"): the photo's frame moves
    further down the picture (22% to 40%), so the people sit about 60px higher on a wide screen */
 .tp-hero__side { object-position: 50% 40%; }
+
+/* the page heading at the courses page's size (review 2026-11-27, "page heading size seems different, use same size from course page":
+   his .cf-h on localhost:3011/courses, clamp(40px, 4.6vw, 64px), line-height 1.02, -.025em), on every width as there */
+.tp-h { font-size: clamp(40px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.025em; }
+
+/* ---------- phones (user 2026-11-30, "optimize toppers page for mobile") ---------- */
+/* the phone menu's Let's talk in the site's button type, as the bar's (it fell back to an unloaded "IBM Plex Sans") */
+.rn-drawer .rn__talk { font: 700 16px/1.25 Mukta, "Nirmala UI", "Helvetica Neue", Arial, sans-serif; }
+@media (max-width: 600px) {
+  /* the year's toppers as compact rows (agreed: "compact rows"): one topper a row, a small shield on the left, AIR, the name and the
+     programmes beside it, a hairline between rows; names in their own case at 16px, programmes at 13.5px (two lines at most). The
+     grid's row breaks (.tp-br, inserted for rows of eight) have no job here */
+  .tp-year .tp-reel.is-wall .tp-reel__track { display: block; justify-items: stretch; margin: 0; padding: 0; }   /* (the grid's justify-items: center still centred short rows) */
+  .tp-year .tp-reel.is-wall .tp-br { display: none; }
+  .tp-year .tp-reel.is-wall .tp-ri { width: auto; justify-self: stretch; padding: 0; }
+  .tp-year .tp-reel.is-wall .tp-ri ~ .tp-ri { border-top: 1px solid rgb(122 42 10 / .12); }
+  /* (the shield sits on the left, centred on the row with the head that rises above it; AIR, name and programmes stack beside it,
+     together, centred against it) */
+  .tp-year .tp-reel.is-wall .tp-ri__b { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    min-height: 92px; padding: 12px 2px 12px 76px; text-align: left; }
+  .tp-year .tp-reel.is-wall .tp-ri .tp-shield { --dw: 52px; position: absolute; left: 2px; top: calc(50% + var(--dh) * .2); margin: 0; translate: 0 -50%; }
+  .tp-year .tp-reel.is-wall .tp-ri .tp-card__air { margin: 0; font-size: 20px; text-align: left; }
+  .tp-year .tp-reel.is-wall .tp-ri__name { margin: 3px 0 0; font: 700 16px/1.25 Mukta, "Nirmala UI", sans-serif; letter-spacing: 0;
+    text-transform: none; text-align: left; text-wrap: pretty; }
+  .tp-year .tp-reel.is-wall .tp-ri__prog { max-width: none; margin: 3px 0 0; font: 500 13.5px/1.4 Mukta, "Nirmala UI", sans-serif;
+    letter-spacing: 0; text-transform: none; text-align: left; -webkit-line-clamp: 2; }
+  /* the AIR 1 row's small print up from 11px */
+  .tp-a1__yr { font-size: 12px; }
+  .tp-a1 .tp-ri__prog { font-size: 12px; }
+}
+
+/* the decade of AIR 1s at the foot of the page, after the year list (user 2026-12-01, "can we move this section to the bottom"): the
+   list's own 72px below it is the gap above the rule, and the row keeps about as much room above the footer as the list had */
+.tp-browse + .tp-air1 { padding-top: 8px; padding-bottom: 56px; }
+@media (max-width: 600px) { .tp-browse + .tp-air1 { padding-top: 0; padding-bottom: 32px; } }
+
+/* the year tabs under the year's heading (user 2026-12-01, "can we bring the tab down"): the heading takes the tabs' old place, 28px
+   under the hero; the tabs follow 22px under it and still stick under the nav as the list scrolls */
+.tp-yrhead { display: block; padding-top: 28px; }   /* (its own name: the older .tp-yhead is a flex row, which shrank the ruled heading to its words) */
+.tp-yrhead .tp-rule { margin: 0; }
+.tp-yrhead + .tp-bar { padding-top: 22px; }
+.tp-yrhead + .tp-bar.is-stuck { padding-top: 10px; }
+@media (max-width: 600px) { .tp-yrhead { padding-top: 20px; } .tp-yrhead + .tp-bar { padding-top: 14px; } }
+
+/* the podium (user 2026-12-01, the reference drawing): the year's three best ranks in a row over the grid, 2nd on the left, 1st in the
+   middle standing higher, 3rd on the right; the same shields as the grid. The grid of the rest follows, in rows of eight */
+.tp-pod { display: flex; justify-content: center; align-items: flex-start; gap: 0 clamp(28px, 3vw, 40px); margin: 0; padding: 0; list-style: none; }
+.tp-pod__it--1 { order: 2; }
+.tp-pod__it--2 { order: 1; margin-top: 32px; }   /* (lined up on the shields' tops, so a longer programme line under 2nd or 3rd doesn't change the step) */
+.tp-pod__it--3 { order: 3; margin-top: 32px; }
+.tp-pod + .tp-reel.is-wall { margin-top: 36px; }
+/* (less space, user 2026-12-01 "lets reduce the spacing": tabs to the podium 100px to 70px, the podium to the grid 72px to 36px,
+   the podium's shields 226px apart to 180px, nearer the grid's 154px) */
+@media (max-width: 600px) {
+  .tp-pod { gap: 0 14px; }
+  .tp-pod__it--2, .tp-pod__it--3 { margin-top: 20px; }
+  .tp-pod + .tp-reel.is-wall { margin-top: 28px; }
+}
+
+/* the podium's 2nd and 3rd on silver and bronze wreaths (user 2026-12-01): the gold laurel's box, the Figma export's silver and
+   bronze versions; the gem stays over the wreath, as on AIR 1 */
+.tp-laurel--silver { background-image: url(../assets/img/toppers/figma/laurel2-silver.svg); }
+.tp-laurel--bronze { background-image: url(../assets/img/toppers/figma/laurel2-bronze.svg); }
+.tp-pod__it .tp-shield__gem { z-index: 1; }
+
+/* cut-outs that stop at the chest, framed on white (user 2026-12-01): the photo panel of .is-boxed, white behind the cut-out so its
+   fade runs into white; shown from the top, so the head sits where the older photos' heads do */
+.tp-shield__pic img.is-faded { object-position: 50% 0; }   /* (no white behind it, user 2026-12-01 "remove the white BG": the fade runs into the shield's colour) */
+
+/* the year heading in Newsreader (user 2026-12-01, "instead of muktha use newsreader"), still in capitals with its rules either side; the
+   year itself in the brand orange ("highlight 2025"), no shine on it (the shine is the wreaths' only) */
+.tp-yrhead .tp-rule, .tp-air1 .tp-rule { font: 500 27px/1.2 Newsreader, Georgia, serif; letter-spacing: .08em; }   /* (the AIR 1s heading too, user 2026-12-01 "update this font to newsreader") */
+.tp-rule__yr { font-style: normal; color: var(--tp-brand, #C2410C); }
+@media (max-width: 600px) { .tp-yrhead .tp-rule, .tp-air1 .tp-rule { font-size: 18px; letter-spacing: .06em; } }
+
+/* (the wreath shine of 2026-12-01 is gone, user the same day "we can remove the shine on the wreath": it redrew every wreath
+   many times a second and made the page lag) */
+
+/* the nav's panel in the homepage's cream once the page scrolls (user 2026-12-01, "take a look at the nav colour in localhost:3011 and
+   update the nav colour in toppers page": his nav is #FFFAF3, this one was white) */
+.rn.is-scrolled::after { background: #FFFAF3; }
+
+/* Abhishek's nav (user 2026-12-01, "use the same nav component as in the course page"; css/abhi-nav.css, js/abhi-nav.js): the Toppers
+   dropdown, kept as one of his panels, opens under its own button, two columns (CSE, IFoS) in his panel's padding; in the phone drawer
+   CSE and IFoS sit indented under Toppers */
+#toppersNav { position: relative; }
+#megaTp { width: min(620px, calc(100vw - 2 * var(--chrome-px, 24px))); grid-template-columns: minmax(0, 1fr); }
+.tp-megatp__in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 26px 12px 22px 26px; }
+#drawer .tp-drawer-sub { padding-left: 30px; font-size: 16px; color: var(--tp-body, #4A4038); }
+#drawer .tp-drawer-sub[aria-current="true"] { color: var(--tp-brand, #C2410C); }
+/* the band behind the nav in the course page's cream, as his course page (body:has(.course-page) .nav-band), without its bottom line
+   (review 2026-11-26, "remove the stroke on the hero") */
+body.tpp .nav-band { background: #FFFAF3; isolation: isolate; }
+body.tpp .nav-band::before { content: none; }
+/* no shadow under the nav while the year tabs are stuck under it (user 2026-12-01, "we could remove the shadow in the nav when it sits
+   like this"): the nav and the stuck tabs read as one band; his shadow comes back once the tabs have gone by */
+body:has(.tp-bar.is-stuck:not(.is-gone)) #nav::after { box-shadow: none; }
+
+/* the topper videos under the AIR 1s (user 2026-12-01; Abhishek's VideoStories from his homepage, css/abhi-videos.css): his section's
+   rhythm, the page's ruled heading over the rail, and his player's caption and frame */
+main.tp #videos { padding-top: 8px; padding-bottom: 72px; }
+main.tp #videos > .tp-wrap .tp-rule { margin-bottom: 28px; }
+.tp-vbox { margin: 0 auto; }
+.tp-vcap { margin: 0 0 12px; padding-right: 56px; font: 600 16px/1.35 Mukta, "Nirmala UI", sans-serif; color: #fff; }
+.tp-vcap__air { color: #F7B267; }
+.tp-vcap__what { font-weight: 400; opacity: .8; }
+.tp-vframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .6); }
+@media (max-width: 600px) { main.tp #videos { padding-bottom: 48px; } }
+
+/* the podium's shields a little bigger than the grid's (user 2026-12-01, "make these shield a little bigger"): 116px to 140px wide on
+   desktops, the item widened to match; the AIR, name and programme lines unchanged */
+.tp-pod .tp-pod__it { width: 168px; }
+.tp-pod .tp-pod__it .tp-shield { --dw: 140px; }
+@media (max-width: 600px) { .tp-pod .tp-pod__it { width: 116px; } .tp-pod .tp-pod__it .tp-shield { --dw: 104px; } }
+
+/* the video rail's arrows at the middle of the cards' height (user 2026-12-01, "fix the navigation button alignment, it should be to the
+   centre of the card by height"): his rail already centres them on the cards; the older css/v25.css .cbtn (top: 50%, translateY(-50%))
+   pushed them down a second time */
+#videos .cbtn, #videos .rail:hover .cbtn, #videos .cbtn:focus-visible { top: auto; transform: none; }
+
+/* the podium's wreaths back, as light SVGs (user 2026-12-01, "add the wreath back, add the wreath as svgs"): the same laurels
+   without their filter effects (laurel2-*-lite.svg), gold, silver and bronze by place */
+.tp-laurel--gold { background-image: url(../assets/img/toppers/figma/laurel2-gold-lite.svg); }
+.tp-laurel--silver { background-image: url(../assets/img/toppers/figma/laurel2-silver-lite.svg); }
+.tp-laurel--bronze { background-image: url(../assets/img/toppers/figma/laurel2-bronze-lite.svg); }
+/* more room between the video cards and the dots (user 2026-12-01, "the carousel indicator sits too close, add a bit of space"):
+   22px to 40px */
+#videos .rail__dots { margin-top: 18px; }
+/* no clip on the video cards' shadow (user 2026-12-01, "is there a clip on this section, if yes remove it"): the row scrolls sideways, so
+   it cuts off what reaches past it; it had 6px over the cards and 18px under them, and their shadow reaches 26px (42px on hover). More
+   room above and below, taken back with negative margins, so the cards, the arrows and the dots stay where they were */
+#videos #vidRail { padding-top: 16px !important; margin-top: -10px; padding-bottom: 54px !important; margin-bottom: -36px; }   /* (!important: his row sets its padding with !important) */
