@@ -26,6 +26,11 @@
     if (select.required) btn.setAttribute('aria-required', 'true');
     select.after(box);
     select.classList.add('cs__native'); select.tabIndex = -1; select.setAttribute('aria-hidden', 'true');
+    // (a field inside a <label>: a click on it also went to the label, which handed it to the hidden <select> and opened the browser's own
+    // list away from the field, user 2026-12-01 "when i click on the dropdown the list appears at the centre of the screen". The label's
+    // own action is stopped; a click on its words focuses the combobox instead)
+    const lab = select.closest('label');
+    if (lab) lab.addEventListener('click', e => { e.preventDefault(); if (!box.contains(e.target)) btn.focus(); });
 
     const list = document.createElement('div');
     list.className = 'cs__list'; list.id = id + '-list'; list.setAttribute('role', 'listbox');

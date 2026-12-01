@@ -1,0 +1,280 @@
+/* ---------- Course detail page V1: the enrol card beside the page (user 2026-12-01, "this link will be our reference on how this course
+   detail page should look like, with a sticky card", udemy.com/course/google-ai-fundamentals). The card (cover, dates, mode and plan,
+   price, Enrol now) leaves the hero for a rail (#cdSkRail). From 1280px the rail stands at the right, 360px wide, from the hero's top
+   line to the end of the Yellow Books (js/cd-sticky.js); the card sticks in it 144px from the top (under the nav and the section tabs,
+   128px) and leaves with the end of the Yellow Books. The hero, the figures and the sections beside it keep their full-width grounds;
+   their content stops 48px short of the card. Below 1280px the card sits in the page after the figures. ---------- */
+
+/* the hero is text only now */
+#top-hero .cd-hx__grid { grid-template-columns: minmax(0, 1fr); }
+
+/* under 1280px: the card in the page, after the figures, centred */
+.cd-sk-rail { padding: 0 var(--px, 60px) clamp(36px, 3.4vw, 48px); }
+.cd-sk-rail > .cd-hx__tk { max-width: 460px; margin: 0 auto; }
+
+@media (min-width: 1280px) {
+  main.cd { position: relative; }
+  /* (360px wide, was 410px: user 2026-12-01 "we could reduce the width of this card"; the column beside it gains 50px) */
+  .cd-sk-rail { position: absolute; z-index: 3; right: var(--px, 60px); width: 360px; padding: 0; pointer-events: none; }
+  .cd-sk-rail > .cd-hx__tk { position: sticky; top: 144px; max-width: none; margin: 0; pointer-events: auto; }
+  /* the card's Mode and Plan one over the other (user 2026-12-01, "lets make the drop down in 2 stacks rather than in 1") */
+  .cd-sk-rail .cd-hx__sel { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  /* the content beside the card stops 48px short of it; the grounds still run edge to edge */
+  /* (every section, to the footer: user 2026-12-01 "the card should stay sticky till just above the footer"; it stopped after the Yellow
+     Books before) */
+  main.cd > section { padding-right: calc(var(--px, 60px) + 360px + 48px) !important; }
+
+  /* Curriculum beside the card: the heading over the subjects (as Udemy's "Course content"), Expand all at the right of the heading's
+     line, the subjects at the column's full width (in its 360px column beside the list they were squeezed to 415px) */
+  main.cd #curriculum { grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; }
+  main.cd #curriculum .cd-cur__bar { grid-column: 2; grid-row: 3; align-self: end; margin: 0; }
+  main.cd #curriculum .cd-cur__list { grid-column: 1 / -1; grid-row: 4; margin-top: 28px; }
+  main.cd #curriculum .cd-cur__cta { grid-row: 5; }
+
+  /* the rows that ran to the window's edge (the Toppers reel, the topper videos, the postcards, Related courses) bleed only to the left
+     now and stop at the column's edge, short of the card; the Toppers reel is cut there too */
+  main.cd #toppers .dr, main.cd #proof .cd-pf__gal, main.cd #stories #tcar, main.cd #related .rail__track { margin-right: 0 !important; }
+  main.cd #toppers .dr { overflow-x: clip; }
+  /* the Toppers year record across the column: the portrait beside a 270px list of ranks (his 1100px setting), so names don't break
+     in a 65px list and "26 RANKS, UPSC CSE 2025" stays on one line */
+  main.cd #toppers .tp-frame { width: auto; }
+  main.cd #toppers .tp-frame :has(> .tp-pane) { grid-template-columns: minmax(0, 1fr) minmax(250px, 270px); justify-content: stretch; }
+  /* ...the portrait over the rank, name and courses (side by side they need about 500px, the column leaves 330px beside the list),
+     and the year's heading on one line */
+  main.cd #toppers .tp-pane { flex-direction: column; justify-content: flex-start; align-items: center; gap: 14px; height: auto !important; min-height: 0; text-align: center; }   /* (its set height fitted the side-by-side pane) */
+  main.cd #toppers .tp-pane .tp-meta { display: flex; flex-direction: column; align-items: center; max-width: 100%; }
+  main.cd #toppers .dr__h > span { white-space: nowrap; }
+  /* Related courses: three cards in view (about 270px, near their 308px at full width) instead of four squeezed to 180px, where "View
+     course" was cut; the rail's arrows and dots bring in the fourth */
+  main.cd #related .rail { --cw: calc((100% - 2 * var(--bgap)) / 3); }
+  main.cd #related .rail__nav { right: 0 !important; }   /* (its arrows stood 60px past the column, the next one 4px over the card) */
+  /* Talk to a counsellor: the heading over the form (beside the 600px form it had 146px and broke a word to a line) */
+  main.cd #counsel .cd-talk__grid { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+
+  /* the Yellow Books beside the card: five books still stand on each plank, 149px apart, so the captions get smaller (15.5px titles,
+     12.5px lines; at 17px / 14.5px "Yellow Books · 2 volumes" filled the whole 149px and ran into the next book's) */
+  main.cd #books .cd-yb__t { font-size: 15.5px; }
+  main.cd #books .cd-yb__s { font-size: 12.5px; }
+}
+
+/* "A normal day" folded into the 11 months' first step (user 2026-12-01: "can we combine the a normal day in to the section in the
+   left", then no photo, shorter, no card, and "Yes, merge them"): its card beside the timeline is gone and its words are now part of
+   "The batch begins" line, so the timeline takes the section's whole width */
+.cd-route__grid { grid-template-columns: minmax(0, 1fr); }
+
+/* Curriculum without the Yellow Book covers (user 2026-12-01, "remove the books from curriculum": out of the markup); on phones the
+   row's grid loses the covers' column */
+@media (max-width: 640px) {
+  .cd-syl summary { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .cd-syl__t, .cd-syl__n { grid-column: 2; }
+  .cd-syl summary .qa__ic { grid-column: 3; }
+}
+
+/* Admission without its enrol card (user 2026-12-01, "lets remove the card form this section": the sticky card beside the page carries
+   it): the five steps take the orange box on their own */
+#admission .cd-fees__grid { grid-template-columns: minmax(0, 1fr); }
+
+/* Course overview with What's included in it (user 2026-12-01, "lets combine course overvie section and What’s included. section";
+   .tools/course-detail-v1/merge_overview_included.py): under the video and the three points, a hairline, then "What's included." as the
+   section's sub-heading (32px, left like the overview's heading), its line, the four tabs and their items. With one section fewer the
+   grounds were moved one along so they still alternate (overview white, How it helps cream) */
+#overview .cd-inc { margin-top: clamp(48px, 4.6vw, 64px); padding-top: clamp(36px, 3.4vw, 48px); border-top: 1px solid rgb(122 42 10 / .14); scroll-margin-top: 150px; }
+#overview .cd-inc__h { margin: 0; font: 400 32px/1.15 var(--f-title, "Newsreader"), Georgia, serif; letter-spacing: -.015em; color: var(--ink, #1E1A17); }
+#overview .cd-inc__in { margin: 10px 0 0; font-size: 16.5px; line-height: 1.55; color: var(--body, #4A4A4A); }
+#overview .cd-inc .cd-get2 { margin-top: 28px; }
+#overview .cd-inc .cd-get2 > div:first-child { align-items: flex-start; }
+#overview .cd-inc .cd-get2 .tabs { align-self: flex-start; margin: 0 0 32px; }   /* (its own self-centring set aside) */
+
+/* the Toppers year record, lighter (user 2026-12-01, "reduce the size of the shield and size of the air text and can show up to 10 toppers
+   name"): the portrait's shield 132px wide (was 184px), its AIR 44px (was 75px), and up to 10 names in the list (was 7; the extra ranks
+   from the official selections list, .tools/course-detail-v1/toppers_ten.py) */
+html main.cd #toppers .tp-list.is-clamped ul > li:nth-child(n+8) { display: block; }
+html main.cd #toppers .tp-list.is-clamped ul > li:nth-child(n+11) { display: none; }
+main.cd #toppers .tp-pane .dr__fig { --shield: 132px; }   /* (its size is inline, --dw: var(--shield)) */
+main.cd #toppers .tp-pane .tp-meta .dr__n { font-size: 44px; }
+
+/* Course overview as Udemy's description (user 2026-12-01, "lets remove the video and instead of using icons use bullet point and adapt
+   a ideal that is seen in udemy", the reference's Description): no video; the heading, the lead paragraph, then the three points as a
+   plain bulleted list, each a bold lead and its line on the same line (the words unchanged; the leads were headings with icon boxes) */
+#overview .cd-ov3__grid { display: block; max-width: 760px; }
+#overview .cd-ov3__lead { margin-top: 18px; }
+#overview .cd-ov3__body { margin-top: 16px; }
+#overview .cd-ov3__list { display: grid; gap: 10px; margin: 0; padding: 0 0 0 22px; list-style: disc; }
+#overview .cd-ov3__list li { display: list-item; font-size: 16.5px; line-height: 1.6; color: var(--body, #4A4A4A); }
+#overview .cd-ov3__list li::marker { color: var(--ink, #1E1A17); }
+#overview .cd-ov3__list .cd-ov3__t { display: inline; margin: 0; font: 600 16.5px/1.6 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); }
+#overview .cd-ov3__list .cd-ov3__d { display: inline; margin: 0; font-size: inherit; line-height: inherit; color: inherit; }
+
+/* the icons on the paper cards (How it helps, Who it's for) smaller (user 2026-12-01, "reduce the icon size in all cards that look like
+   this"): the white disc 42px (was 56px), the icon 22px (was 30px) */
+main.cd article.cu\:paper-card > span[aria-hidden="true"]:first-child { width: 42px; height: 42px; }
+main.cd article.cu\:paper-card > span[aria-hidden="true"]:first-child > svg { width: 22px; height: 22px; }
+
+/* the Toppers portrait, rank, name and courses centred down the side of the list (user 2026-12-01, "it looks like its aligned to the
+   top") */
+main.cd #toppers .tp-pane { align-self: center; }
+
+/* the reviews as cards, after Udemy's (user 2026-12-01, "for testimonials lets use a cards like this", no like / dislike): two columns,
+   a hairline over each review, the round photo beside the name and the rank line, the words under them; four in view, then "Show all
+   reviews" (js/cd-reviews.js). No stars, dates or rating total: there are none to show */
+#stories .cd-rvw { margin-top: clamp(28px, 3vw, 40px); }
+#stories .cd-rvw__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin: 0; padding: 0; list-style: none; }
+#stories .cd-rvw__it { padding: 24px 0 28px; border-top: 1px solid rgb(122 42 10 / .16); }
+#stories .cd-rvw__it[hidden] { display: none; }
+#stories .cd-rvw__who { display: flex; align-items: center; gap: 14px; }
+#stories .cd-rvw__pic { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; background: #F4EDE3; }
+#stories .cd-rvw__n { display: block; font: 600 16px/1.3 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); }
+#stories .cd-rvw__m { display: block; margin-top: 2px; font: 600 13px/1.3 var(--f, "Mukta"), sans-serif; color: var(--brand, #C2410C); }
+#stories .cd-rvw__q { margin: 14px 0 0; font-size: 16px; line-height: 1.65; color: var(--body, #4A4A4A); text-wrap: pretty; }
+#stories .cd-rvw__more { margin-top: 24px; }
+@media (max-width: 640px) { #stories .cd-rvw__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Why this programme in the cards of Who it's for (user 2026-12-01, "use the same card structure that we used in who its for section";
+   .tools/course-detail-v1/why_cards.py): the same 48px from the intro line to the cards as Who it's for */
+#why #whyCards { margin-top: clamp(36px, 3.4vw, 48px); }
+
+/* every section's eyebrow, heading and intro line to the left (user 2026-12-01, "let all the headings and sub heading be left aligned");
+   (!important: his heading and intro classes centre them with !important) */
+main.cd > section .lbl { justify-content: flex-start !important; margin-left: 0 !important; margin-right: 0 !important; }
+main.cd > section :is(h2.h2, .cd-h2) { text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; }
+main.cd > section :is(.intro, .cd-intro) { text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; }
+/* (the three heading blocks that centre their contents themselves: FAQs and Related courses in a centring flex column, Toppers in a
+   narrower block with auto margins) */
+main.cd #faq .faq__l, main.cd #related :has(> .intro) { align-items: flex-start !important; text-align: left !important; }
+main.cd #toppers .pd__hd { margin-left: 0 !important; margin-right: 0 !important; text-align: left !important; }
+
+/* the reviews' stars, beside the rank line as Udemy's (user 2026-12-01, "we need to show star rating as well here"; PLACEHOLDER 5 of 5
+   until real ratings come), in the gold of the site's laurels; and "Show all reviews" centred under the reviews ("the show all reviews
+   cta should be center aligned") */
+#stories .cd-rvw__r { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-top: 3px; }
+#stories .cd-rvw__r .cd-rvw__m { margin-top: 0; }
+#stories .cd-rvw__stars { display: inline-flex; gap: 2px; color: var(--haldi, #E8920C); }
+#stories .cd-rvw__stars svg { display: block; width: 14px; height: 14px; }
+#stories .cd-rvw__more { display: flex; width: fit-content; margin: 24px 0 0; }   /* (to the left again, under the reviews: user 2026-12-01 "align the cta to left") */
+
+/* What's included as the overview's bullets (user 2026-12-01, "use the same bullet point idea here as well like the one we used in the
+   course overview"; .tools/course-detail-v1/included_bullets.py): in each tab a plain list, a bold lead and its line on the same line;
+   the points under Free 6-month Mains support and Unlocks as you progress as a list under their lead */
+#overview .cd-inc__list { display: grid; gap: 10px; max-width: 760px; margin: 0; padding: 0 0 0 22px; list-style: disc; text-align: left; }
+#overview .cd-inc__list > li { display: list-item; font-size: 16.5px; line-height: 1.6; color: var(--body, #4A4A4A); }
+#overview .cd-inc__list > li::marker { color: var(--ink, #1E1A17); }
+#overview .cd-inc__t { font-weight: 600; color: var(--ink, #1E1A17); }
+#overview .cd-inc__sub { display: grid; gap: 4px; margin: 6px 0 0; padding: 0 0 0 20px; list-style: circle; }
+#overview .cd-inc__sub > li { display: list-item; font-size: 16px; line-height: 1.55; }
+
+/* black diamonds in place of the round bullets (user 2026-12-01, "instead of bullet points lets use black diamonds"): Course overview's
+   points and What's included's lists, a 7px diamond level with each item's first line; the points under a lead a smaller one (5px) */
+#overview :is(.cd-ov3__list, .cd-inc__list) { list-style: none; }
+#overview :is(.cd-ov3__list, .cd-inc__list) > li { position: relative; }
+#overview :is(.cd-ov3__list, .cd-inc__list) > li::before { content: ""; position: absolute; left: -19px; top: calc(.8em - 3.5px); width: 7px; height: 7px;
+  background: var(--ink, #1E1A17); transform: rotate(45deg); }
+#overview .cd-inc__sub { list-style: none; }
+#overview .cd-inc__sub > li { position: relative; }
+#overview .cd-inc__sub > li::before { content: ""; position: absolute; left: -16px; top: calc(.775em - 2.5px); width: 5px; height: 5px;
+  background: var(--ink, #1E1A17); transform: rotate(45deg); }
+/* (one column in every tab, as the overview's list: an older rule for the icon grid, .cd-getp ul:has(> li:nth-child(4):last-child), put
+   the four-item tab in two columns) */
+#overview .cd-getp ul.cd-inc__list { grid-template-columns: minmax(0, 1fr); }
+
+/* Toppers and Proof keep their eyebrow, heading and line centred (user 2026-12-01, "align this to the centre" for both; the other sections
+   stay left) */
+main.cd > section:is(#toppers, #proof) .lbl { justify-content: center !important; margin-left: auto !important; margin-right: auto !important; }
+main.cd > section:is(#toppers, #proof) :is(h2.h2, .intro) { text-align: center !important; margin-left: auto !important; margin-right: auto !important; }
+main.cd #toppers .pd__hd { margin-left: auto !important; margin-right: auto !important; text-align: center !important; }
+
+/* the Toppers portrait's rank, name and courses centred under the portrait (user 2026-12-01, "why it General Studies Prelims-cum-Mains
+   Classroom Programme aligned to the left align it the centre"): his record sets them left for its side-by-side layout */
+main.cd #toppers .tp-pane .tp-meta, main.cd #toppers .tp-pane .tp-meta :is(.dr__n, .dr__name, .dr__prog) { text-align: center !important; }
+
+/* the Proof heading on one line (user 2026-12-01, "instead of 2 lines a single line is enough"): its 660px cap made it break */
+main.cd #proof h2.h2 { max-width: none; }
+
+/* each review in a card of its own, not split by hairlines (user 2026-12-01, "instead of using just line they can be inside cards"): the
+   white card of the figures under the hero (12px corners, a thin warm edge, the soft warm shadow), 20px apart */
+#stories .cd-rvw__grid { gap: 20px; }
+#stories .cd-rvw__it { padding: 22px 24px 24px; border: 1px solid rgb(122 42 10 / .1); border-radius: 12px; background: #fff;
+  box-shadow: 0 10px 22px -12px rgb(77 31 8 / .18); }
+
+/* the figures' numbers stand out (user 2026-12-01, "can highlight the numbers"): the brand orange and larger, 26px (were ink, 18px) */
+main.cd .cd-figs__card b { font-size: 26px; line-height: 1.1; letter-spacing: -.01em; color: var(--brand, #C2410C); }
+/* (in the serif, user 2026-12-01 "use the serif font for the numbers": Newsreader 500, as the homepage's figures, 30px) */
+main.cd .cd-figs__card b { font: 500 24px/1.1 var(--f-title, "Newsreader"), Georgia, serif; letter-spacing: -.01em; }   /* (24px, user 2026-12-01 "reduce the number size to 24px"; was 30px) */
+
+/* What's included without tabs (user 2026-12-01, "lets remove the tabs and use headline to show case every thing";
+   .tools/course-detail-v1/included_groups.py): the four groups one after another, each under its name as a small serif heading, its
+   diamond list under it */
+#overview .cd-inc__groups { display: grid; gap: 28px; margin-top: 28px; }
+#overview .cd-inc__gh { margin: 0 0 12px; font: 500 21px/1.25 var(--f-title, "Newsreader"), Georgia, serif; letter-spacing: -.01em; color: var(--ink, #1E1A17); }
+
+/* "Show more" under What's included, as Udemy's description (user 2026-12-01, "use a show more button like in the reference image"):
+   folded, the groups show their first 340px fading out over the last 110px; the link is the brand orange in bold with a chevron that
+   turns when open (js/cd-more.js) */
+#overview .cd-inc__groups.is-clamped { max-height: 340px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 110px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 110px), transparent); }
+.cd-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; padding: 6px 0; border: 0; background: none; cursor: pointer;
+  font: 700 16px/1.3 var(--f, "Mukta"), sans-serif; color: var(--brand, #C2410C); }
+.cd-more:hover .cd-more__t { text-decoration: underline; text-underline-offset: 3px; }
+.cd-more:focus-visible { outline: 2px solid var(--brand, #C2410C); outline-offset: 3px; border-radius: 4px; }
+.cd-more__ic { transition: transform .25s ease; }
+.cd-more[aria-expanded="true"] .cd-more__ic { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .cd-more__ic { transition: none; } }
+
+/* no line above What's included (user 2026-12-01, "do we need the line above What's included" / "Yes, remove it"): its heading marks the
+   part; 60px of space from the overview's last point (was 64px + the line + 48px) */
+#overview .cd-inc { margin-top: 60px; padding-top: 0; border-top: 0; }
+
+
+/* the review cards in the dress of How it helps (user 2026-12-01, "use the same card style as in the How it helps you. for the cards in
+   the success stories"): his paper card (.cu:paper-card: the paper fill, the fine warm edge with the light inner line, the faint shadow),
+   8px corners and 26px inside, in place of the white card */
+#stories .cd-rvw__it { padding: 26px; border: 0; border-radius: var(--r-card, 8px); background: var(--paper);
+  box-shadow: 0 0 0 1px #785f3729, inset 0 0 0 1px #ffffffb3, 0 1px 2px #28190a0a, 0 6px 16px -12px #28190a24; }
+/* (nearer white, user 2026-12-01 "we could try a colour that is more closer to white": a 60% white veil over the paper, so a hint of its
+   grain stays; the edge and shadow as before) */
+#stories .cd-rvw__it { background: linear-gradient(rgb(255 255 255 / .6), rgb(255 255 255 / .6)), var(--paper); }
+/* (every review card the same height, user 2026-12-01 "let all the cards have the same height": each row as tall as the tallest) */
+#stories .cd-rvw__grid { grid-auto-rows: 1fr; }
+/* (white, keeping the card's feel: user 2026-12-01, "lets try white for the cards without loosing its feel": the paper under a 90% white
+   veil, so only the faintest grain is left; the fine warm edge, the light inner line, the soft shadow and the 8px corners stay) */
+#stories .cd-rvw__it { background: linear-gradient(rgb(255 255 255 / .9), rgb(255 255 255 / .9)), var(--paper); }
+
+/* Related courses: 16px between the cards (was 28px) and the three in view filling the column (about 290px each, were 264px) (user
+   2026-12-01, "we could reduce the space in between the cards and add more width to the cards"); the next arrow moves out into the 48px
+   between the column and the enrol card, so it doesn't sit on the third card (as his rails keep their arrows outside the cards) */
+@media (min-width: 1280px) {
+  main.cd #related .rail { --bgap: 16px; --cw: calc((100% - 2 * var(--bgap)) / 3); }
+  main.cd #related .rail__nav { right: -48px !important; padding-right: 2px !important; }
+}
+@media (min-width: 1280px) { main.cd #related .rail__track { padding-right: 0 !important; } }   /* (its 60px end space kept the three cards at 272px; now they fill the column) */
+
+/* The Yellow Books as a grid of covers (user 2026-12-01, "the shelf idea will not work", then "Cover grid", after Intercom's book pages
+   on Mobbin; .tools/course-detail-v1/books_grid.py): five to a row, each subject's first cover flat with a soft warm shadow and 3px corners,
+   the subject in bold under it and its line in grey */
+#books .cd-ybg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px 24px; margin: clamp(36px, 3.4vw, 48px) 0 0; padding: 0; list-style: none; }
+#books .cd-ybg__it { display: flex; flex-direction: column; min-width: 0; }
+#books .cd-ybg__cv { display: block; aspect-ratio: 340 / 477; overflow: hidden; border-radius: 3px; background: #F4EDE3;
+  box-shadow: 0 1px 2px rgb(40 25 10 / .12), 0 12px 22px -10px rgb(77 31 8 / .35); }
+#books .cd-ybg__cv img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#books .cd-ybg__t { margin-top: 14px; font: 600 15.5px/1.3 var(--f, "Mukta"), sans-serif; color: var(--ink, #1E1A17); }
+#books .cd-ybg__s { margin-top: 3px; font-size: 13.5px; line-height: 1.4; color: var(--muted, #6B6B6B); }
+@media (max-width: 1000px) { #books .cd-ybg { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { #books .cd-ybg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; } }
+
+
+/* the card stops with Talk to a counsellor; Contact us under it runs full width and centred, as the homepage's (user 2026-12-01, "the card
+   can stop at here and contact us can be centre aligned just like in the home page") */
+@media (min-width: 1280px) { main.cd > section#contact-us { padding-right: 0 !important; } }   /* (as its left: its own centred wrap sets the width) */
+main.cd > section#contact-us .lbl { justify-content: center !important; margin-left: auto !important; margin-right: auto !important; }
+main.cd > section#contact-us :is(h2.h2, .cd-h2, .intro, .cd-intro) { text-align: center !important; margin-left: auto !important; margin-right: auto !important; }
+
+/* the figures card sits closer under the hero's buttons (32px, was 58px) and the cream runs on under it before Course overview (user
+   2026-12-01, "lets reduce the space between the stat and the button and the hero section could have a bit of bottom padding"). The card
+   still rises 56px into the hero, so the hero keeps 32 + 56 at its foot */
+@media (min-width: 1024px) {
+  main.cd > .cd-hx { padding-bottom: calc(32px + 56px) !important; }
+  main.cd > .cd-figs { padding-bottom: clamp(36px, 3.4vw, 48px) !important; }
+}
+
+/* the enrol card's picture sits in from the edge as far as the facts, fields and button under it: 16px all round (it was 10px, they are
+   10 + the body's 6; user 2026-12-01, "the image and other component have a different padding") */
+#cdSkRail .cd-hx__tk > .cd-hx__pic { margin: 6px 6px 0; }

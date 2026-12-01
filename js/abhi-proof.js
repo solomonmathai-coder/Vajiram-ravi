@@ -221,7 +221,7 @@
     const rec = $('#toppers .tp-record');
     if (!rec) return;
     let TOTALS = {}; try { TOTALS = JSON.parse(rec.dataset.totals || '{}'); } catch (_) { /* (the heading keeps its first year) */ }
-    const SHOW = 7;
+    const SHOW = 10;   // (10 names in view, not 7: user 2026-12-01, "can show up to 10 toppers name")
     const list = $('.tp-list', rec), pane = $('.tp-pane', rec);
     const name = $('[data-name]', pane), cap = $('[data-cap]', pane), rank = $('[data-rank]', pane), meta = $('[data-meta]', pane);
     let front = $('[data-shot]', pane), back = $('[data-shot-back]', pane);
