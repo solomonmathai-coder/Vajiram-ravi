@@ -2,8 +2,6 @@
 /* v43: Daylight-style interaction pattern in V&R's own (Indian) language.
    Full-bleed photo hero with a hairline grid; an ivory hairline-grid section where each row reveals one proposition,
    with a card that changes state as you scroll; a full-bleed haldi "how it works" section with rising step cards. */
-:root { --dl-line: #E6CFB6; --dl-cream: #FFF6E8; --ink: #1E1A17;
-  --haldi-a: #F9C86B; --haldi-b: #E8812F; --madder-a: #8A2A14; --madder-b: #4E140A; --peacock-a: #2F6A86; --peacock-b: #17394B; }
 .mono { margin: 0; font: 500 12.5px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .rv { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0s), transform .9s cubic-bezier(.2, .7, .2, 1) var(--d, 0s); }

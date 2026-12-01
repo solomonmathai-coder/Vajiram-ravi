@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/staging 3f271cf): components/sections/home/closing.jsx. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
+// Copied from abhishekps-web/vajiram-ravi (team/staging c441450): components/sections/home/closing.jsx. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
 // @ts-nocheck
 import SectionWrapper from '@/team-staging/components/ui/section-wrapper';
 import Button from '@/team-staging/components/ui/button';
@@ -37,7 +37,7 @@ export default function Closing() {
           <p className="cl__p rv" style={{ "--d": ".2s" }}>Find the programme that fits your stage, or talk to a counsellor who will help you choose. No pressure to enrol.</p>
           <p className="cl__btns rv" style={{ "--d": ".28s" }}>
             <Button variant="secondary" href="#courses" iconEnd="arrow">Find your course</Button>
-            <Button onDark href="#contact">Talk to a counsellor</Button>
+            <Button onDark href="#contact" data-talk="">Talk to a counsellor</Button>
           </p>
         </div>
       </div>

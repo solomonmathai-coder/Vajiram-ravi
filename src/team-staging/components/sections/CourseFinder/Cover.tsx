@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/staging 3f271cf): components/sections/CourseFinder/Cover.jsx. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
+// Copied from abhishekps-web/vajiram-ravi (team/staging c441450): components/sections/CourseFinder/Cover.jsx. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
 // @ts-nocheck
 const GS = '#C64613', PRE = '#B47A20', CA = '#9D485B', MAINS = '#326F66', MENTOR = '#3F5B87';
 const LOOK = {

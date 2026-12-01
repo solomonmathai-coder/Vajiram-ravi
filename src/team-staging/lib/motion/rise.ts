@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/staging 3f271cf): lib/motion/rise.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
+// Copied from abhishekps-web/vajiram-ravi (team/staging c441450): lib/motion/rise.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
 // @ts-nocheck
 // Card groups rise in once as they enter (the .rise primitive in styles/v49.css; children get --i for the stagger).
 import { $$, reduce } from '@/team-staging/lib/site';

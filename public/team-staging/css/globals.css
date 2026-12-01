@@ -1,0 +1,112 @@
+/* Global design tokens: every :root custom property the site uses, in one place, in the cascade order they had in their
+   old files (a later :root wins over an earlier one). Loaded first (lib/css-layers.mjs). Change a token here, not in a section sheet. */
+
+/* ---- from buttons.css ---- */
+:root {
+  /* typography */
+  --btn-font: var(--f);                /* Mukta (the site's UI face) */
+  --btn-font-link: var(--f-d);         /* Newsreader: the text-link variant */
+  --btn-weight: 700;
+  --btn-weight-link: 600;
+  --btn-lh: 1.25;
+  --btn-ls: .005em;
+  --btn-case: none;                    /* sentence case, never upper */
+  /* shape */
+  --btn-radius: 999px;                 /* every button is a pill; icon-only buttons are circles */
+  /* colour */
+  --btn-brand-grad: linear-gradient(135deg, #F06A2C 0%, #E85020 45%, #C2410C 100%);
+  --btn-brand-deep: linear-gradient(180deg, #D9480F, #A8380A);
+  --btn-ink: #161412;
+  --btn-flame: #E57512;
+  --btn-danger: #B42318;               /* the one colour the audit did not find: destructive actions (none on the page today) */
+  --btn-danger-deep: #8F1D13;
+  /* focus ring: a white gap then a flame ring, readable on light, photo and orange grounds */
+  --btn-ring: 0 0 0 3px #fff, 0 0 0 5.5px #E85020;
+  /* motion (site-motion skill tokens) */
+  --btn-dur: .35s;                     /* fill, shadow, colour */
+  --btn-dur-press: .15s;               /* press scale */
+  --btn-dur-roll: .5s;                 /* label roll, arrow swap */
+  --btn-roll: cubic-bezier(.7, 0, .2, 1);
+  --btn-pop: cubic-bezier(.2, .8, .2, 1);
+  /* disabled */
+  --btn-disabled-opacity: .45;
+}
+
+/* ---- from v25.css ---- */
+:root {
+  --ink: #2E2E2E;
+  --body: #4A4A4A;
+  --muted: #6B6B6B;
+  --brand: #C2410C;
+  --flame: #E85020;
+  --sun: #F57523;
+  --amber: #FEAA1C;
+  --sand: #FFF2E6;
+  --peach: #FFE1C7;
+  --line: #F7DCC5;
+  --line-2: #F3CDB1;
+  --rule: #F3C9AE;
+  --off: #F4C3A0;
+  --teal: #244F69;
+  --night: #1E1A17;
+
+  --f: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --f-d: "Switzer", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --f-m: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --f-hi: "Tiro Devanagari Hindi", "Nirmala UI", serif;
+
+  --px: clamp(16px, 2.71vw, 52px);           /* 52px side padding at 1920 */
+  --py: clamp(64px, 5.9vw, 113px);           /* band top padding */
+  --pb: clamp(60px, 5.4vw, 104px);           /* band bottom padding */
+  --h2: clamp(32px, 2.71vw, 52px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+:root {
+  --f: "Mukta", "Nirmala UI", "Helvetica Neue", Arial, sans-serif;
+  --f-d: "Eczar", Georgia, serif;
+  --f-m: "Mukta", "Nirmala UI", Arial, sans-serif;
+  --ivory: #FFF9F1;
+  --marigold: #FEAA1C;
+}
+:root {
+  --f-n: "Rozha One", "Eczar", Georgia, serif;
+  --spring: cubic-bezier(.34, 1.4, .5, 1);
+  --saffron: #F07020;
+  --haldi: #E8920C;
+  --peacock: #1F4A5F;
+  --brand-d: #A8380A;
+}
+
+/* ---- from v43.css ---- */
+:root { --dl-line: #E6CFB6; --dl-cream: #FFF6E8; --ink: #1E1A17;
+  --haldi-a: #F9C86B; --haldi-b: #E8812F; --madder-a: #8A2A14; --madder-b: #4E140A; --peacock-a: #2F6A86; --peacock-b: #17394B; }
+
+/* ---- from v49.css ---- */
+:root { --h2: clamp(40px, 6vw, 60px); }
+:root { --body-fs: 16.5px; --body-lh: 1.55; --small-fs: 14.5px; --small-lh: 1.5; }
+:root { --f-title: "Newsreader", Georgia, serif; }
+:root { --f-d: var(--f-title); --f-n: var(--f-title); }
+:root { --ground: linear-gradient(180deg, #fff7ee, #fffbf5); --ground-end: #fffbf5; }
+:root { --sec-gap: 0px; }
+:root { --spring-pill: linear(0, 0.0196, 0.0711, 0.1447, 0.2322, 0.327, 0.4236, 0.518, 0.6073, 0.6893, 0.7627, 0.827, 0.8819, 0.9277, 0.965, 0.9944, 1.0168, 1.033, 1.044, 1.0507, 1.0538, 1.0541, 1.0523, 1.0491, 1.0447, 1.0398, 1.0346, 1.0294, 1.0243, 1.0196, 1.0153, 1.0115, 1.0082, 1.0054, 1.0031, 1.0013, 0.9998, 0.9987, 0.998, 0.9975, 0.9972, 0.9971, 0.9971, 0.9972, 1); --spring-soft: linear(0, 0.0135, 0.0491, 0.1005, 0.1624, 0.2307, 0.302, 0.3737, 0.444, 0.5113, 0.5746, 0.6333, 0.687, 0.7356, 0.779, 0.8175, 0.8512, 0.8804, 0.9055, 0.9269, 0.9449, 0.9599, 0.9722, 0.9823, 0.9903, 0.9965, 1.0014, 1.005, 1.0076, 1.0093, 1.0104, 1.011, 1.0111, 1.0109, 1.0105, 1.0099, 1.0092, 1.0084, 1.0076, 1.0068, 1.0061, 1.0053, 1.0046, 1.004, 1); }
+:root {
+  --site-w: 1440px;
+  --cap: max(0px, calc(var(--px) - 40px));
+  --px: max(clamp(16px, 5.5vw, 60px), calc((100vw - var(--site-w)) / 2));
+  --chrome-w: 1500px;
+  --chrome-cap: max(0px, calc((100vw - var(--chrome-w)) / 2));
+  --chrome-px: calc(var(--chrome-cap) + clamp(16px, 5.5vw, 40px));
+}
+:root { --ground-jaali: linear-gradient(90deg, rgba(255, 250, 243, 0) 0%, rgba(255, 250, 243, .94) 30%, rgba(255, 250, 243, .94) 70%, rgba(255, 250, 243, 0) 100%), url(/assets/img/patterns/bg-jaali.svg) 0 0 / 36px 36px repeat, #fffaf3; }
+:root { --r-box: 16px; }
+:root { --r-card: 8px; }
+:root { --r-form: 4px; }
+:root { --hero-peek: 176px; }
+:root { --sec-y: clamp(64px, 6.25vw, 90px); --py: var(--sec-y); --pb: var(--sec-y); --hd-lbl: 16px; --hd-in: 16px; --hd-gap: 12px; }
+:root { --hx-band: calc(var(--hdr-h) - var(--strip-h) + var(--hdr-gap));
+  --hx-grad: radial-gradient(48% 60% at 85% 20%, rgba(255, 170, 90, .45), rgba(0, 0, 0, 0) 70%), radial-gradient(45% 55% at 8% 100%, rgba(150, 40, 8, .5), rgba(0, 0, 0, 0) 70%), linear-gradient(135deg, #E85020 0%, #C2410C 55%, #A8380A 100%); }
+:root { --card-gap: clamp(14px, 2vw, 28px); }
+:root { --hdr-pt: 22px; --hdr-gap: 20px; --strip-h: 0px; --hdr-h: calc(var(--hdr-pt) + 54px); }
+@media (max-width: 900px) { :root { --hdr-pt: 16px; } }
+@media (max-width: 760px) { :root { --hdr-pt: 10px; --hdr-gap: 14px; --hdr-h: calc(var(--hdr-pt) + 44px); } }
+:root { --hero-beige: #F3E8D6; --ground-beige: linear-gradient(90deg, rgba(243, 232, 214, 0) 0%, rgba(243, 232, 214, .94) 30%, rgba(243, 232, 214, .94) 70%, rgba(243, 232, 214, 0) 100%), url(/assets/img/patterns/bg-jaali.svg) 0 0 / 36px 36px repeat, var(--hero-beige); }

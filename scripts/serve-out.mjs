@@ -5,7 +5,8 @@ import { stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
 
-const root = resolve("out");
+// OUT_DIR serves another export (e.g. the team repo's staging build, "team-staging" in .claude/launch.json)
+const root = resolve(process.env.OUT_DIR || "out");
 const port = Number(process.env.PORT) || 3000;
 const types = {
   ".html": "text/html; charset=utf-8",

@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/staging 3f271cf): lib/data/footer.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
+// Copied from abhishekps-web/vajiram-ravi (team/staging c441450): lib/data/footer.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
 // @ts-nocheck
 // The footer's link columns, social links, app store badges and legal links (footer.jsx).
 
@@ -12,8 +12,8 @@ export const COLUMNS = [
     links: [
       { label: 'About Us', href: site('about-us/') },
       { label: 'Careers', href: site('careers/') },
-      { label: 'Contact Us', href: '#contact' },
-      { label: 'FAQs', href: '#faq' },
+      { label: 'Contact Us', href: '/contact' },
+      { label: 'FAQs', href: '/faqs' },
     ],
   },
   {

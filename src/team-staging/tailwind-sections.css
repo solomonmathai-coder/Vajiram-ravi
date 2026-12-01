@@ -1,4 +1,4 @@
-/* Copied from abhishekps-web/vajiram-ravi (team/staging 3f271cf): app/tailwind-sections.css, @source kept for the copies here. */
+/* Copied from abhishekps-web/vajiram-ravi (team/staging c441450): app/tailwind-sections.css, @source kept for the copies here. */
 /* Shared Tailwind v4 entry for the sections whose folders hold only their .jsx (user 2026-11-17: "add that to the jsx file", no
    stylesheet in the section's folder). Every style is a utility in the component; this file only sets Tailwind up for them:
    - utilities generated from the listed components only (source(none) + @source), prefixed `cu:` so they never collide with the
@@ -12,21 +12,29 @@
 @source "./components/sections/home/contact-us.tsx";
 @source "./components/ui/carousel-dots.tsx";
 @source "./components/ui/section-label.tsx";
-/* (not copied) @source "../components/ui/circular-carousel.tsx"; */
-/* (not copied) @source "../components/sections/home/faculties.tsx"; */
-/* (not copied) @source "../components/sections/home/faculty-card.tsx"; */
+@source "./components/ui/circular-carousel.tsx";
+@source "./components/sections/home/faculties.tsx";
+@source "./components/sections/home/faculty-card.tsx";
 @source "./components/sections/home/faq.tsx";
 
 @custom-variant stacked (@media (max-width: 860px));
 @custom-variant xs (@media (max-width: 640px));   /* phones and small tablets: the map above the details (beside them only from 641px) */
 @custom-variant fine (@media (hover: hover) and (pointer: fine));
 @source "./components/layout/navigation-bar.tsx";
+@source "./components/layout/talk-modal.tsx";
 @source "./components/sections/home/why-choose.tsx";
 /* (not copied) @source "../components/sections/BestCoaching.jsx"; */
 /* (not copied) @source "../components/sections/Legacy/Legacy.jsx"; */
 /* (not copied) @source "../components/sections/home/batches.jsx"; */
 @source "./components/ui/batch-card.tsx";
 /* (not copied) @source "../components/sections/BatchesPage.jsx"; */
+@source "./components/sections/faq-page.tsx";
+/* (not copied) @source "../app/faqs"; */
+/* (not copied) @source "../app/not-found.jsx"; */
+/* (not copied) @source "../components/sections/contact-page.jsx"; */
+/* (not copied) @source "../app/contact"; */
+/* (not copied) @source "../components/sections/infographics-page.jsx"; */
+/* (not copied) @source "../app/infographics"; */
 @source "./components/ui/page-hero.tsx";
 /* (not copied) @source "../app/courses"; */
 @source "./components/sections/home/toppers.tsx";
@@ -40,6 +48,7 @@
 @keyframes hxBookShine { to { left: 130%; } }
 @source "./components/sections/home/toppers-record.tsx";
 @source "./components/sections/home/talk-to-us.tsx";
+@source "./components/ui/talk-form.tsx";
 @source "./components/sections/home/stories.tsx";
 @source "./components/sections/home/video-stories.tsx";
 @source "./components/layout/footer.tsx";

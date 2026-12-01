@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/staging 3f271cf): lib/data/toppers.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
+// Copied from abhishekps-web/vajiram-ravi (team/staging c441450): lib/data/toppers.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
 // @ts-nocheck
 export const TOPPERS = [
   {"n":"Anuj Agnihotri","r":1,"y":2025,"c":"IGP","src":"assets/img/toppers/2025-1-anuj-agnihotri.webp"},

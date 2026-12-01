@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/staging 3f271cf): lib/data/batches.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
+// Copied from abhishekps-web/vajiram-ravi (team/staging c441450): lib/data/batches.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
 // @ts-nocheck
 // The upcoming batches (Batches, the hero's batch slide, the contact form).
 
@@ -41,7 +41,7 @@ export const BATCHES_PAGE = {
   one: 'batch',
   many: 'batches',
   empty: 'No batches match your search or filters.',
-  back: 'Back to home',
+  back: 'Back to top',
   sideTitle: 'Courses',
   help: { k: 'Talk to us', t: 'Not sure which batch fits?', p: 'Get a free session with our expert counsellor to guide you.', cta: 'Talk to a counsellor' },
 };

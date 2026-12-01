@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/staging 3f271cf): components/sections/home/why-choose.jsx. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
+// Copied from abhishekps-web/vajiram-ravi (team/staging c441450): components/sections/home/why-choose.jsx. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
 // @ts-nocheck
 import CarouselDots from '@/team-staging/components/ui/carousel-dots';
 import SectionWrapper from '@/team-staging/components/ui/section-wrapper';

@@ -4,34 +4,6 @@
    layer at the end of this file.
    ========================================================================== */
 
-:root {
-  --ink: #2E2E2E;
-  --body: #4A4A4A;
-  --muted: #6B6B6B;
-  --brand: #C2410C;
-  --flame: #E85020;
-  --sun: #F57523;
-  --amber: #FEAA1C;
-  --sand: #FFF2E6;
-  --peach: #FFE1C7;
-  --line: #F7DCC5;
-  --line-2: #F3CDB1;
-  --rule: #F3C9AE;
-  --off: #F4C3A0;
-  --teal: #244F69;
-  --night: #1E1A17;
-
-  --f: "Inter", "Helvetica Neue", Arial, sans-serif;
-  --f-d: "Switzer", "Inter", "Helvetica Neue", Arial, sans-serif;
-  --f-m: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  --f-hi: "Tiro Devanagari Hindi", "Nirmala UI", serif;
-
-  --px: clamp(16px, 2.71vw, 52px);           /* 52px side padding at 1920 */
-  --py: clamp(64px, 5.9vw, 113px);           /* band top padding */
-  --pb: clamp(60px, 5.4vw, 104px);           /* band bottom padding */
-  --h2: clamp(32px, 2.71vw, 52px);
-  --ease: cubic-bezier(.2, .7, .2, 1);
-}
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 96px; }
@@ -422,13 +394,6 @@ ul, ol { list-style: none; }
    - bead-string section rule with the lotus, medallion icons, rangoli mandala
    Artwork: assets/img/v22 (original SVGs). No maps, religious symbols or emblem.
    ========================================================================== */
-:root {
-  --f: "Mukta", "Nirmala UI", "Helvetica Neue", Arial, sans-serif;
-  --f-d: "Eczar", Georgia, serif;
-  --f-m: "Mukta", "Nirmala UI", Arial, sans-serif;
-  --ivory: #FFF9F1;
-  --marigold: #FEAA1C;
-}
 body { font-size: 17px; letter-spacing: 0; background: var(--ivory); }
 .dots { background-color: var(--ivory); }
 
@@ -563,14 +528,6 @@ body { font-size: 17px; letter-spacing: 0; background: var(--ivory); }
    - v24 batch cards: tilted invitations, "सादर आमंत्रण", scalloped date seal
    - no dark bands: the GS photo panel is deep saffron instead of teal
    ========================================================================== */
-:root {
-  --f-n: "Rozha One", "Eczar", Georgia, serif;
-  --spring: cubic-bezier(.34, 1.4, .5, 1);
-  --saffron: #F07020;
-  --haldi: #E8920C;
-  --peacock: #1F4A5F;
-  --brand-d: #A8380A;
-}
 
 /* ---------- hero: the buta print, quieter (v23 had it at .07) ---------- */
 .hero__pat { opacity: .035; }

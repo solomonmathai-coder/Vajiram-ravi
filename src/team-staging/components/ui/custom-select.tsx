@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/staging 3f271cf): components/ui/custom-select.jsx. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
+// Copied from abhishekps-web/vajiram-ravi (team/staging c441450): components/ui/custom-select.jsx. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
 // @ts-nocheck
 export default function init() {
   let uid = 0;
@@ -21,7 +21,7 @@ export default function init() {
     list.className = 'cs__list'; list.id = id + '-list'; list.setAttribute('role', 'listbox');
     list.setAttribute('aria-label', btn.getAttribute('aria-label')); list.hidden = true;
     list.setAttribute('data-lenis-prevent', '');
-    document.body.append(list);
+    (select.closest('dialog') || document.body).append(list);
 
     let opts = [], active = -1, open = false, typed = '', typedT = 0, raf = 0;
 

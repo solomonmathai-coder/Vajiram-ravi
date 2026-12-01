@@ -51,6 +51,8 @@ if STAGING:
         "components/sections/home/toppers-reel.jsx",
         "components/sections/home/stories.jsx",
         "components/sections/home/faq.jsx",
+        "components/sections/faq-page.jsx",           # the FAQ with its topics as tabs (the course questions in groups)
+        "components/sections/home/faculties.tsx",      # the faculty (his educators carousel)
         "components/sections/home/talk-to-us.jsx",
         "components/sections/home/contact-us.jsx",
         "components/sections/home/closing.jsx",

@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/staging 3f271cf): lib/motion/scroll.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
+// Copied from abhishekps-web/vajiram-ravi (team/staging c441450): lib/motion/scroll.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
 // @ts-nocheck
 /* v45: Daylight's scroll behaviour, reproduced from measurements of the live site.
    Smooth scroll: Lenis (duration 1.2s, expo-out), no snapping.

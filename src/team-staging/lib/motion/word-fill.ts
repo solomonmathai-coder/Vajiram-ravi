@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/staging 3f271cf): lib/motion/word-fill.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
+// Copied from abhishekps-web/vajiram-ravi (team/staging c441450): lib/motion/word-fill.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
 // @ts-nocheck
 // Word-by-word fill for .reveal headings: each word blends ink over peach as the heading scrolls through the screen.
 import { $$, esc, reduce, clamp } from '@/team-staging/lib/site';

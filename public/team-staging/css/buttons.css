@@ -13,35 +13,6 @@
    Sections change a button's look only through its tokens (--btn-*), never by restating properties.
    ===================================================================================================================== */
 
-:root {
-  /* typography */
-  --btn-font: var(--f);                /* Mukta (the site's UI face) */
-  --btn-font-link: var(--f-d);         /* Newsreader: the text-link variant */
-  --btn-weight: 700;
-  --btn-weight-link: 600;
-  --btn-lh: 1.25;
-  --btn-ls: .005em;
-  --btn-case: none;                    /* sentence case, never upper */
-  /* shape */
-  --btn-radius: 999px;                 /* every button is a pill; icon-only buttons are circles */
-  /* colour */
-  --btn-brand-grad: linear-gradient(135deg, #F06A2C 0%, #E85020 45%, #C2410C 100%);
-  --btn-brand-deep: linear-gradient(180deg, #D9480F, #A8380A);
-  --btn-ink: #161412;
-  --btn-flame: #E57512;
-  --btn-danger: #B42318;               /* the one colour the audit did not find: destructive actions (none on the page today) */
-  --btn-danger-deep: #8F1D13;
-  /* focus ring: a white gap then a flame ring, readable on light, photo and orange grounds */
-  --btn-ring: 0 0 0 3px #fff, 0 0 0 5.5px #E85020;
-  /* motion (site-motion skill tokens) */
-  --btn-dur: .35s;                     /* fill, shadow, colour */
-  --btn-dur-press: .15s;               /* press scale */
-  --btn-dur-roll: .5s;                 /* label roll, arrow swap */
-  --btn-roll: cubic-bezier(.7, 0, .2, 1);
-  --btn-pop: cubic-bezier(.2, .8, .2, 1);
-  /* disabled */
-  --btn-disabled-opacity: .45;
-}
 
 /* ---------------------------------------------------------------- base ---------------------------------------------------------------- */
 .btn {

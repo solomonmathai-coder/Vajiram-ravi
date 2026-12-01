@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/staging 3f271cf): lib/data/talk-to-us.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
+// Copied from abhishekps-web/vajiram-ravi (team/staging c441450): lib/data/talk-to-us.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
 // @ts-nocheck
 // The counsellor form: call-back times and its messages (TalkToUs.jsx).
 
@@ -11,3 +11,5 @@ export const MSG = {
   fProg: 'Choose a programme, or "Not sure yet".',
   fTime: 'Choose a time for the call.',
 };
+
+export const TALK_MODAL = { close: 'Close' };

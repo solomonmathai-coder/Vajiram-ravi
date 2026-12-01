@@ -28,13 +28,14 @@ export default function CourseBehaviour() {
       import("@/team-staging/components/layout/footer"),
       import("@/team-staging/components/ui/tabs"),
       import("@/team-staging/components/sections/home/stories"),
-    ]).then(([select, nav, why, talk, fill, rail, rise, scroll, record, acc, foot, tabs, stories]) => {
+      import("@/team-staging/components/layout/talk-modal"),
+    ]).then(([select, nav, why, talk, fill, rail, rise, scroll, record, acc, foot, tabs, stories, modal]) => {
       if (off) return;
       document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
         const h = a.getAttribute("href") || "";
         if (h.length > 1 && !document.getElementById(h.slice(1))) a.setAttribute("href", "/" + h);
       });
-      const seq = [select.default, nav.initNavMenus, nav.initNavMore, stories.initStories, why.initWhyDots, talk.initTalkToUs, fill.default, nav.initNavScrolled,
+      const seq = [select.default, nav.initNavMenus, nav.initNavMore, nav.initNavCurrent, stories.initStories, why.initWhyDots, talk.initTalkToUs, modal.initTalkModal, fill.default, nav.initNavScrolled,
         rail.default, rise.default, scroll.default, record.initToppersRecord, acc.default, foot.initFooterCurtain, nav.initLangSwitch];
       for (const init of seq) {
         try { init(); } catch (e) { console.error("[course] a team behaviour failed", e); }
@@ -44,7 +45,15 @@ export default function CourseBehaviour() {
         const name = wrap.dataset.tabs!;
         (tabs.initTabs as (bar: Element | null, o: { onSelect: (id: string) => void }) => unknown)(wrap.querySelector(".tabs"), {
           onSelect: (id: string) => {
-            if (name === "rating") { window.dispatchEvent(new CustomEvent("cd:rating", { detail: id })); return; }
+            if (name === "faq") {
+              document.querySelectorAll<HTMLDetailsElement>(".cd-faq__q").forEach((q) => {
+                const show = id === "all" || q.classList.contains(`cd-faq__q--${id}`);
+                if (!show) q.open = false;
+                q.hidden = !show;
+              });
+              window.dispatchEvent(new Event("resize"));
+              return;
+            }
             document.querySelectorAll<HTMLElement>(`[id^="${name}-"][role=tabpanel]`).forEach((p) => {
               const show = p.id === `${name}-${id}`;
               p.hidden = !show;
@@ -63,6 +72,8 @@ export default function CourseBehaviour() {
   useEffect(() => {
     const page = document.querySelector<HTMLElement>(".cd-page");
     if (!page) return;
+    // the test (1 Dec 2026): ?v=a shows version A (the faculty, results and reviews as full-width homepage sections) for comparison
+    document.documentElement.classList.toggle("cd-v-a", /\/a\/?$/.test(location.pathname) || new URLSearchParams(location.search).get("v") === "a");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const offs: (() => void)[] = [];
     const on = (el: EventTarget, ev: string, fn: (e: any) => void, opts?: AddEventListenerOptions) => {
@@ -71,14 +82,35 @@ export default function CourseBehaviour() {
     };
 
     // the plan: GS only or GS + CSAT; every fee on the page follows it
+    // every fee on the page shows the chosen batch's fee (the classroom batch's follows its plan)
+    const showFee = (fee: string) => document.querySelectorAll<HTMLElement>("[data-fee-out]").forEach((f) => {
+      if (f.textContent === fee) return;
+      f.textContent = fee;
+      if (!reduce) f.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.7,.2,1)" });
+    });
+    let plans = true;   // the chosen batch has the GS only / GS + CSAT plans (the classroom batch)
     const planBtns = [...document.querySelectorAll<HTMLButtonElement>("[data-plan]")];
+    const planFee = () => planBtns.find((o) => o.classList.contains("is-on"))?.dataset.fee || "";
     planBtns.forEach((b) =>
       on(b, "click", () => {
         planBtns.forEach((o) => { const sel = o.dataset.plan === b.dataset.plan; o.classList.toggle("is-on", sel); o.setAttribute("aria-checked", String(sel)); });
-        document.querySelectorAll<HTMLElement>("[data-fee-out]").forEach((f) => {
-          f.textContent = b.dataset.fee || "";
-          if (!reduce) f.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.7,.2,1)" });
-        });
+        if (plans) showFee(b.dataset.fee || "");
+      }),
+    );
+
+    // the batch: the classroom or the LIVE-Online batch (the client's two); the head's facts, the fee and every Enrol follow it
+    const batchBtns = [...document.querySelectorAll<HTMLButtonElement>("[data-batch]")];
+    batchBtns.forEach((b) =>
+      on(b, "click", () => {
+        batchBtns.forEach((o) => { const sel = o === b; o.classList.toggle("is-on", sel); o.setAttribute("aria-checked", String(sel)); });
+        plans = b.dataset.plans === "1";
+        document.querySelectorAll<HTMLElement>("[data-plan-row], .cd-bar__plan").forEach((r) => { r.hidden = !plans; });
+        showFee(plans ? planFee() : b.dataset.fee || "");
+        const set = (sel: string, v?: string) => document.querySelectorAll<HTMLElement>(sel).forEach((x) => { if (v) x.textContent = v; });
+        set("[data-batch-date]", b.dataset.starts);
+        set("[data-batch-time]", b.dataset.time);
+        set("[data-batch-mode]", b.dataset.mode);
+        document.querySelectorAll<HTMLAnchorElement>("a[data-enrol]").forEach((a) => { if (b.dataset.href) a.href = b.dataset.href; });
       }),
     );
 
@@ -104,8 +136,10 @@ export default function CourseBehaviour() {
     const links = [...page.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")];
     const secs = links.map((a) => document.getElementById(a.dataset.tocLink!)).filter(Boolean) as HTMLElement[];
     const toc = page.querySelector<HTMLElement>("[data-toc]");
+    const slot = page.querySelector<HTMLElement>("[data-toc-slot]");
     const bar = document.querySelector<HTMLElement>("[data-bar]");
     const enrol = document.getElementById("fee");
+    const head = page.querySelector<HTMLElement>(".cd-head");
     let raf = 0;
     const tick = () => {
       raf = 0;
@@ -121,7 +155,22 @@ export default function CourseBehaviour() {
         a.classList.toggle("is-on", sel);
         if (sel) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       });
-      if (toc) toc.classList.toggle("is-stuck", toc.getBoundingClientRect().top <= parseFloat(getComputedStyle(toc).top) + 1);
+      if (toc && slot) {
+        const dock = document.querySelector<HTMLElement>(".nav-band")?.getBoundingClientRect().bottom || 96;
+        const fixed = slot.getBoundingClientRect().top <= dock;
+        toc.classList.toggle("is-stuck", fixed);
+        toc.classList.toggle("is-fixed", fixed);
+        toc.classList.toggle("is-gone", fixed && page.getBoundingClientRect().bottom < dock + toc.offsetHeight + 120);
+        // the fee and Enrol join the bar once the fee card is no longer beside the reader
+        toc.classList.toggle("is-act", fixed && !!enrol && enrol.getBoundingClientRect().bottom < dock + toc.offsetHeight);
+      }
+      fitBuy();
+      // his nav band takes the head's beige while the head (or, on narrow screens, the beige behind the fee card) is under it
+      const band = document.querySelector<HTMLElement>(".nav-band");
+      if (band && head) {
+        const end = innerWidth > 1100 || !enrol ? head.getBoundingClientRect().bottom : enrol.getBoundingClientRect().top + enrol.offsetHeight * 0.45;
+        document.documentElement.classList.toggle("cd-docked", end <= band.getBoundingClientRect().bottom);
+      }
       if (bar && enrol) {
         // held at the foot of the screen from the moment the enrol panel has scrolled away (it carries the same choices) until the
         // footer comes up, so it never sits over the footer's links (user, 30 Nov 2026: keep it fixed; it used to hide over the
@@ -134,6 +183,20 @@ export default function CourseBehaviour() {
         document.documentElement.classList.toggle("cd-bar-on", show);
       }
     };
+    // the fee card is held under the header as the column scrolls; on a screen too short for all of it, it is held by its foot
+    // instead (its top runs up under the header), so the buttons and the list are never cut off and the card never changes shape
+    // where it is held: on the head's first line (the breadcrumb), which is also 24px under the docked index, so it never moves;
+    // a screen too short for the whole card holds it by its foot instead
+    let buyTop = -1;
+    const fitBuy = () => {
+      if (!enrol || !head) return;
+      if (getComputedStyle(enrol).position !== "sticky") { enrol.style.removeProperty("--buy-top"); buyTop = -1; return; }
+      const band = document.querySelector<HTMLElement>(".nav-band")?.getBoundingClientRect().bottom || 96;
+      const want = band + parseFloat(getComputedStyle(head).paddingTop);   // the head's first line, which is 24px under the docked index
+      const top = Math.round(Math.min(want, innerHeight - enrol.offsetHeight - 16));
+      if (top !== buyTop) { buyTop = top; enrol.style.setProperty("--buy-top", `${top}px`); }
+    };
+    on(window, "resize", () => { buyTop = -1; fitBuy(); });
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
     on(window, "scroll", onScroll, { passive: true });
     on(window, "resize", onScroll);
@@ -174,6 +237,19 @@ export default function CourseBehaviour() {
         dlg.querySelector("[data-book-name]")!.textContent = b.dataset.bookName || "";
         dlg.querySelector("[data-book-vols]")!.textContent = b.dataset.bookVols || "";
       }
+      if (b.dataset.img) {
+        const img = dlg.querySelector<HTMLImageElement>("[data-img-out]");
+        if (img) { img.src = b.dataset.img; img.alt = b.dataset.imgCap || ""; }
+        const cap = dlg.querySelector("[data-img-cap-out]");
+        if (cap) cap.textContent = b.dataset.imgCap || "";
+      }
+      if (b.dataset.yt) {
+        const box = dlg.querySelector<HTMLElement>("[data-video-box]");
+        const t = dlg.querySelector(".dlg__t, h2, h3");
+        if (t) t.textContent = b.dataset.ytTitle || "Topper video";
+        if (box) box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="${(b.dataset.ytTitle || "Topper video").replace(/"/g, "&quot;")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      }
+      document.querySelectorAll<HTMLDialogElement>("dialog.dlg[open]").forEach((o) => { if (o !== dlg) o.close(); });
       if (!dlg.open) dlg.showModal();
     }));
     document.querySelectorAll<HTMLDialogElement>("dialog.dlg").forEach((dlg) => {
@@ -181,6 +257,7 @@ export default function CourseBehaviour() {
       if (x) on(x, "click", () => dlg.close());
       on(dlg, "click", (e: MouseEvent) => { if (e.target === dlg) dlg.close(); });
       dlg.querySelectorAll("[data-close]").forEach((a) => on(a, "click", () => dlg.close()));
+      on(dlg, "close", () => { const box = dlg.querySelector<HTMLElement>("[data-video-box]"); if (box) box.innerHTML = ""; });
     });
     // their forms: checked here; not yet sent anywhere (to be wired to the CRM before publishing)
     document.querySelectorAll<HTMLFormElement>("[data-dlg-form]").forEach((f) => on(f, "submit", (e: SubmitEvent) => {
@@ -386,7 +463,7 @@ export default function CourseBehaviour() {
     const wa = window.setTimeout(() => document.getElementById("waBtn")?.classList.add("in"), 600);
     offs.push(() => clearTimeout(wa));
 
-    return () => { offs.forEach((f) => f()); if (raf) cancelAnimationFrame(raf); document.documentElement.classList.remove("cd-bar-on"); };
+    return () => { offs.forEach((f) => f()); if (raf) cancelAnimationFrame(raf); document.documentElement.classList.remove("cd-bar-on", "cd-docked", "cd-v-a"); };
   }, []);
   return null;
 }

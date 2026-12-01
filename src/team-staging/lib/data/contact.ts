@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/staging 3f271cf): lib/data/contact.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
+// Copied from abhishekps-web/vajiram-ravi (team/staging c441450): lib/data/contact.js. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
 // @ts-nocheck
 // Contact us: the centre's address, hours, phone, email, map links and photo (ContactUs.jsx).
 
@@ -16,3 +16,19 @@ export const CENTRE = {
 };
 
 export const PHOTO = { src: '/assets/img/photos/campus-building.webp', w: 800, h: 400 };
+
+export const WHATSAPP = 'https://wa.me/918062206330?text=Hello%2C%20I%20would%20like%20to%20know%20about%20UPSC%20programmes%20at%20Vajiram%20%26%20Ravi';
+
+export const CONTACT_PAGE = {
+  title: 'Contact us | Vajiram & Ravi IAS Institute',
+  description: 'Call, WhatsApp, email or visit Vajiram & Ravi at 1-B/7 Pusa Road, Old Rajinder Nagar, New Delhi, or book a free call with a counsellor.',
+  crumbs: [['/', 'Home'], [null, 'Contact us']],
+  heading: 'Contact us',
+  intro: 'Call, message or visit us in New Delhi, or leave your number and a counsellor will call you back.',
+  reach: {
+    label: 'Get in touch',
+    title: 'Reach us the way that suits you.',
+    intro: 'Our team answers questions on programmes, batches, fees and admissions, Monday to Saturday, 9 am to 7 pm.',
+  },
+  visit: { title: 'Visit our centre', intro: 'Drop in at our New Delhi campus, a short walk from Karol Bagh Metro.' },
+};

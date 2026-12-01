@@ -1,4 +1,4 @@
-// Copied from abhishekps-web/vajiram-ravi (team/staging 3f271cf): components/layout/footer.jsx. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
+// Copied from abhishekps-web/vajiram-ravi (team/staging c441450): components/layout/footer.jsx. Read-only copy, do not edit; re-copy with scripts/copy-team-parts.py --staging.
 // @ts-nocheck
 import '@/team-staging/tailwind-sections.css';
 import { SITE, site, COLUMNS, SOCIALS, STORES, LEGAL } from '@/team-staging/lib/data/footer';
@@ -94,7 +94,7 @@ const YEAR = new Date().getFullYear();
 function Legal() {
   const SEP = "cu:[&>*+*]:before:content-['·'] cu:[&>*+*]:before:mx-3 cu:[&>*+*]:before:text-[rgba(26,23,20,.35)]";
   return (
-    <div className={`cu:grid cu:w-full cu:grid-cols-[auto_1fr] cu:items-center cu:gap-x-8 cu:border-t cu:pt-4 cu:max-[760px]:flex cu:max-[760px]:flex-col cu:max-[760px]:gap-4 ${RULE}`}>
+    <div className={`cu:grid cu:w-full cu:grid-cols-[auto_1fr] cu:items-center cu:gap-x-8 cu:border-t cu:pt-(--foot-gap) cu:max-[760px]:flex cu:max-[760px]:flex-col cu:max-[760px]:gap-4 ${RULE}`}>
       <p className="cu:m-0 cu:text-[14px]/[20px] cu:max-[760px]:order-last cu:max-[760px]:text-center cu:max-[760px]:text-[13px]">© {YEAR} Vajiram &amp; Ravi. All rights reserved.</p>
       <nav className="cu:justify-self-end" aria-label="Legal">
         <ul className={`cu:m-0 cu:flex cu:list-none cu:flex-wrap cu:items-center cu:justify-end cu:p-0 cu:text-[14px]/[20px] cu:max-[760px]:justify-center cu:max-[760px]:gap-x-5 cu:max-[760px]:gap-y-1 cu:max-[760px]:[&>*+*]:before:content-none ${SEP}`}>
@@ -108,9 +108,9 @@ function Legal() {
 
 export default function Footer() {
   return (
-    <footer id="site-footer" className="cu:relative cu:isolate cu:mt-0 cu:bg-cream cu:text-taupe cu:[font-family:var(--f,IBM_Plex_Sans),system-ui,sans-serif] cu:curtain:sticky cu:curtain:bottom-[var(--foot-off,0px)] cu:curtain:z-0 cu:curtain-zoom:after:pointer-events-none cu:curtain-zoom:after:absolute cu:curtain-zoom:after:inset-0 cu:curtain-zoom:after:z-3 cu:curtain-zoom:after:bg-[#1a0a02] cu:curtain-zoom:after:opacity-[calc((1-var(--foot-p,1))*.35)]">
+    <footer id="site-footer" className="cu:[--foot-gap:20px] cu:min-[761px]:[--foot-gap:24px] cu:relative cu:isolate cu:mt-0 cu:bg-cream cu:text-taupe cu:[font-family:var(--f,IBM_Plex_Sans),system-ui,sans-serif] cu:curtain:sticky cu:curtain:bottom-[var(--foot-off,0px)] cu:curtain:z-0 cu:curtain-zoom:after:pointer-events-none cu:curtain-zoom:after:absolute cu:curtain-zoom:after:inset-0 cu:curtain-zoom:after:z-3 cu:curtain-zoom:after:bg-[#1a0a02] cu:curtain-zoom:after:opacity-[calc((1-var(--foot-p,1))*.35)]">
       <span data-foot-frame aria-hidden="true" className={`cu:pointer-events-none cu:absolute cu:inset-y-[15px] cu:inset-x-[calc(var(--chrome-cap)+15px)] cu:z-0 cu:before:absolute cu:before:inset-[9px] cu:before:border-[1.2px] cu:before:border-solid cu:before:border-[#D9A441] cu:xs:inset-[4px] cu:[&.fb-anim]:opacity-0 cu:[&.fb-anim]:[transition:opacity_.9s_var(--ease),transform_1.1s_var(--ease)] cu:[&.fb-anim.is-in]:opacity-100 cu:max-[760px]:[&.fb-anim]:[transform:scale(1.012)] cu:max-[760px]:[&.fb-anim.is-in]:[transform:none] cu:curtain-zoom:[transition:opacity_.9s_var(--ease)] ${ZOOM}`} />
-      <div className={`cu:relative cu:z-1 cu:mx-auto cu:box-content cu:flex cu:max-w-(--chrome-w) cu:flex-col cu:items-center cu:gap-[22px] cu:px-[max(var(--chrome-px,24px),48px)] cu:pt-[42px] cu:pb-8 cu:xs:px-[26px] cu:xs:pt-[34px] cu:xs:pb-7 cu:min-[761px]:box-border cu:min-[761px]:w-[min(calc(100%-30px),calc(var(--chrome-w)-30px))] cu:min-[761px]:max-w-none cu:min-[761px]:px-[55px] cu:min-[761px]:pt-[66px] cu:min-[761px]:pb-16 ${ZOOM}`}>
+      <div className={`cu:relative cu:z-1 cu:mx-auto cu:box-content cu:flex cu:max-w-(--chrome-w) cu:flex-col cu:items-center cu:gap-[22px] cu:px-[max(var(--chrome-px,24px),48px)] cu:pt-[42px] cu:pb-[calc(var(--foot-gap)+25px)] cu:xs:px-[26px] cu:xs:pt-[34px] cu:xs:pb-[calc(var(--foot-gap)+14px)] cu:min-[761px]:box-border cu:min-[761px]:w-[min(calc(100%-30px),calc(var(--chrome-w)-30px))] cu:min-[761px]:max-w-none cu:min-[761px]:px-[55px] cu:min-[761px]:pt-[66px] cu:min-[761px]:pb-[calc(var(--foot-gap)+25.85px)] ${ZOOM}`}>
         <Brand />
         <LinkColumns />
         <Legal />

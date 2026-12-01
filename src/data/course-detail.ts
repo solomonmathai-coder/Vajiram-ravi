@@ -22,19 +22,34 @@ export const COURSE = {
     { id: "gs", label: "GS only", fee: "₹1,80,000" },
     { id: "csat", label: "GS + CSAT", fee: "₹1,95,000" },
   ],
-  feeNote: "Inclusive of GST",
-  online: { label: "LIVE-Online", fee: "₹1,60,000", href: "/courses" },
+  feeNote: "incl. GST",
+  // the batches to choose from, as the client's reference page gives them (user, 1 Dec 2026: "use the existing one in the claude
+  // link given by the client"); the fee card switches between them, and the head's facts follow
+  batches: [
+    { id: "classroom", label: "Classroom", where: "New Delhi", starts: "24 September 2026", short: "24 Sep 2026", time: "11:00 AM to 1:30 PM", mode: "Classroom, New Delhi", plans: true, href: "https://admissions.vajiramias.com" },
+    { id: "online", label: "LIVE-Online", where: "From home", starts: "25 August 2026", short: "25 Aug 2026", time: "11:00 AM or 2:30 PM", mode: "LIVE-Online", plans: false, fee: "₹1,60,000", href: "https://vajiramandravi.com/courses/upsc-gs-online-course/" },
+  ],
+  online: { label: "LIVE-Online", fee: "₹1,60,000", href: "https://vajiramandravi.com/courses/upsc-gs-online-course/" },
   enrolHref: "https://admissions.vajiramias.com",
+  // the fee card's list (the figures are the lede's and the schedule's)
+  includes: [
+    "300+ classroom lectures over 11 months",
+    "18 Yellow Books, posted to you",
+    "30 Prelims tests on GS and current affairs",
+    "Six-month Mains Support Programme, free",
+    "Interview Guidance on qualifying Mains, free",
+    "Recordings and revision classes online",
+  ],
   phone: { label: "080-6220-6330", href: "tel:08062206330" },
 };
 
 // the figures under the head
 export const COURSE_STATS = [
-  { fig: "300+", label: "Class lectures across the full GS syllabus" },
-  { fig: "900+", label: "Hours, taught by subject specialists" },
-  { fig: "18", label: "Yellow Books as focused study material" },
-  { fig: "30", label: "Prelims tests on GS and current affairs" },
-  { fig: "20", label: "Consecutive years of topper ranks" },
+  { fig: "300+", label: "Class lectures across the full GS syllabus", short: "Class lectures" },
+  { fig: "900+", label: "Hours, taught by subject specialists", short: "Hours of teaching" },
+  { fig: "18", label: "Yellow Books as focused study material", short: "Yellow Books" },
+  { fig: "30", label: "Prelims tests on GS and current affairs", short: "Prelims tests" },
+  { fig: "20", label: "Consecutive years of topper ranks", short: "Years of topper ranks" },
 ];
 
 // the in-page index (the sticky bar under the header)
@@ -43,15 +58,15 @@ export const COURSE_NAV = [
   ["included", "What’s included"],
   ["syllabus", "Syllabus"],
   ["schedule", "Schedule"],
-  ["material", "Study material"],
   ["toppers", "Results"],
   ["admission", "Fee & admission"],
   ["faq", "FAQs"],
+  ["contact", "Counsellor"],
 ] as [string, string][];
 
 export const OVERVIEW = {
   label: "Course overview",
-  title: "A reliable structure for Prelims, Mains and the interview.",
+  title: "A reliable structure for Prelims, Mains and the interview",
   body:
     "With five decades of teaching experience, we understand what the Civil Services Examination actually asks of an aspirant. This programme provides a reliable structure of comprehensive knowledge and its application across all three stages. It takes you from basic to advanced level in sequence: it assumes no prior coaching, and it does not leave Mains until after Prelims is over.",
   photo: { src: "/assets/img/programmes/flagship-lecture.webp", alt: "A General Studies lecture in a Vajiram & Ravi classroom" },
@@ -77,7 +92,7 @@ export const OVERVIEW = {
 
 export const HOW = {
   label: "How it works",
-  title: "How the programme helps you finish.",
+  title: "How the programme helps you finish",
   intro:
     "Knowing the syllabus is not the hard part; staying on it for 11 months is. The programme is built around the four things that decide whether an aspirant finishes.",
   steps: [
@@ -89,8 +104,8 @@ export const HOW = {
 };
 
 export const INCLUDED = {
-  label: "What you get",
-  title: "Everything in the fee.",
+  label: "What’s included",
+  title: "Everything in the fee",
   intro:
     "One fee covers all of it. The Mains Support Programme and the Interview Guidance Programme are included, not sold to you later.",
   tabs: [
@@ -98,8 +113,8 @@ export const INCLUDED = {
       id: "teaching",
       label: "Classroom teaching",
       cards: [
-        { fig: "300+", unit: "lectures", title: "300+ class lectures", text: "The full General Studies syllabus for Prelims and Mains, taught in sequence from basic to advanced level." },
-        { fig: "900+", unit: "hours", title: "900+ hours of teaching", text: "Delivered by experienced subject specialists who know exactly what the UPSC CSE asks." },
+        { fig: "300+", unit: "lectures", title: "Class lectures", text: "The full General Studies syllabus for Prelims and Mains, taught in sequence from basic to advanced level." },
+        { fig: "900+", unit: "hours", title: "Hours of teaching", text: "Delivered by experienced subject specialists who know exactly what the UPSC CSE asks." },
         { fig: "2.5", unit: "hours a day", title: "Every day, all week", text: "Each class runs 11:00 AM to 1:30 PM, leaving the rest of the day for the self-study the course assumes." },
         { fig: "All", unit: "lectures online", title: "Revision classes and recordings", text: "Revision classes, and every lecture online, so a missed session or a topic needing a second pass is never lost." },
       ],
@@ -125,8 +140,8 @@ export const INCLUDED = {
           list: ["Online current affairs classes until Mains 2027", "12 sectional tests (10 questions each)", "4 full-length tests (20 questions each)", "Evaluation, feedback and explanation videos"],
         },
         {
-          fig: "+",
-          unit: "as you progress",
+          fig: "2",
+          unit: "stages, free",
           title: "What unlocks next",
           text: "Clear a stage and the next one opens, free:",
           list: ["Qualify Prelims: 4 more full-length Mains tests", "Qualify Mains: the Interview Guidance Programme"],
@@ -145,8 +160,8 @@ export const INCLUDED = {
 };
 
 export const SYLLABUS = {
-  label: "Curriculum",
-  title: "What gets taught, subject by subject.",
+  label: "Syllabus",
+  title: "What gets taught, subject by subject",
   intro: "The complete General Studies syllabus for Prelims and Mains, in teaching order.",
   glance: [
     ["Subjects", "08"],
@@ -169,8 +184,8 @@ export const SYLLABUS = {
 };
 
 export const SCHEDULE = {
-  label: "When",
-  title: "How the 11 months are structured.",
+  label: "Schedule",
+  title: "How the 11 months are structured",
   intro:
     "From the first class through to the Personality Test. Each phase runs in order; the stages that unlock on qualifying are included in the same fee.",
   phases: [
@@ -188,7 +203,7 @@ export const SCHEDULE = {
     title: "A normal day",
     note: "Classes run every day, throughout the week",
     rows: [
-      ["11:00 – 1:30", "Class, 2.5 hours"],
+      ["11:00 AM to 1:30 PM", "Class, 2.5 hours"],
       ["Daily", "Self-study, reading and note-making"],
       ["Daily", "Current affairs from The Recitals"],
       ["Regular", "Prelims test and discussion"],
@@ -199,8 +214,8 @@ export const SCHEDULE = {
 };
 
 export const BOOKS = {
-  label: "What arrives by post",
-  title: "The Yellow Books.",
+  label: "Study material",
+  title: "The Yellow Books",
   intro:
     "Around eighteen volumes, written and revised in-house against the current syllabus. Posted to your address and included in the fee.",
   books: [
@@ -219,7 +234,7 @@ export const BOOKS = {
 
 export const RESULTS = {
   label: "Results",
-  title: "Top 10 out of 10 in CSE 2025.",
+  title: "Top 10 out of 10 in CSE 2025",
   intro: "Every one of the top ten ranks in CSE 2025 came through one of our programmes.",
   // the homepage reel's cut-out portraits (team lib/data/toppers.js PORTRAIT) on the shield of the programme family
   toppers: [
@@ -235,7 +250,7 @@ export const RESULTS = {
     { name: "Ujjwal Priyank", air: 10, tone: "gs", src: "/assets/img/toppers/portrait/2025/10-ujjwal-priyank-460.webp" },
   ],
   proof: {
-    title: "Straight from the toppers.",
+    title: "Straight from the toppers",
     intro: "Notes in their own hand, and the forms they filled when they joined, with personal details masked.",
     notes: [
       { who: "Prakhya", rank: "AIR 265 · CSE 2025", src: "/images/course-detail/notes/prakhya-1.jpg" },
@@ -255,7 +270,7 @@ export const RESULTS = {
 
 export const REVIEWS = {
   label: "What students say",
-  title: "From students on this course.",
+  title: "From students on this course",
   intro: "Verified enrolments only.",
   // the share of reviews at each rating (the reference page's breakdown)
   bars: [
@@ -465,8 +480,8 @@ export const REVIEWS = {
 };
 
 export const FIT = {
-  label: "Right fit",
-  title: "Who should join.",
+  label: "Who it’s for",
+  title: "Who should join",
   intro:
     "The programme is built for one kind of aspirant. If several of these describe you, it is aimed squarely at you; if none do, a counsellor will say so before you pay.",
   items: [
@@ -481,7 +496,7 @@ export const FIT = {
 
 export const WHY = {
   label: "Since 1976",
-  title: "Why this programme works.",
+  title: "Why this programme works",
   intro: "Most aspirants who fall short do so for a few recurring reasons. Here is what this programme does about each.",
   items: [
     { title: "The syllabus, understood properly", text: "Many aspirants never fully understand the Prelims and Mains syllabus. The teaching takes you across both, in sequence, from basic to advanced." },
@@ -495,7 +510,7 @@ export const WHY = {
 
 export const COMPARE = {
   label: "The difference",
-  title: "How this compares with a typical foundation course.",
+  title: "How this compares with a typical foundation course",
   intro: "Six things aspirants tell us they discovered only after paying elsewhere.",
   rows: [
     ["Mains support", "Included: a free six-month Mains Support Programme with 12 sectional and 4 full-length tests, evaluated.", "Sold separately once you clear Prelims, usually at a second fee."],
@@ -510,7 +525,7 @@ export const COMPARE = {
 
 export const ADMISSION = {
   label: "Fee & admission",
-  title: "Join the 2027 batch.",
+  title: "Fee and how to join",
   intro: "Five steps from here to your first class. A counsellor can walk you through any of them.",
   steps: [
     { title: "Choose your plan and batch", text: "General Studies only, or General Studies with CSAT taught alongside it." },
@@ -523,7 +538,7 @@ export const ADMISSION = {
 
 export const COURSE_FAQ = {
   label: "Questions",
-  title: "Before you enrol.",
+  title: "Before you enrol",
   intro: "Still unsure? A counsellor can help, with no pressure to enrol.",
   groups: [
     ["course", "The course"],
@@ -561,15 +576,15 @@ export const COUNSEL = {
 };
 
 export const RELATED = {
-  label: "Explore",
-  title: "Related courses.",
+  label: "More courses",
+  title: "Related courses",
   intro: "Other programmes in the same stage of preparation.",
   // as the courses page's cards (team components/sections/CourseFinder: .cf-card with its .cf-cover)
   items: [
-    { f: "gs-11", fam: "General Studies", color: "#C64613", art: "/assets/img/courses/cat/online.webp", name: "GS Prelims & Mains LIVE-Online 2027", facts: ["11 Months", "11:00 AM or 2:30 PM", "LIVE-Online", "₹1,60,000 incl. GST"], starts: "25 Aug 2026" },
-    { f: "gs-2yr", fam: "General Studies", color: "#C64613", art: "/assets/img/courses/cat/gs.webp", name: "GS 2-Year Fledgling Programme 2028", facts: ["2 Years", "7:30 AM to 10:00 AM", "Classroom", "₹2,45,000 incl. GST"], starts: "7 Sep 2026" },
-    { f: "csat", fam: "CSAT", color: "#B47A20", art: "/assets/img/courses/cat/omr.webp", name: "CSAT Course", facts: ["Classroom", "₹18,000 incl. GST"], starts: "26 Sep 2026" },
-    { f: "mentorship", fam: "Mentorship", color: "#3F5B87", art: "/assets/img/courses/cat/mentor.webp", name: "StepUp Mentorship Programme 2027", facts: ["Mentorship", "₹69,000 incl. GST"], starts: "31 Aug 2026" },
+    { f: "gs-11", fam: "General Studies", color: "#C64613", art: "/assets/img/courses/cat/online.webp", name: "GS Prelims & Mains LIVE-Online 2027", href: "https://vajiramandravi.com/courses/upsc-gs-online-course/", facts: ["11 months", "11:00 AM or 2:30 PM", "LIVE-Online", "₹1,60,000 incl. GST"], starts: "25 Aug 2026" },
+    { f: "gs-2yr", fam: "General Studies", color: "#C64613", art: "/assets/img/courses/cat/gs.webp", name: "GS 2-Year Fledgling Programme 2028", href: "https://vajiramandravi.com/courses/2-year-upsc-course/", facts: ["2 years", "7:30 AM to 10:00 AM", "Classroom", "₹2,45,000 incl. GST"], starts: "7 Sep 2026" },
+    { f: "csat", fam: "CSAT", color: "#B47A20", art: "/assets/img/courses/cat/omr.webp", name: "CSAT Course", href: "https://vajiramandravi.com/courses/upsc-csat-course/", facts: ["Classroom", "₹18,000 incl. GST"], starts: "26 Sep 2026" },
+    { f: "mentorship", fam: "Mentorship", color: "#3F5B87", art: "/assets/img/courses/cat/mentor.webp", name: "StepUp Mentorship Programme 2027", href: "https://vajiramandravi.com/courses/upsc-mentorship-program/", facts: ["Mentorship", "₹69,000 incl. GST"], starts: "31 Aug 2026" },
   ],
 };
 
@@ -601,8 +616,8 @@ export const SEND_PROOF = {
 
 // the two foundation programmes, side by side (Classroom, LIVE-Online)
 export const PROGRAMMES = {
-  label: "Compare",
-  title: "The two foundation programmes, side by side.",
+  label: "Compare programmes",
+  title: "The two foundation programmes, side by side",
   intro: "Same faculty, same material. This is what actually differs, so you can tell which one is yours.",
   rows: ["Who it is built for", "What it assumes you know", "Week-to-week load", "Teaching", "How it gets you there"],
   modes: [
@@ -610,9 +625,9 @@ export const PROGRAMMES = {
       id: "classroom",
       label: "Classroom",
       courses: [
-        { name: "UPSC GS Course 2027", here: true, f: "gs-11", facts: "24 September 2026 · 11 months · 11:00 AM to 1:30 PM · Classroom", fee: "₹1,80,000",
+        { name: "UPSC GS Course 2027", here: true, href: "#fee", f: "gs-11", facts: "24 September 2026 · 11 months · 11:00 AM to 1:30 PM · Classroom", fee: "₹1,80,000",
           cells: ["You’re in your third year, or graduated", "You want a solid foundation for both stages", "The 11-month schedule is built to run alongside a degree, finished or not.", "300+ lectures in the classroom, 18 Yellow Books", "The complete General Studies Prelims cum Mains classroom programme."] },
-        { name: "UPSC 2 Years Course 2027-2028", f: "gs-2yr", facts: "7 September 2026 · 2 years · 7:30 AM to 10:00 AM · Classroom", fee: "₹2,45,000",
+        { name: "UPSC 2 Years Course 2027-2028", href: "https://vajiramandravi.com/courses/2-year-upsc-course/", f: "gs-2yr", facts: "7 September 2026 · 2 years · 7:30 AM to 10:00 AM · Classroom", fee: "₹2,45,000",
           cells: ["You are in a graduation or masters programme", "You are starting with no foundation", "The first year runs three to four days a week, so the degree and the preparation are not fighting for the same evenings.", "125 lectures in year one (foundation), 300 in year two (full preparation)", "The General Studies Fledgling programme, taught in a classroom over two years."] },
       ],
     },
@@ -620,9 +635,9 @@ export const PROGRAMMES = {
       id: "online",
       label: "LIVE-Online",
       courses: [
-        { name: "UPSC GS Online Course 2027", f: "gs-11", facts: "25 August 2026 · 11 months · 11:00 AM or 2:30 PM · LIVE-Online", fee: "₹1,60,000",
+        { name: "UPSC GS Online Course 2027", href: "https://vajiramandravi.com/courses/upsc-gs-online-course/", f: "gs-11", facts: "25 August 2026 · 11 months · 11:00 AM or 2:30 PM · LIVE-Online", fee: "₹1,60,000",
           cells: ["You can’t travel to Delhi for coaching", "You want a solid foundation for both stages", "The 11-month schedule is built to run alongside a degree, finished or not.", "300+ lectures taught LIVE, 18 Yellow Books", "The complete General Studies Prelims cum Mains programme, delivered LIVE to your home."] },
-        { name: "UPSC 2 Year Online Course 2027-2028", f: "gs-2yr", facts: "19 August 2026 · 2 years · 5:30 PM to 8:00 PM · LIVE-Online", fee: "₹2,25,000",
+        { name: "UPSC 2 Year Online Course 2027-2028", href: "https://vajiramandravi.com/courses/2-year-upsc-online-course/", f: "gs-2yr", facts: "19 August 2026 · 2 years · 5:30 PM to 8:00 PM · LIVE-Online", fee: "₹2,25,000",
           cells: ["You are in a graduation or masters programme", "You are starting with no foundation", "The first year runs three to four days a week, with an evening slot, so college and preparation are not fighting for the same hours.", "125 lectures in year one (foundation), 300 in year two (full preparation)", "The General Studies Fledgling programme, streamed live over two years."] },
       ],
     },
@@ -637,9 +652,9 @@ export const MATERIAL = {
   // the reader (the reference page's "See the material"): the Sure Shot Test Series 2027 brochure, from the live site's Mains
   // test series page (the client's storage), kept in public/pdf so the browser may read it
   reader: {
-    label: "See the material",
-    title: "Read the material before you decide.",
-    intro: "Sample pages open here: no download, no form. Turn them with the arrows, two at a time.",
+    label: "Sample pages",
+    title: "Read the material before you decide",
+    intro: "The pages open right here, with no form to fill. Turn them with the arrows, two at a time, or download the PDF.",
     doc: "Sure Shot Test Series 2027: Mains reflections",
     pdf: "/pdf/sure-shot-2027-brochure.pdf",
     size: "10.8 MB",
@@ -653,3 +668,15 @@ export const CALLBACK = {
   times: ["Morning", "Afternoon", "Evening", "Anytime"],
   video: "Book a video slot",
 };
+
+// who teaches this course: one card a teacher, the subjects each takes. PLACEHOLDER (user, 1 Dec 2026: "use dummy contents and
+// photos we already have"): the six educators whose photographs the site has, each given plausible GS subjects to show the
+// layout. They are not facts about who teaches this course: replace with the institute's own list before launch.
+export const COURSE_FACULTY: { name: string; subjects: string[] }[] = [
+  { name: "SK Manocha", subjects: ["Indian Polity & Governance", "International Relations"] },
+  { name: "Md. Tarique", subjects: ["History & Indian Art and Culture"] },
+  { name: "Md. Rizwan", subjects: ["Geography: Physical, Indian & World", "Environment & Ecology"] },
+  { name: "Shyam Sundar", subjects: ["Indian Economy"] },
+  { name: "Brijender Singh", subjects: ["Science & Technology"] },
+  { name: "Mukul Pathak", subjects: ["Ethics, Integrity & Aptitude (GS-IV)"] },
+];
