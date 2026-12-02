@@ -278,3 +278,15 @@ main.cd > section#contact-us :is(h2.h2, .cd-h2, .intro, .cd-intro) { text-align:
 /* the enrol card's picture sits in from the edge as far as the facts, fields and button under it: 16px all round (it was 10px, they are
    10 + the body's 6; user 2026-12-01, "the image and other component have a different padding") */
 #cdSkRail .cd-hx__tk > .cd-hx__pic { margin: 6px 6px 0; }
+
+/* less room between the nav and the breadcrumb: 40px under the nav bar (was 86px: the hero's 58px top padding under main's 96px; user
+   2026-12-01, "reduce the space in between") */
+@media (min-width: 1024px) {
+  main.cd > .cd-hx { padding-top: 12px !important; }
+}
+
+/* How it helps you without icons: one column, the title over its line (user 2026-12-01, "Remove them";
+   .tools/course-detail-v1/helps_no_icons.py took the discs out) */
+/* (then Who it's for and Why this programme too: user 2026-12-01, "remove icons from all such cards"; cards_no_icons.py) */
+:is(#helpCards, #fitCards, #whyCards) article { grid-template-columns: minmax(0, 1fr) !important; }
+:is(#helpCards, #fitCards, #whyCards) article > .cu\:contents > p { grid-column: 1 !important; }
