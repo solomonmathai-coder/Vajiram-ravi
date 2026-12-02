@@ -1,0 +1,153 @@
+/* The GS postal books page (gs-postal-books.html, built by ~/Vajiram-ravi-worktrees/.tools/gs-postal-books/build.py; user 2026-12-01,
+   "create a design for the GS postal books"). Its top half follows Abhishek's course finder (user: "Whole layout"; his styles are
+   css/course-finder-abhi.css, a copy, left as it is); this sheet holds only what the books need on top of his and V1's styles. V1's sticky
+   card sheet (cd-sticky.css) is not loaded: its rail rules would narrow every section. */
+
+/* ---------- the book cards: his course card (.cf-card), the cover standing on its cream plinth in place of the course photo */
+.gsb-card .cf-card__pic { display: grid; place-items: center; aspect-ratio: 1 / 1; background: #F9F0E4; }
+.gsb-card .cf-card__pic img { width: 62%; height: auto; aspect-ratio: 320 / 430; object-fit: cover; object-position: center;
+  border-radius: 2px 4px 4px 2px; background: #F1E4CF;
+  box-shadow: 0 0 0 1px rgb(77 31 8 / .06), 0 16px 26px -14px rgb(77 31 8 / .5); }
+.gsb-card .cf-card__body { padding-bottom: 14px; }
+/* (his course cards hide the title, which their cover art prints large; a book cover prints it small, so the books show theirs) */
+.gsb-card .cf-card__t { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
+.gsb-card[hidden], .cf-group[hidden], .cf-side__list > li[hidden] { display: none; }
+
+/* ---------- grounds below the books: his course finder's cream runs down the page (main.course-page), so What's in every book is white
+   and GS programmes cream, then the orange counsellor band */
+main.gsb > #inside { background: #fff !important; }
+main.gsb > #programmes { background: #FFFAF3 !important; }
+
+/* ---------- What's in every book: Who it's for's paper cards, without icons (as on V1 now) */
+#inCards article { grid-template-columns: minmax(0, 1fr) !important; }
+#inCards article > .cu\:contents > p { grid-column: 1 !important; }
+
+/* ---------- the full-width disc button (the Talk to us card's "Talk to a counsellor"): his newer rule from buttons.css, which this page's
+   older button layer lacks: the label centred, the arrow disc at the right end, 5px in (user 2026-12-01, "fix the Cta") */
+.btn--full.btn--disc { display: grid; grid-template-columns: var(--btn-disc, 38px) minmax(0, 1fr) var(--btn-disc, 38px); padding: 0 var(--btn-pe, 5px); gap: 0; }
+.btn--full.btn--disc > .btn__label { grid-column: 2; justify-self: center; }
+.btn--full.btn--disc > .btn__disc { grid-column: 3; grid-row: 1; }
+
+/* ---------- GS programmes: the three cards at V1's four-across width (about 308px at 1440, was 420px) and centred in the row while they
+   all fit (user 2026-12-01, "reduce the card width"); below 1181px his rail shows two at a time and scrolls as before */
+@media (min-width: 1181px) { #prgTrack { justify-content: center; } }
+
+/* ---------- the price in the card's foot, where his cards show the batch date (user 2026-12-01, "instead of showing the edition lets show
+   the price of the book"): Amazon's price with the M.R.P. struck out beside it, or Amazon's "Currently unavailable" */
+.gsb-card .cf-card__start b { display: flex; align-items: baseline; gap: 8px; }
+.gsb-mrp { font: 500 13.5px/1 var(--f); color: var(--cf-mute, #8A776A); text-decoration-thickness: 1px; }
+.gsb-card .cf-card__start b.gsb-na { display: block; max-width: 9.5em; font: 500 14px/1.3 var(--f); color: var(--body, #4A4A4A); white-space: normal; }
+.gsb-card .cf-card__start { flex: 1 1 0; }   /* (shrinks so "Currently unavailable" breaks onto two lines beside the button, not under it) */
+
+/* ---------- the cart (user 2026-12-01, "we need to add a cart option, restructure the card accordingly" / "instead we could bring the cart
+   option here"). On the card: Add to cart (his outline disc button, a plus in the disc); one copy per book ("i think the user will not
+   buying the same book twice ?"), so once added it reads Added with a tick, and Remove on hover; a book Amazon has no stock of keeps a
+   greyed Add to cart. In the side column, in place of the Talk to us card (same peach box): the books, the
+   subtotal, the saving on M.R.P. and one Buy on Amazon. Phones: hidden for now (desktop first). */
+.gsb-add { position: relative; z-index: 2; margin-left: auto; }
+.gsb-add__btn[hidden] { display: none; }
+.gsb-add__btn[disabled] { opacity: .4; cursor: not-allowed; box-shadow: inset 0 0 0 1.5px rgba(122, 42, 10, .35); }
+.gsb-card.is-in { border-color: rgba(194, 65, 12, .45); }
+
+.gsb-cart { flex: none; display: grid; gap: 14px; margin-top: 32px; padding: 22px 22px 20px; border-radius: var(--r-box, 16px); background: #FDF1E4;
+  box-shadow: 0 0 0 1px rgba(194, 65, 12, .14); }
+.gsb-cart__hd { display: flex; align-items: center; gap: 10px; color: var(--brand, #C2410C); }
+.gsb-cart__t { margin: 0; font: 600 22px/1.2 var(--f-title, "Newsreader"), Georgia, serif; color: var(--ink, #1E1A17); }
+.gsb-cart__n { margin-left: auto; min-width: 26px; height: 26px; padding: 0 8px; box-sizing: border-box; border-radius: 13px; background: var(--brand, #C2410C);
+  color: #fff; font: 700 13px/26px var(--f); text-align: center; font-variant-numeric: tabular-nums; }
+.gsb-cart__n.is-zero { background: rgba(194, 65, 12, .12); color: var(--brand, #C2410C); }
+.gsb-cart__n.is-pop { animation: gsbPop .45s var(--spring, cubic-bezier(.34, 1.4, .5, 1)); }
+@keyframes gsbPop { 40% { scale: 1.3; } }
+.gsb-cart__empty { margin: 0; font: 400 15px/1.5 var(--f); color: var(--body, #4A4A4A); }
+.gsb-cart__empty[hidden], .gsb-cart__list[hidden], .gsb-cart__sum[hidden] { display: none; }
+.gsb-cart__list { display: grid; gap: 8px; max-height: 236px; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none;
+  scrollbar-width: thin; scrollbar-color: rgba(122, 42, 10, .25) transparent; }
+.gsb-ci { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; border-radius: 10px;
+  background: #fff; box-shadow: 0 0 0 1px rgba(122, 42, 10, .08); }
+.gsb-ci.is-new { animation: gsbIn .35s var(--ease, cubic-bezier(.2, .7, .2, 1)) both; }
+@keyframes gsbIn { from { opacity: 0; translate: 0 6px; } }
+.gsb-ci__cv { display: block; width: 30px; height: 40px; object-fit: cover; border-radius: 1px 3px 3px 1px; box-shadow: 0 2px 6px -2px rgb(77 31 8 / .45); }
+.gsb-ci__t { display: block; font: 600 14px/1.3 var(--f); color: var(--ink, #1E1A17); }
+.gsb-ci__p { display: block; margin-top: 2px; font: 400 13px/1.3 var(--f); color: var(--body, #4A4A4A); font-variant-numeric: tabular-nums; }
+.gsb-cart__sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; margin: 0; padding-top: 12px; border-top: 1px solid rgba(122, 42, 10, .14); }
+.gsb-cart__sum dt { font: 500 15px/1.5 var(--f); color: var(--body, #4A4A4A); }
+.gsb-cart__sum dd { margin: 0; font: 700 18px/1.4 var(--f); color: var(--ink, #1E1A17); text-align: right; font-variant-numeric: tabular-nums; }
+.gsb-cart__sum .gsb-cart__sv { font-size: 14px; font-weight: 500; color: var(--brand, #C2410C); }
+.gsb-cart__sum .gsb-cart__sv[hidden] { display: none; }
+.gsb-cart__go[aria-disabled="true"] { opacity: .45; pointer-events: none; box-shadow: none; }
+.gsb-cart__note { margin: -4px 0 0; font: 400 13px/1.45 var(--f); color: var(--muted, #6B6B6B); }
+@media (max-width: 1000px) { .cf-side .gsb-cart { display: none; } }   /* (below 1000px the cart lives in the bottom sheet: see the end) */
+@media (prefers-reduced-motion: reduce) { .gsb-cart__n.is-pop, .gsb-ci.is-new { animation: none; } .gsb-ci__x { transition: none; } }
+
+/* (one copy per book) the card's button once the book is in the cart: a peach fill, Added with a tick, rolling to Remove with a cross;
+   the cart's rows end in a round remove button */
+.gsb-add__btn[aria-pressed="true"] { background: #FDF1E4; }
+.gsb-ci__x { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent;
+  color: var(--body, #4A4A4A); cursor: pointer; transition: background-color .2s var(--ease, ease), color .2s var(--ease, ease); }
+.gsb-ci__x:hover { background: #FDF1E4; color: var(--brand, #C2410C); }
+.gsb-ci__x:focus-visible { outline: 2px solid var(--brand, #C2410C); outline-offset: 1px; }
+.gsb-ci__x svg { width: 18px; height: 18px; stroke-width: 1.8; }
+
+/* the edition, a quiet line under the title (user 2026-12-01, "i think the card should also mention the edition") */
+.gsb-card .cf-card__body { gap: 3px; }
+.gsb-card__ed { margin: 0; font: 400 14px/1.35 var(--f); color: var(--body, #4A4A4A); }
+
+/* narrow cards (about 1000 to 1300px windows: the card is under 270px): the price on its own line and Add to cart across the card under
+   it, instead of "On Amazon" squeezed into two lines beside the button (seen at 1220px, 2026-12-02) */
+.gsb-card { container-type: inline-size; }
+@container (max-width: 270px) {
+  .gsb-card .cf-card__ft { flex-direction: column; align-items: stretch; gap: 10px; }
+  .gsb-card .cf-card__start { flex: none; }
+  .gsb-add { margin-left: 0; }
+  .gsb-add__btn { display: grid; width: 100%; grid-template-columns: var(--btn-disc, 38px) minmax(0, 1fr) var(--btn-disc, 38px); padding: 0 var(--btn-pe, 5px); gap: 0; }
+  .gsb-add__btn > .btn__label { grid-column: 2; justify-self: center; }
+  .gsb-add__btn > .btn__disc { grid-column: 3; grid-row: 1; }
+}
+
+
+/* ---------- phones and tablets (user 2026-12-02, "optimize for mobile") ---------- */
+/* the cart: a bar fixed to the foot of the screen once a book is in (count, subtotal, View cart), opening his filter bottom sheet
+   (.cf-sheet) with the cart inside */
+.gsb-mbar[hidden], .gsb-sheet[hidden] { display: none; }
+@media (max-width: 1000px) {
+  .gsb-mbar { position: fixed; z-index: 90; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .gsb-mbar__btn { display: flex; align-items: center; gap: 14px; width: 100%; padding: 7px 7px 7px 16px; border: 0; border-radius: 999px;
+    background: var(--ink, #1E1A17); color: #fff; font: inherit; text-align: left; cursor: pointer;
+    box-shadow: 0 16px 32px -14px rgba(40, 15, 5, .6); animation: gsbUp .35s var(--ease, cubic-bezier(.2, .7, .2, 1)) both; }
+  .gsb-mbar__btn:focus-visible { outline: 2px solid var(--brand, #C2410C); outline-offset: 3px; }
+  .gsb-mbar__ic { position: relative; display: grid; place-items: center; }
+  .gsb-mbar__n { position: absolute; top: -7px; right: -9px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px;
+    background: var(--brand, #C2410C); color: #fff; font: 700 11px/18px var(--f); text-align: center; font-variant-numeric: tabular-nums; }
+  .gsb-mbar__n.is-pop { animation: gsbPop .45s var(--spring, cubic-bezier(.34, 1.4, .5, 1)); }
+  .gsb-mbar__tx { display: grid; gap: 1px; flex: 1; min-width: 0; }
+  .gsb-mbar__tx b { font: 600 15px/1.25 var(--f); }
+  .gsb-mbar__tx span { font: 400 13px/1.25 var(--f); color: rgba(255, 255, 255, .75); font-variant-numeric: tabular-nums; }
+  .gsb-mbar__go { flex: none; padding: 11px 18px; border-radius: 999px; background: var(--btn-brand-grad, linear-gradient(135deg, #F06A2C 0%, #E85020 45%, #C2410C 100%));
+    font: 700 14px/1 var(--f); color: #fff; }
+  body.gsb-bar-on { padding-bottom: 84px; }   /* (the foot of the page stays above the bar) */
+  .gsb-sheet .cf-sheet__p { padding-bottom: env(safe-area-inset-bottom); }
+  .gsb-sheet__x { position: absolute; z-index: 1; top: 10px; right: 10px; }
+  .gsb-sheet .gsb-cart { margin: 0; padding: 6px 0 10px; background: none; box-shadow: none; }
+  .gsb-sheet .gsb-cart__hd { padding-right: 48px; }
+  .gsb-sheet .gsb-cart__list { max-height: 46vh; }
+}
+@keyframes gsbUp { from { opacity: 0; translate: 0 16px; } }
+@media (prefers-reduced-motion: reduce) { .gsb-mbar__btn, .gsb-mbar__n.is-pop { animation: none; } }
+
+/* phones: each subject is his swipe row (.cf-rail, one card at 86% and the next peeking in) with his dots under it, as on his course finder
+   (user 2026-12-02, "see how the cards are shown we should adapt this design to the postal books mobile version too"); the cover sits on a
+   4:3 plinth there so a card stays about as tall as his. Wider than 560px the books stay a grid and the dots are not shown. */
+@media (min-width: 561px) { .gsb-cat .cf-rail__dots { display: none; } }
+@media (max-width: 560px) {
+  .gsb-card .cf-card__pic { aspect-ratio: 4 / 3; }
+  .gsb-card .cf-card__pic img { width: 48%; }
+}
+
+
+/* tablets: three books to a row from 561 to 860px (his grid has two there, 336px cards on an iPad), and the cart bar and sheet no wider
+   than 560px, centred */
+@media (min-width: 561px) and (max-width: 860px) { .gsb-cat .cf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+@media (min-width: 641px) and (max-width: 1000px) {
+  .gsb-mbar { left: 50%; right: auto; width: min(560px, calc(100% - 24px)); translate: -50% 0; }
+  .gsb-sheet .cf-sheet__p { max-width: 560px; margin: 0 auto; border-radius: 20px 20px 0 0; }
+}
