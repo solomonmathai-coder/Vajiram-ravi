@@ -258,9 +258,8 @@
   cats.innerHTML = Object.entries(CATS).map(([k, c]) => `<button type="button" role="tab" class="tp-cat" id="tpCat-${k}" aria-selected="false" aria-controls="tpYear" data-k="${k}">${esc(c.label)}<span class="tp-cat__from"> from Vajiram</span></button>`).join('');
   // one kind of toppers per page (user 2026-12-04, "when i switch to ifos rankes it should take me to a new page of ifos rankers"): CSE on
   // toppers.html, IFoS on ifos-toppers.html (<body data-tp-page="ifos">, made by .tools/toppers-v2/ifos_page.py)
-  // (the IFoS page was removed, user 2026-12-04, "only keep this toppers 2": CSE only, on toppers-v2.html)
-  const PAGE = 'cse';
-  const pageHref = () => 'toppers-v2.html';
+  const PAGE = document.body.dataset.tpPage === 'ifos' ? 'ifos' : 'cse';
+  const pageHref = k => (k === 'ifos' ? 'ifos-toppers-v2.html' : 'toppers-v2.html');
   let cur = PAGE, curY = 0;
 
   // the homepage's year tabs (user 2026-11-25, "this is how the tab should look like"): a peach tray, the years as plain labels, and an
@@ -336,7 +335,7 @@
   const fromHash = () => {
     const h = location.hash, m = h.match(/^#(cse|ifos)(?:\/(\d{4}))?/), old = h.match(/year=(\d{4})/);
     // (the other kind's address goes to its own page: #ifos/2024 here opens ifos-toppers.html#ifos/2024)
-    if (m && m[1] !== PAGE) return [PAGE, 0];   // (an old #ifos/… address opens the CSE toppers)
+    if (m && m[1] !== PAGE) { location.replace(pageHref(m[1]) + h); return [PAGE, 0]; }
     return m ? [m[1], +(m[2] || 0)] : old && PAGE === 'cse' ? ['cse', +old[1]] : [PAGE, 0];
   };
   // switching year from further down the list brings the page back to the top of the new list (user 2026-11-25, "when I switch the
@@ -381,10 +380,10 @@
   // courses panel so the two stay alike: two numbered sections, CSE and IFoS, one row each (the toppers, the exam and its years, a count
   // chip) that goes to that section of the page (no aside: "remove this"). The phone drawer's Toppers menu (his DrawerMenu) lists the same
   // two.
-  const C = CATS.cse;
+  const C = CATS.cse, I = CATS.ifos;
   const yrs = c => `${c.years[c.years.length - 1]}⁠–⁠${c.years[0]}`;   // (word joiners keep the year range on one line)
-  // (CSE only since the IFoS page was removed, user 2026-12-04)
-  const TP_SECS = [['cse', 'CSE toppers', 'CSE Toppers from Vajiram & Ravi', `UPSC Civil Services, ${yrs(C)}`, C.people.length]];
+  const TP_SECS = [['cse', 'CSE toppers', 'CSE Toppers from Vajiram & Ravi', `UPSC Civil Services, ${yrs(C)}`, C.people.length],
+    ['ifos', 'IFoS toppers', 'IFoS Toppers from Vajiram & Ravi', `Indian Forest Service, ${yrs(I)}`, I.people.length]];
   if (megaTp) {
     const cls = sel => { const el = document.querySelector(`#mega ${sel}`); return el ? el.className : ''; };
     const K = cls('[data-mega-col] > p'), D = cls('[data-mega-col] > p > b'), UL = cls('[data-mega-col] > ul'), A = cls('[data-mega-col] li > a'),
