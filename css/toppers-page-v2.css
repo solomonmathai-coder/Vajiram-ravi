@@ -534,8 +534,9 @@ html.foot-curtain main.tp, main.tp, main.tp::after { box-shadow: none; }
 
 /* batch-colour shields (the homepage's Toppers, Abhishek's 9cefb6e): each shield a Batches card colour with a faint jaali lattice and
    glow, the five cycling along the grid (assets/img/toppers/figma/shield2-<tone>.svg, copied from his repo) */
-.tp-shield--gs .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-gs.svg?v=2); }
-.tp-shield--pre .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-pre.svg?v=2); }
+/* (the shields without their jaali lattice, user 2026-12-04 "remove the bg pattern from the topper": shield2-*-plain.svg, the glow kept; V1 keeps the patterned ones) */
+.tp-shield--gs .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-gs-plain.svg?v=1); }
+.tp-shield--pre .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-pre-plain.svg?v=1); }
 .tp-shield--ca .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-ca.svg?v=2); }
 .tp-shield--mains .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-mains.svg?v=2); }
 .tp-shield--mentor .tp-shield__gem { background-image: url(../assets/img/toppers/figma/shield2-mentor.svg?v=2); }
@@ -1168,3 +1169,11 @@ main.tp #videos > .tp-wrap .tp-rule { margin-bottom: 28px; }
 @media (max-width: 600px) {
   .tp-pod > .tp-pod__it--2, .tp-pod > .tp-pod__it--3 { margin-top: calc(1.3898 * (min(96px, 25.6vw) - min(80px, 21.3vw))); }
 }
+
+/* a plain cream page (user 2026-12-04, "use this as bg colour": a flat #FFFAF3 swatch; replaces the white page of 2026-11-26): #FFFAF3
+   everywhere under the hero, no jaali pattern, no side fade */
+html.foot-curtain main.tp, main.tp { background: #FFFAF3; }
+
+/* the testimonials and videos a shade darker (user 2026-12-04, "a bit more darker colour for the bg of this section"): the homepage's beige,
+   #F3E8D6 (--hero-beige, the ground of his Toppers and Life at Vajiram & Ravi sections), flat like the rest of the page, no jaali */
+.tp-talks { background: #F3E8D6; }
