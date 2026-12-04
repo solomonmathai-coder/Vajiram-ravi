@@ -363,6 +363,13 @@
   // Choosing a link switches the list (or goes to the AIR 1 row) and closes the panel. The phone drawer lists CSE and IFoS under Toppers
   const all = sel => [...document.querySelectorAll(sel)];
   const megaWrap = $('#toppersNav'), megaBtn = $('#toppersBtn'), megaTp = $('#megaTp');
+  // the dropdown panels as wide as the white bar (user 2026-12-04, "the right end of the nav looks broken"): the base site sizes them from
+  // 100vw, which counts this page's scrollbar, so they ran 15px past the bar; css/toppers-page-v2.css sizes them from the bar's width
+  const navBar = $('#nav');
+  if (navBar) {
+    const navW = () => document.documentElement.style.setProperty('--tp-navw', `${navBar.offsetWidth}px`);
+    navW(); if ('ResizeObserver' in window) new ResizeObserver(navW).observe(navBar); else addEventListener('resize', navW);
+  }
   // (Abhishek's nav, user 2026-12-01: js/abhi-nav.js opens and shuts the panels; this shuts them after a choice)
   const megaClose = () => { if (window.abhiNav) window.abhiNav.close(); };
   // the kind of toppers being viewed is marked, in the panel and in the phone drawer

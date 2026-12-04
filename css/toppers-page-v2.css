@@ -1177,3 +1177,8 @@ html.foot-curtain main.tp, main.tp { background: #FFFAF3; }
 /* the testimonials and videos a shade darker (user 2026-12-04, "a bit more darker colour for the bg of this section"): the homepage's beige,
    #F3E8D6 (--hero-beige, the ground of his Toppers and Life at Vajiram & Ravi sections), flat like the rest of the page, no jaali */
 .tp-talks { background: #F3E8D6; }
+
+/* the header's dropdown panels as wide as the white bar (user 2026-12-04, "the right end of the nav looks broken"): the base site sizes them
+   from 100vw, which there has no scrollbar; here the page's scrollbar made them 15px wider than the bar on the right. They take the bar's
+   width (--tp-navw, measured by js/toppers-page-v2.js) plus the bar's 10px fill on either side (its ::after, inset -8px -10px). */
+#nav #mega, #nav #megaSm, #nav #megaTp { width: calc(var(--tp-navw, calc(100vw - 2 * var(--chrome-cap) - 68px)) + 20px); }
